@@ -16,7 +16,8 @@ MonoBehaviour:
   gatherCooldown: 0.3
   debugHasStoneAxe: 0
   stoneAxe: {fileID: 11400000, guid: c1aa5f447fd2dcc4eae109634061cb14, type: 2}
-  toolMissingText: "\uB3C4\uB07C\uAC00 \uD544\uC694\uD558\uB2E4"
+  debugHasPickaxe: 0
+  pickaxe: {fileID: 11400000, guid: 26f0490666661b84bbaa2a090372c190, type: 2}
   gatheredFormat: +{0} {1}
   floatingTextDuration: 1
   floatingTextRise: 0.75

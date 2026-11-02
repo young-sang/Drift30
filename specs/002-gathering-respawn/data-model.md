@@ -4,8 +4,8 @@
 
 | 필드 | 형 | 설명 |
 | --- | --- | --- |
-| id | string | `branch`, `stone`, `fiber`, `berry`, `coconut`, `log`, `stone_axe` |
-| displayName | string | 나뭇가지·돌·섬유·열매·코코넛·통나무·돌도끼 |
+| id | string | `branch`, `stone`, `fiber`, `berry`, `coconut`, `log`, `stone_axe`, `pickaxe` |
+| displayName | string | 나뭇가지·돌·섬유·열매·코코넛·통나무·돌도끼·곡괭이 |
 | icon | Sprite | 003에서 사용. 지금은 비워도 됨 |
 
 GAME_SPEC 5-7의 나머지 필드(종류, 최대 스택, 회복량, 설치 프리팹)는 003~007에서 추가한다.
@@ -18,6 +18,7 @@ GAME_SPEC 5-7의 나머지 필드(종류, 최대 스택, 회복량, 설치 프�
 | dropItem | ItemData | 필수 |
 | dropMin / dropMax | int | 1 ≤ min ≤ max |
 | requiredTool | ItemData | null = 맨손 |
+| toolMissingText | string | 도구가 없을 때 문구 ("도끼가 필요하다" / "곡괭이가 필요하다") |
 | hitsRequired | int | ≥ 1 |
 | respawns | bool | false면 한 번만 |
 | respawnSeconds | float | ≥ 0 |
@@ -27,7 +28,7 @@ GAME_SPEC 5-7의 나머지 필드(종류, 최대 스택, 회복량, 설치 프�
 | 에셋 | drop | min~max | 도구 | 타격 | respawns | 초 | 일 | 사라짐 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Node_Bush | 나뭇가지 | 2~2 | - | 1 | ✔ | 120 | 0 | |
-| Node_RockPile | 돌 | 2~2 | - | 1 | | 0 | 0 | ✔ |
+| Node_RockPile | 돌 | 2~2 | 곡괭이 | 3 | | 0 | 0 | ✔ |
 | Node_GrassTuft | 섬유 | 2~2 | - | 1 | ✔ | 120 | 0 | |
 | Node_BerryBush | 열매 | 2~2 | - | 1 | ✔ | 180 | 0 | |
 | Node_PalmTree | 코코넛 | 1~1 | - | 1 | ✔ | 0 | 1 | |
@@ -41,7 +42,8 @@ GAME_SPEC 5-7의 나머지 필드(종류, 최대 스택, 회복량, 설치 프�
 | gatherCooldown | 0.3 | 기획서 4-2 |
 | debugHasStoneAxe | false | 기획서 Q5 |
 | stoneAxe | Item_StoneAxe | 디버그 체크가 대신하는 도구 |
-| toolMissingFormat | "{0}가 필요하다" | 기획서 "도끼가 필요하다" (돌도끼 이름 대신 "도끼") |
+| debugHasPickaxe | false | 피드백 ② 1차 |
+| pickaxe | Item_Pickaxe | 디버그 체크가 대신하는 도구 |
 | floatingTextDuration | 1.0 | 기획서 4-2 "1초" |
 | floatingTextRise | 0.75 (칸) | 연출 세부 |
 | hitShakeDuration / hitShakeAmplitude | 0.2초 / 1픽셀(0.0625) | 연출 세부 "살짝" |
@@ -72,4 +74,4 @@ Available --채집(타격 수 도달)--> Depleted --(respawns) 시간 x 배율--
 
 ## ResourceGatherer event
 
-- `TargetChanged(ResourceNode 또는 null)`, `Gathered(ItemData, int)`, `ToolMissing(ItemData)`.
+- `TargetChanged(ResourceNode 또는 null)`, `Gathered(ItemData, int)`, `ToolMissing(ResourceNodeData)` — 문구는 자원 데이터에서 읽는다.

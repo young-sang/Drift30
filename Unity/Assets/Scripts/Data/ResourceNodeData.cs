@@ -15,6 +15,9 @@ public class ResourceNodeData : ScriptableObject
     [Tooltip("비워 두면 맨손으로 채집")]
     [SerializeField] private ItemData requiredTool;
 
+    [Tooltip("필요 도구가 없을 때 뜨는 문구. 도구마다 부르는 말이 달라 자원 종류에 둔다")]
+    [SerializeField] private string toolMissingText;
+
     [Tooltip("다 캐기까지 E를 눌러야 하는 횟수")]
     [SerializeField] private int hitsRequired = 1;
 
@@ -36,6 +39,7 @@ public class ResourceNodeData : ScriptableObject
     public int DropMin => dropMin;
     public int DropMax => dropMax;
     public ItemData RequiredTool => requiredTool;
+    public string ToolMissingText => toolMissingText;
     public int HitsRequired => hitsRequired;
     public bool Respawns => respawns;
     public bool VanishWhenDepleted => vanishWhenDepleted;

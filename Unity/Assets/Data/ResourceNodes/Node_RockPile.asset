@@ -16,8 +16,9 @@ MonoBehaviour:
   dropItem: {fileID: 11400000, guid: bf7df7dfff068fe409277f09a9b85644, type: 2}
   dropMin: 2
   dropMax: 2
-  requiredTool: {fileID: 0}
-  hitsRequired: 1
+  requiredTool: {fileID: 11400000, guid: 26f0490666661b84bbaa2a090372c190, type: 2}
+  toolMissingText: "\uACE1\uAD2D\uC774\uAC00 \uD544\uC694\uD558\uB2E4"
+  hitsRequired: 3
   respawns: 0
   respawnSeconds: 0
   respawnDays: 0

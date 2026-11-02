@@ -19,7 +19,8 @@ public class ResourceGatherer : MonoBehaviour
 
     public event Action<ResourceNode> TargetChanged;
     public event Action<ItemData, int> Gathered;
-    public event Action<ItemData> ToolMissing;
+    // 안내 문구가 자원 종류마다 달라("도끼가 필요하다" / "곡괭이가 필요하다") 자원 데이터를 넘긴다
+    public event Action<ResourceNodeData> ToolMissing;
 
     public ResourceNode CurrentTarget { get; private set; }
 
@@ -89,7 +90,7 @@ public class ResourceGatherer : MonoBehaviour
         ResourceNodeData data = CurrentTarget.Data;
         if (!HasTool(data.RequiredTool))
         {
-            ToolMissing?.Invoke(data.RequiredTool);
+            ToolMissing?.Invoke(data);
             return;
         }
 
@@ -108,7 +109,9 @@ public class ResourceGatherer : MonoBehaviour
     // 006(제작)에서 인벤토리에 도구가 있는지로 바꾼다. 지금은 디버그 체크로 대신한다.
     private bool HasTool(ItemData tool)
     {
-        return tool == null || (config.DebugHasStoneAxe && tool == config.StoneAxe);
+        return tool == null
+            || (config.DebugHasStoneAxe && tool == config.StoneAxe)
+            || (config.DebugHasPickaxe && tool == config.Pickaxe);
     }
 
     private void SetTarget(ResourceNode target)

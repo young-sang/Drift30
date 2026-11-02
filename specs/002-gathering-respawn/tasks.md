@@ -52,3 +52,10 @@
 
 - [x] T025 플레이 모드 콘솔 에러·경고 0건, 1920×1080·홀수 창 스크린샷(`Temp/McpShots`), 배치 지도 이미지 `docs/images/002_resource_map.png`
 - [x] T026 `docs/HANDOFF.md` 현재 상태·다음 할 일 갱신, 플레이 테스트 절차 제시, 커밋
+
+## 피드백 ② 1차 (2026-11-02)
+
+- [x] T027 Game 뷰 홀수 해상도 경고 → Game 뷰를 Full HD(1920×1080)로 고정
+- [x] T028 세부 기획서·spec·data-model에 곡괭이 반영 (돌무더기 곡괭이·3타격, 도구별 문구)
+- [x] T029 `ResourceNodeData.toolMissingText`, `GatheringConfig` 곡괭이 디버그 체크, `ResourceGatherer.ToolMissing(ResourceNodeData)`, `FloatingTextUI` 문구 출처 변경
+- [x] T030 `Item_Pickaxe` 에셋, `Node_RockPile` 값 변경, 콘솔 0건, 돌무더기 도구 없음/3타격 측정

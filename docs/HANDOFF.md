@@ -54,7 +54,8 @@ claude.ai 대화(2026-10-27 ~ 11-02)에서 정리한 내용을 Claude Code 세�
   - 스크립트 11개 `Scripts/{Data,Gathering,Inventory,UI}/`, SO `Data/Items/`(7)·`Data/ResourceNodes/`(6)·`GatheringConfig`·`SurvivalConfig`(하루 길이 480·재생성 배율), 프리팹 `Prefabs/Resources/` 6종, 씬 `ResourceNodes` 아래 25개 + `HUD` 캔버스, Player에 `ResourceGatherer`·`TemporaryStash`
   - 그림: 시트 칸을 한 장씩 따로 PNG로 뽑아 `Art/Sprites/Resources/`에 둠(검은 줄 없음). 야자수·그루터기는 시트 팔레트로 직접 그림. 정렬 기준점은 밑동 0.5칸 위(플레이어 그림이 가운데 기준점이라 맞춤)
   - `Renderer2D` 정렬을 Custom Axis (0,1,0)로 바꿈(나무 뒤로 가면 가려짐)
-  - 돌도끼(006) 전에는 `GatheringConfig`의 "Debug Has Stone Axe"로 시험. 인벤토리(003)에서 `TemporaryStash`와 왼쪽 위 글자를 교체
+  - 돌도끼·곡괭이(006) 전에는 `GatheringConfig`의 "Debug Has Stone Axe"·"Debug Has Pickaxe"로 시험. 인벤토리(003)에서 `TemporaryStash`와 왼쪽 위 글자를 교체
+  - 피드백 ② 1차: 게임 창 위 경고는 Game 뷰 Free Aspect 홀수 해상도 때문(Pixel Perfect Camera 에디터 경고) → Game 뷰를 Full HD로 고정. 돌무더기는 곡괭이·3타격으로 변경. ⚠️ 006에서 곡괭이 제작법에 돌을 넣으면 돌을 영영 못 얻음
   - MCP 팁: 스크립트를 바꾼 뒤 Unity 창에 포커스가 없으면 다시 불러오기가 끝나지 않아 MCP 연결이 끊긴다 → Unity 창을 한 번 클릭. `execute_code`는 codedom(C# 6)만 된다(튜플·Roslyn 안 됨). 화면 오버레이 UI는 카메라 렌더 캡처에 안 찍힌다
 - MCP for Unity Git URL: `https://github.com/CoplayDev/unity-mcp.git?path=/MCPForUnity#main` (버전 고정 시 `#v태그`). 설정은 Window → MCP for Unity → Configure All Detected Clients
 

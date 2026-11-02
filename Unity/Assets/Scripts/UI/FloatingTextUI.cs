@@ -42,9 +42,9 @@ public class FloatingTextUI : MonoBehaviour
         Spawn(string.Format(config.GatheredFormat, amount, item.DisplayName));
     }
 
-    private void HandleToolMissing(ItemData tool)
+    private void HandleToolMissing(ResourceNodeData node)
     {
-        Spawn(config.ToolMissingText);
+        Spawn(node.ToolMissingText);
     }
 
     private void Spawn(string message)
