@@ -12,5 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f10f7b707f9bc454d81982d1c500c734, type: 3}
   m_Name: CameraConfig
   m_EditorClassIdentifier: Assembly-CSharp::CameraConfig
-  visibleTilesWidth: 24
+  visibleTilesWidth: 12
   followSmoothTime: 0.15

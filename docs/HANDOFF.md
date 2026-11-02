@@ -43,8 +43,8 @@ claude.ai 대화(2026-10-27 ~ 11-02)에서 정리한 내용을 Claude Code 세�
   - 사용 타일은 `Assets/Art/Tiles/`의 Tile 에셋 29종. `Main Camera`(직교 크기 25, 섬 전체가 보이는 위치)와 `Global Light 2D` 포함
   - `SampleScene`에는 저장 안 된 변경과 MCP 테스트 오브젝트 `MCP_ConnectionTest`가 남아 있다 (정리 여부는 사용자에게 물어볼 것)
   - 맵 크기·모래사장·샘물 위치는 아직 `GAME_SPEC.md`에 없다 → 001 스펙 작성 때 AI가 추가할 문장을 제안하고 사용자가 기획서에 반영
-- 2026-11-02 001 구현: 스크립트 `Assets/Scripts/{Data,Player,CameraSystem}/` 6개, 설정 에셋 `Assets/Data/PlayerMovementConfig.asset`·`CameraConfig.asset`, `Sea`에 충돌체, `Player`(시작 31.5, 15.5), `Main Camera`에 Pixel Perfect Camera(384×216 = 가로 24칸)
-  - Game 뷰가 1920×1080보다 작으면 Pixel Perfect Camera가 정수 배율을 지키느라 더 넓게 보인다. 플레이 테스트 때 Game 뷰 해상도를 1920×1080으로 둘 것
+- 2026-11-02 001 구현: 스크립트 `Assets/Scripts/{Data,Player,CameraSystem}/` 6개, 설정 에셋 `Assets/Data/PlayerMovementConfig.asset`·`CameraConfig.asset`, `Sea`에 충돌체, `Player`(시작 31.5, 15.5), `Main Camera`에 Pixel Perfect Camera(피드백 ②로 192×108 = 가로 12칸, Upscale Render Texture + Stretch Fill)
+  - 피드백 ② 1차(2026-11-02): 화면 24칸 → 12칸, 게임 화면의 검은 가로줄 수정(간격 없는 타일 시트 + 홀수 해상도 문제 → 기준 해상도로 그린 뒤 늘리고 세로 픽셀은 항상 짝수). 이제 창 크기와 상관없이 같은 범위가 보인다. Game 뷰 비율이 16:9가 아니면 양옆·위아래에 검은 여백이 생기는 건 정상
   - `SampleScene`이 `Island`와 함께 열려 있어 "global light 2개" 경고가 뜬다. `SampleScene`에는 저장 안 된 테스트 오브젝트(`MCP_Test`, `MCP_ConnectionTest`)가 있어 닫지 않았다 → 정리 여부를 사용자에게 물어볼 것
   - MCP 팁: Unity 오브젝트에 `??`를 쓰면 안 된다(가짜 null). Unity 창에 포커스가 없으면 플레이 모드 시간이 멈춘다
 - MCP for Unity Git URL: `https://github.com/CoplayDev/unity-mcp.git?path=/MCPForUnity#main` (버전 고정 시 `#v태그`). 설정은 Window → MCP for Unity → Configure All Detected Clients

@@ -8,8 +8,8 @@
 
 `Island` 씬에 플레이어를 추가해 Input System `Move` 입력으로 Rigidbody2D를 8방향 4칸/초로 움직인다.
 `Sea` Tilemap에 TilemapCollider2D + CompositeCollider2D를 붙여 바다·물가·연못을 막고, 마찰 0인 원형
-충돌체로 해안선을 미끄러지게 한다. 카메라는 URP `PixelPerfectCamera`(16 PPU, 가로 24칸 = 384×216)로
-5배 정수 배율을 유지하고, 별도 스크립트가 SmoothDamp(0.15초)로 따라가며 `Sea` Tilemap 경계로 위치를
+충돌체로 해안선을 미끄러지게 한다. 카메라는 URP `PixelPerfectCamera`(16 PPU, 가로 12칸 = 192×108, Upscale Render Texture + Stretch Fill)로
+기준 해상도로 그린 뒤 창에 맞춰 늘리고, 별도 스크립트가 SmoothDamp(0.15초)로 따라가며 `Sea` Tilemap 경계로 위치를
 제한한다. 수치는 ScriptableObject 두 개(`PlayerMovementConfig`, `CameraConfig`)에 둔다.
 
 ## Technical Context

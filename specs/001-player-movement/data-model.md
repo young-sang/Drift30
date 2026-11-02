@@ -17,7 +17,7 @@
 
 | 필드 | 형식 | 값 | 검증 | 근거 |
 | --- | --- | --- | --- | --- |
-| `visibleTilesWidth` | int (칸) | 24 | 8 ~ 64, 16:9에서 세로가 정수 픽셀이 되도록 짝수 권장 | 세부 기획서 Q2 |
+| `visibleTilesWidth` | int (칸) | 12 | 8 ~ 64. 세로 픽셀은 코드가 항상 짝수로 맞춤 | 세부 기획서 Q2 (피드백 ②로 24 → 12) |
 | `followSmoothTime` | float (초) | 0.15 | ≥ 0 (0이면 딱 붙음) | 세부 기획서 4장 |
 
 픽셀 단위(PPU 16)는 아트 임포트 설정이라 SO가 아니라 `PixelPerfectCamera`의 Assets PPU에 둔다.
