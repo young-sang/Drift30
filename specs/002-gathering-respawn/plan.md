@@ -31,7 +31,7 @@ Input System `Interact`(E)를 누르면 채집해 `TemporaryStash`(임시 보관
 
 **Constraints**: 수치는 SO에, 참조는 `[SerializeField] private`, `FindObjectOfType` 금지, Input System만 사용, 새 스프라이트는 `_padded` 시트
 
-**Scale/Scope**: 스크립트 11개, SO 에셋 15개(아이템 7 + 자원 6 + 설정 2), 프리팹 6개, 씬 1개 수정
+**Scale/Scope**: 스크립트 12개, SO 에셋 16개(아이템 8 + 자원 6 + 설정 2, 곡괭이는 피드백 ② 1차), 프리팹 6개, 씬 1개 수정
 
 ## Constitution Check
 
