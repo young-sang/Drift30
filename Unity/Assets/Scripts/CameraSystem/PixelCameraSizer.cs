@@ -32,12 +32,6 @@ public class PixelCameraSizer : MonoBehaviour
         int ppu = pixelPerfectCamera.assetsPPU;
         int width = config.VisibleTilesWidth * ppu;
         int height = Mathf.RoundToInt(width * AspectHeight / AspectWidth);
-        // 세로가 홀수면 카메라 중심이 반 픽셀 어긋나, 간격 없는 타일 시트에서 옆 타일의
-        // 테두리가 섞여 검은 가로줄이 생긴다. 항상 짝수로 맞춘다.
-        if (height % 2 == 1)
-        {
-            height += 1;
-        }
         pixelPerfectCamera.refResolutionX = width;
         pixelPerfectCamera.refResolutionY = height;
     }

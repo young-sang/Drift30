@@ -1,21 +1,17 @@
 using UnityEngine;
-using UnityEngine.Rendering.Universal;
 using UnityEngine.Tilemaps;
 
-// 플레이어를 부드럽게 따라가되 지도 바깥은 보이지 않게 한다.
+// 플레이어에 붙어 따라가되 지도 바깥은 보이지 않게 한다.
 // 경계를 Tilemap에서 직접 계산하므로 맵 크기가 바뀌어도 다시 맞출 필요가 없다.
 [RequireComponent(typeof(Camera))]
 public class CameraFollow : MonoBehaviour
 {
-    [SerializeField] private CameraConfig config;
     [SerializeField] private Transform target;
     [Tooltip("지도 전체를 덮는 Tilemap. 이 크기가 카메라 이동 한계가 된다")]
     [SerializeField] private Tilemap boundsTilemap;
     [SerializeField] private Camera cam;
-    [SerializeField] private PixelPerfectCamera pixelPerfectCamera;
 
     private Bounds mapBounds;
-    private Vector3 smoothVelocity;
 
     private void Start()
     {
@@ -23,24 +19,14 @@ public class CameraFollow : MonoBehaviour
         boundsTilemap.CompressBounds();
         Bounds local = boundsTilemap.localBounds;
         mapBounds = new Bounds(boundsTilemap.transform.TransformPoint(local.center), local.size);
-
-        // 첫 화면부터 플레이어 위치에서 시작해 카메라가 날아오는 모습이 보이지 않게 한다
-        transform.position = Clamp(WithCameraZ(target.position));
+        LateUpdate();
     }
 
     private void LateUpdate()
     {
-        Vector3 desired = WithCameraZ(target.position);
-        Vector3 next = Vector3.SmoothDamp(transform.position, desired, ref smoothVelocity, config.FollowSmoothTime);
-        next = Clamp(next);
-        // 카메라를 픽셀 격자에 맞춰 타일 이음매가 떨리지 않게 한다
-        next = pixelPerfectCamera.RoundToPixel(next);
-        transform.position = next;
-    }
-
-    private Vector3 WithCameraZ(Vector3 point)
-    {
-        return new Vector3(point.x, point.y, transform.position.z);
+        // 지연 없이 플레이어 위치에 붙는다 (피드백 ②)
+        Vector3 next = new Vector3(target.position.x, target.position.y, transform.position.z);
+        transform.position = Clamp(next);
     }
 
     private Vector3 Clamp(Vector3 position)

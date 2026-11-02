@@ -14,7 +14,7 @@
 
 - [x] T002 [P] `Scripts/Data/PlayerMovementConfig.cs` — SO, data-model 필드·검증(OnValidate)
 - [x] T003 [P] `Scripts/Data/CameraConfig.cs` — SO, data-model 필드·검증
-- [x] T004 콘솔 에러 0건 확인 후 `Data/PlayerMovementConfig.asset`, `Data/CameraConfig.asset` 생성·값 입력(4 / 0.125 / 4 / 0.3, 24 / 0.15)
+- [x] T004 콘솔 에러 0건 확인 후 `Data/PlayerMovementConfig.asset`, `Data/CameraConfig.asset` 생성·값 입력(4 / 0.125 / 4 / 0.3, 24 / 0.15 → 피드백 ② 후 12, 지연 없음)
 - [x] T005 [P] `Physics/PlayerNoFriction.physicsMaterial2D` (마찰 0, 반발 0)
 
 ## Phase 3: User Story 1 — 섬 위를 걸어 다닌다 (P1)
@@ -33,7 +33,7 @@
 ## Phase 5: User Story 3 — 카메라가 따라온다 (P2)
 
 - [x] T013 [P] [US3] `Scripts/CameraSystem/PixelCameraSizer.cs` — CameraConfig → PixelPerfectCamera 기준 해상도
-- [x] T014 [P] [US3] `Scripts/CameraSystem/CameraFollow.cs` — SmoothDamp + Tilemap 경계 Clamp + RoundToPixel
+- [x] T014 [P] [US3] `Scripts/CameraSystem/CameraFollow.cs` — Tilemap 경계 Clamp (피드백 ② 후 지연 없이 붙어서)
 - [x] T015 [US3] 콘솔 에러 0건 확인
 - [x] T016 [US3] `Main Camera`에 PixelPerfectCamera(PPU 16)·PixelCameraSizer·CameraFollow(target=Player, bounds=Sea) 구성
 - [x] T017 [US3] 플레이어를 네 모서리 근처로 옮겨 카메라 시야가 지도 안에 있는지 계산, 시작 화면 스크린샷

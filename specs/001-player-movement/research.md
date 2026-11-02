@@ -20,9 +20,11 @@
 
 - **피드백 ② 수정 (2026-11-02)**: 게임 화면에만 검은 가로줄이 보였다. Kenney 시트는 타일 사이 간격이 없어서, 화면 세로 픽셀이 홀수(Game 뷰 343)이면 반 픽셀 어긋나 아래 타일의 진한 테두리가 섞인다. 또 Game 뷰가 1080p보다 작으면 1배율이 되어 24칸이 아니라 약 43칸이 보였다. → Grid Snapping을 `UpscaleRenderTexture`(기준 해상도로 그린 뒤 늘림), Crop Frame을 `StretchFill`(창 크기와 무관하게 같은 범위)로 바꾸고, `PixelCameraSizer`가 세로 픽셀을 항상 짝수로 맞춘다. 미리보기로 15칸(세로 135, 홀수)에서 줄이 다시 생기고 136으로 맞추면 사라짐을 확인했다. 화면 범위는 사용자 선택으로 12칸(192×108, 1080p에서 10배).
 
+- **피드백 ② 2차 수정 (2026-11-02)**: "프레임이 떨어지는 느낌". Upscale Render Texture는 원본 1픽셀(1080p에서 화면 10픽셀) 단위로만 움직여, 64픽셀/초 이동이 60fps에서 1픽셀·2픽셀 걸음으로 고르지 않게 보였다. → Grid Snapping·Crop Frame을 None으로 되돌렸다. 카메라를 화면 픽셀에 맞추는 방법도 시험했지만 홀수 창에서는 오프셋과 무관하게 줄이 생겨 효과가 없었다. **최종 해결**: 원인인 "간격 없는 시트"를 고쳤다. TinyBattle·TinyTown·TinyDungeon 시트마다 각 16×16 칸 바깥으로 가장자리 픽셀을 1픽셀씩 늘려 붙인(extrude) 사본 `<팩>_tilemap_padded.png`(18×18 칸, 같은 스프라이트 이름)를 만들고, Tile 에셋 29개와 플레이어 그림을 사본으로 바꿨다. 창 5종(홀수 포함) × 임의 카메라 위치 15회 렌더링에서 줄 0회.
+
 ## R4. 카메라 추적과 경계
 
-- **Decision**: `CameraFollow`가 LateUpdate에서 `Vector3.SmoothDamp`(smoothTime 0.15초)로 대상 위치를 따라간 뒤, 카메라 반쪽 크기(직교 크기 × 화면비)만큼 안쪽으로 줄인 경계 안으로 Clamp. 경계는 `Sea` Tilemap의 `CompressBounds()` 후 `localBounds`를 월드 좌표로 바꿔 시작 시 계산. 지도가 화면보다 작은 축은 지도 가운데에 고정.
+- **Decision** (피드백 ② 후): `CameraFollow`가 LateUpdate에서 대상 위치로 바로 옮긴 뒤(지연 없음), 카메라 반쪽 크기(직교 크기 × 화면비)만큼 안쪽으로 줄인 경계 안으로 Clamp. 경계는 `Sea` Tilemap의 `CompressBounds()` 후 `localBounds`를 월드 좌표로 바꿔 시작 시 계산. 지도가 화면보다 작은 축은 지도 가운데에 고정.
 - **Rationale**: FR-008·FR-009. 맵을 다시 그려도 경계를 손볼 필요 없음. 플레이어 Rigidbody2D를 Interpolate로 두면 LateUpdate 추적이 떨리지 않음.
 - **Alternatives**: Cinemachine + Confiner2D — 새 패키지 추가 금지 조건으로 제외.
 

@@ -13,4 +13,3 @@ MonoBehaviour:
   m_Name: CameraConfig
   m_EditorClassIdentifier: Assembly-CSharp::CameraConfig
   visibleTilesWidth: 12
-  followSmoothTime: 0.15
