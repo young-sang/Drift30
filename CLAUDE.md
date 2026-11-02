@@ -9,7 +9,7 @@
 ## 프로젝트
 - 2D 탑다운 생존 시뮬레이션, 개인 과제 (21조 유영상).
 - Unity 6 LTS, URP 2D, C#. Unity 프로젝트는 `Unity/` 하위 폴더에 있다.
-- 입력 방식: (미정 — Input System / 기존 Input Manager 중 하나로 정하면 여기에 적는다)
+- 입력 방식: Input System 패키지(`com.unity.inputsystem`)만 쓴다. 기존 Input Manager(`Input.GetAxis` 등)는 쓰지 않는다.
 - 개발 환경: Windows, Claude Code + MCP for Unity(CoplayDev) + GitHub Spec Kit.
 
 ## 코드 원칙

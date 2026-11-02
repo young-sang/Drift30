@@ -26,6 +26,23 @@
 - 과제 제출만 생각하면 Sprout Lands, 공개·판매 가능성까지 생각하면 Ninja Adventure 또는 Kenney를 중심 팩으로.
 - 평가가 적거나 AI 생성 표시가 있는 팩은 피한다 (예: zYn Survival Pixel Pack — 유료, 1점/1명, AI 생성 표시).
 
+## 최종 선택 (2026-11-02)
+
+**Kenney Tiny 시리즈**를 중심 팩으로 쓴다. 모두 16×16, CC0(표기 불필요, 상업 가능)이고 화풍이 같아 섞어 써도 된다. 라이선스는 2026-11-02에 각 페이지에서 다시 확인했다.
+
+| 팩 | 쓰는 곳 |
+| --- | --- |
+| [Tiny Battle](https://kenney.nl/assets/tiny-battle) | 바다·모래 해안·풀 섬 지형, 연못(샘물 후보) |
+| [Tiny Farm](https://kenney.nl/assets/tiny-farm) | 나뭇가지·통나무·열매·덤불·돌·나무, 도구 |
+| [Tiny Town](https://kenney.nl/assets/tiny-town) | 풀·흙길 타일, 나무, 도끼·병 등 도구 아이콘 |
+| [Tiny Dungeon](https://kenney.nl/assets/tiny-dungeon) | 플레이어 캐릭터, 아이템 보충 |
+
+- 보충 후보: [Light Masks](https://kenney.nl/assets/light-masks)(밤 조명), [Pixel UI Pack](https://kenney.nl/assets/pixel-ui-pack) 또는 [UI Pack - Pixel Adventure](https://kenney.nl/assets/ui-pack-pixel-adventure)(UI).
+- 알려진 빈칸: 캐릭터가 한 장짜리라 걷기 애니메이션이 없다(이동 시 좌우 뒤집기·흔들림으로 대신). 야자수·코코넛, 모닥불, 빗물받이, 구조 봉화는 미리보기에서 확인하지 못했다 → 받은 뒤 확인하고, 없으면 색 네모나 직접 수정으로 대체.
+- 임포트 (2026-11-02): `Unity/Assets/Art/Kenney/<팩>/<팩>_tilemap.png`(간격 없는 packed 시트)와 `License.txt`만 넣었다. Sprite Multiple, PPU 16, Point, Uncompressed, 밉맵 끔, 16×16 격자로 잘라 스프라이트 이름은 `<팩>_000`부터. 개별 타일 PNG와 Tiled 파일은 넣지 않았다.
+- 받은 시트를 보니 야자수·코코넛·모닥불·빗물받이·봉화는 없다. 색 네모나 기존 그림 수정으로 대체한다.
+- 다른 후보(Ninja Adventure, Tiny Swords, Sprout Lands)는 비교 후 제외했다.
+
 ## 사용 규칙
 
 - 팩 하나를 중심으로 고른다. 16x16과 32x32, 다른 화풍을 섞지 않는다.
