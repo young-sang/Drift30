@@ -69,7 +69,7 @@ claude.ai 대화(2026-10-27 ~ 11-02)에서 정리한 내용을 Claude Code 세�
   - **Build Settings를 바꿨다**: `Island`를 0번(켜짐)으로 추가, 템플릿 `SampleScene`은 지우지 않고 빌드에서만 끔. 다시 하기가 씬 번호로 다시 불러오기 때문
   - 아무것도 안 하면 671게임초(20배속 약 34초) 뒤 게임 오버. 화면 `docs/images/004_survival_bars.png`
   - 008 연결 지점: `SurvivalStats.IsNight`를 TimeManager가 바꾸면 밤 체온 감소가 켜진다
-- 2026-11-02 005 먹기·마시기·샘물 (브랜치 `005-eat-drink`, 플레이 테스트 대기)
+- 2026-11-02 005 먹기·마시기·샘물 (2026-11-02 main 병합)
   - 세부 기획서 확정: 가방 창에서 음식 칸 **클릭**으로 먹기(열매 배고픔 +12, 코코넛 배고픔 +10·갈증 +20), **가득이어도 먹고 마실 수 있음**(넘친 양 버림, 머리 위 글자는 회복량 그대로), 샘물은 동쪽 연못 1곳(한 모금 갈증 +25, 무한)
   - 구조: E 대상을 `Interactable`(추상)로 일반화 — `ResourceNode`와 새 `WaterSource`가 상속, `ResourceGatherer`가 대상 종류에 따라 채집/마시기. 연못은 가장자리까지 거리로 고르고, E 표시도 플레이어 쪽 가장자리에 띄움
   - 새 스크립트: `Interactable`, `WaterSource`, `ItemConsumer`, `ItemEffectText`. `ItemData` 회복량 3개, `SurvivalStats.Restore`, `Inventory.RemoveFromSlot`, `SurvivalConfig.springSipThirst`
@@ -86,8 +86,8 @@ claude.ai 대화(2026-10-27 ~ 11-02)에서 정리한 내용을 Claude Code 세�
 5. ~~002 채집·자원 재생성~~ 완료 (2026-11-02 main 병합, 회고 `specs/002-gathering-respawn/retro.md`)
 6. ~~003 인벤토리·UI~~ 완료 (2026-11-02 main 병합, 회고 `specs/003-inventory-ui/retro.md`)
 7. ~~004 생존 수치·게임 오버~~ 완료 (2026-11-02 main 병합, 회고 `specs/004-survival-stats/retro.md`)
-8. **005 먹기·마시기·샘물** — 구현 완료, 플레이 테스트(피드백 ②) 대기. 절차는 `specs/005-eat-drink/quickstart.md`. 통과하면 `retro.md` → main 병합
-9. 006 제작 시스템 — 세부 기획서 초안부터. 제작법 11종(곡괭이 재료에 돌 금지), `DebugStartingTools` 제거, 백로그 006 줄 "10종" → 11종
+8. ~~005 먹기·마시기·샘물~~ 완료 (2026-11-02 main 병합, 회고 `specs/005-eat-drink/retro.md`)
+9. **006 제작 시스템** — 세부 기획서 초안 `docs/design/006-*.md`부터(피드백 ①은 세션 대화로). 근거 GAME_SPEC 5-3, 백로그 AI_STRATEGY 6장 006. 새 브랜치에서 진행. 제작법 11종(곡괭이 재료에 돌 금지), `DebugStartingTools` 제거, 백로그 006 줄 "10종" → 11종
 
 ## 새 세션 첫 메시지 예시
 
