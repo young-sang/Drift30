@@ -62,7 +62,7 @@ claude.ai 대화(2026-10-27 ~ 11-02)에서 정리한 내용을 Claude Code 세�
   - 스크립트: `InventoryConfig`, `Inventory`(전부 아니면 없음), `DebugStartingTools`(디버그 체크 도구를 시작 때 지급 — 006에서 지움), `InventoryWindowUI`, `InventorySlotUI`. `TemporaryStash`·`StashDebugText` 삭제
   - 입력 `Player/Inventory`(Tab, 게임패드 Select) 추가. 아이콘 8개 `Art/Sprites/Items/`(열매는 직접 그림). 창 모습 `docs/images/003_inventory_window.png`
   - MCP 팁: 플레이 모드에서 `EditorApplication.isPaused = true; EditorApplication.Step();` 뒤 `manage_camera screenshot`(카메라 지정 없이)을 하면 화면 오버레이 UI까지 찍힌다
-- 2026-11-02 004 생존 수치·게임 오버 (브랜치 `004-survival-stats`, 플레이 테스트 대기)
+- 2026-11-02 004 생존 수치·게임 오버 (2026-11-02 main 병합)
   - 세부 기획서 확정: GAME_SPEC 5-4 그대로. 체온은 008 전까지 "늘 낮"(100 유지), 디버그 배속 F1/F2/F3 = 1x/5x/20x를 008에서 앞당김, 바는 왼쪽 위(체력·배고픔·갈증·체온), 게임 오버 다시 하기는 버튼 + Enter
   - 스크립트: `SurvivalStats`(수치·밤 여부·지난 시간, Changed·Died), `GameOverController`(timeScale 0·조작 끄기·씬 다시 불러오기), `DebugTimeScale`, `StatBarUI`, `GameOverUI`, `TimeScaleIndicatorUI`. `SurvivalConfig`에 수치·배율 4개·경고·배속 목록 추가
   - 씬: `GameSystems` 오브젝트, `EventSystem`(버튼용), HUD에 바·배속 표시·게임 오버 화면. 입력 `Player/DebugSpeed1~3`(F1~F3), Enter는 기존 `UI/Submit`
@@ -79,8 +79,8 @@ claude.ai 대화(2026-10-27 ~ 11-02)에서 정리한 내용을 Claude Code 세�
 4. ~~001 플레이어 이동·카메라~~ 완료 (2026-11-02 main 병합, 회고 `specs/001-player-movement/retro.md`, 캐릭터 `TinyDungeon_112`)
 5. ~~002 채집·자원 재생성~~ 완료 (2026-11-02 main 병합, 회고 `specs/002-gathering-respawn/retro.md`)
 6. ~~003 인벤토리·UI~~ 완료 (2026-11-02 main 병합, 회고 `specs/003-inventory-ui/retro.md`)
-7. **004 생존 수치·게임 오버** — 구현 완료, 플레이 테스트(피드백 ②) 대기. 절차는 `specs/004-survival-stats/quickstart.md`. 통과하면 `retro.md` → main 병합
-8. 005 먹기·마시기·샘물 — 세부 기획서 초안부터. `SurvivalStats`에 회복 메서드 추가, 가방 칸 선택·사용
+7. ~~004 생존 수치·게임 오버~~ 완료 (2026-11-02 main 병합, 회고 `specs/004-survival-stats/retro.md`)
+8. **005 먹기·마시기·샘물** — 세부 기획서 초안 `docs/design/005-*.md`부터(피드백 ①은 세션 대화로). 근거 GAME_SPEC 5-4·5-2, 백로그 AI_STRATEGY 6장 005. 새 브랜치에서 진행. `SurvivalStats`에 회복 메서드 추가, 가방 칸 선택·사용
 
 ## 새 세션 첫 메시지 예시
 
