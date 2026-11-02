@@ -57,6 +57,11 @@ claude.ai 대화(2026-10-27 ~ 11-02)에서 정리한 내용을 Claude Code 세�
   - 돌도끼·곡괭이(006) 전에는 `GatheringConfig`의 "Debug Has Stone Axe"·"Debug Has Pickaxe"로 시험. 인벤토리(003)에서 `TemporaryStash`와 왼쪽 위 글자를 교체
   - 피드백 ② 1차: 게임 창 위 경고는 Game 뷰 Free Aspect 홀수 해상도 때문(Pixel Perfect Camera 에디터 경고) → Game 뷰를 Full HD로 고정. 돌무더기는 곡괭이·3타격으로 변경. ⚠️ 006에서 곡괭이 제작법에 돌을 넣으면 돌을 영영 못 얻음
   - MCP 팁: 스크립트를 바꾼 뒤 Unity 창에 포커스가 없으면 다시 불러오기가 끝나지 않아 MCP 연결이 끊긴다 → Unity 창을 한 번 클릭. `execute_code`는 codedom(C# 6)만 된다(튜플·Roslyn 안 됨). 화면 오버레이 UI는 카메라 렌더 캡처에 안 찍힌다
+- 2026-11-02 003 인벤토리·UI (브랜치 `003-inventory-ui`, 플레이 테스트 대기)
+  - 세부 기획서 확정: 가방 12칸, 스택 자원 20·도구 1, 다 들어갈 때만 채집("가방이 가득 찼다"), **Tab으로 여닫는 가운데 4×3 창**(연 동안 시간·이동 계속), 도구는 가방에 있어야 사용
+  - 스크립트: `InventoryConfig`, `Inventory`(전부 아니면 없음), `DebugStartingTools`(디버그 체크 도구를 시작 때 지급 — 006에서 지움), `InventoryWindowUI`, `InventorySlotUI`. `TemporaryStash`·`StashDebugText` 삭제
+  - 입력 `Player/Inventory`(Tab, 게임패드 Select) 추가. 아이콘 8개 `Art/Sprites/Items/`(열매는 직접 그림). 창 모습 `docs/images/003_inventory_window.png`
+  - MCP 팁: 플레이 모드에서 `EditorApplication.isPaused = true; EditorApplication.Step();` 뒤 `manage_camera screenshot`(카메라 지정 없이)을 하면 화면 오버레이 UI까지 찍힌다
 - MCP for Unity Git URL: `https://github.com/CoplayDev/unity-mcp.git?path=/MCPForUnity#main` (버전 고정 시 `#v태그`). 설정은 Window → MCP for Unity → Configure All Detected Clients
 
 ## 다음 할 일 (순서대로)
@@ -66,7 +71,8 @@ claude.ai 대화(2026-10-27 ~ 11-02)에서 정리한 내용을 Claude Code 세�
 3. ~~Tilemap 섬 그리기~~ 완료 (`Assets/Scenes/Island.unity`, 그림 `docs/images/island_v2.png`)
 4. ~~001 플레이어 이동·카메라~~ 완료 (2026-11-02 main 병합, 회고 `specs/001-player-movement/retro.md`, 캐릭터 `TinyDungeon_112`)
 5. ~~002 채집·자원 재생성~~ 완료 (2026-11-02 main 병합, 회고 `specs/002-gathering-respawn/retro.md`)
-6. **003 인벤토리·UI** — 세부 기획서 초안 `docs/design/003-*.md`부터(피드백 ①은 세션 대화로). 근거 GAME_SPEC 5-2, 백로그 AI_STRATEGY 6장 003. 새 브랜치에서 진행. `TemporaryStash`·`StashDebugText`를 교체
+6. **003 인벤토리·UI** — 구현 완료, 플레이 테스트(피드백 ②) 대기. 절차는 `specs/003-inventory-ui/quickstart.md`. 통과하면 `retro.md` → main 병합
+7. 004 생존 수치·게임 오버 — 세부 기획서 초안부터. `SurvivalConfig`에 생존 수치 추가
 
 ## 새 세션 첫 메시지 예시
 

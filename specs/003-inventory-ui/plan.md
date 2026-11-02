@@ -63,7 +63,7 @@ Unity/Assets/
   Scenes/Island.unity              # Player: Inventory·DebugStartingTools, HUD: InventoryWindow, StashText 삭제
 ```
 
-`ResourceNode`에 `IsLastHit`(남은 타격 1) 읽기 속성만 추가한다.
+`ResourceNode`는 고치지 않는다. 마지막 타격 확인은 기존 `HitsLeft == 1`로 한다.
 
 ## Complexity Tracking
 
