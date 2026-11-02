@@ -16,10 +16,11 @@ claude.ai 대화(2026-10-27 ~ 11-02)에서 정리한 내용을 Claude Code 세�
 | 입력 방식 | Input System 패키지만 사용 (템플릿 기본 포함, 2026-11-02 결정) | CLAUDE.md, 헌법 |
 | 아트 | Kenney Tiny 시리즈(Battle·Farm·Town·Dungeon), 16×16, CC0. PPU 16 (2026-11-02 결정) | ASSET_RESEARCH "최종 선택" |
 | 폴더 구조 | `Drift30/` 루트에 문서·specs, Unity 프로젝트는 `Drift30/Unity/` | AI_STRATEGY 3장 |
+| AI 역할·승인 | 승인은 spec·플레이 테스트 2번. 기획서는 사용자만 수정, 맵·밸런스·커밋·병합은 AI. 기능마다 `retro.md` (2026-11-02 결정) | AI_STRATEGY 4-1·4-2, CLAUDE.md |
+| 과제 규정 | 수업의 AI 사용 제한·공개 의무 없음 (2026-11-02 확인) | AI_STRATEGY 7장 |
 
 ## 아직 정하지 않은 것
 
-- [ ] 수업의 AI 사용 허용 범위·공개 의무 확인
 - [ ] 재난 이벤트 2~3종 최종 선택 (010~011 진행 전)
 
 ## 현재 상태
@@ -41,7 +42,7 @@ claude.ai 대화(2026-10-27 ~ 11-02)에서 정리한 내용을 Claude Code 세�
   - 샘물 연못 3×3칸: 동쪽 내륙 셀 (44~46, 27~29). `Sea` Tilemap에 포함되어 있다
   - 사용 타일은 `Assets/Art/Tiles/`의 Tile 에셋 29종. `Main Camera`(직교 크기 25, 섬 전체가 보이는 위치)와 `Global Light 2D` 포함
   - `SampleScene`에는 저장 안 된 변경과 MCP 테스트 오브젝트 `MCP_ConnectionTest`가 남아 있다 (정리 여부는 사용자에게 물어볼 것)
-  - 맵 크기·모래사장·샘물 위치는 아직 `GAME_SPEC.md`에 없다 → 001 스펙 작성 때 기획서에 추가
+  - 맵 크기·모래사장·샘물 위치는 아직 `GAME_SPEC.md`에 없다 → 001 스펙 작성 때 AI가 추가할 문장을 제안하고 사용자가 기획서에 반영
 - MCP for Unity Git URL: `https://github.com/CoplayDev/unity-mcp.git?path=/MCPForUnity#main` (버전 고정 시 `#v태그`). 설정은 Window → MCP for Unity → Configure All Detected Clients
 
 ## 다음 할 일 (순서대로)
