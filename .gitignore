@@ -1,0 +1,49 @@
+# Unity 프로젝트는 Unity/ 하위 폴더에 있으므로 경로를 Unity/ 기준으로 지정
+Unity/[Ll]ibrary/
+Unity/[Tt]emp/
+Unity/[Oo]bj/
+Unity/[Bb]uild/
+Unity/[Bb]uilds/
+Unity/[Ll]ogs/
+Unity/[Uu]ser[Ss]ettings/
+Unity/[Mm]emoryCaptures/
+Unity/[Rr]ecordings/
+
+# 에디터·IDE 생성 파일
+Unity/.vs/
+Unity/.vscode/
+Unity/.idea/
+Unity/*.csproj
+Unity/*.unityproj
+Unity/*.sln
+Unity/*.suo
+Unity/*.user
+Unity/*.userprefs
+Unity/*.pidb
+Unity/*.booproj
+Unity/*.svd
+Unity/*.pdb
+Unity/*.mdb
+Unity/*.opendb
+Unity/*.VC.db
+Unity/*.pidb.meta
+Unity/*.pdb.meta
+Unity/*.mdb.meta
+Unity/sysinfo.txt
+Unity/crashlytics-build.properties
+Unity/[Aa]ssets/[Ss]treamingAssets/aa*
+
+# 빌드 결과물
+*.apk
+*.aab
+*.unitypackage
+*.app
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Python (MCP·Spec Kit 도구)
+__pycache__/
+.venv/

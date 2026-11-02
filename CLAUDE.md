@@ -1,0 +1,31 @@
+# 표류 30일 (Drift30) — Claude 작업 규칙
+
+## 세션 시작 시
+- 새 세션이면 먼저 `docs/HANDOFF.md`를 읽고 현재 진행 상황과 다음 할 일을 파악한다.
+- 기획과 수치의 유일한 근거는 `docs/GAME_SPEC.md`다.
+- 개발 방식(SDD + 하이퍼 애자일 + Unity MCP)은 `docs/AI_STRATEGY.md`를 따른다.
+- 사용자는 한국어로 대화하며 공손한 말투를 선호한다. 답변은 한국어로 한다.
+
+## 프로젝트
+- 2D 탑다운 생존 시뮬레이션, 개인 과제 (21조 유영상).
+- Unity 6 LTS, URP 2D, C#. Unity 프로젝트는 `Unity/` 하위 폴더에 있다.
+- 입력 방식: (미정 — Input System / 기존 Input Manager 중 하나로 정하면 여기에 적는다)
+- 개발 환경: Windows, Claude Code + MCP for Unity(CoplayDev) + GitHub Spec Kit.
+
+## 코드 원칙
+- 수치는 코드에 직접 쓰지 않고 ScriptableObject(ItemData, RecipeData, ResourceNodeData, SurvivalConfig)에 둔다.
+- 참조는 [SerializeField] private 필드로 연결하고 FindObjectOfType는 쓰지 않는다.
+- 로직과 UI를 분리한다. 로직이 C# event로 알리고 UI가 구독한다.
+- 스크립트 하나에 책임 하나. 주석은 한글로, 이유 위주로 쓴다.
+
+## 확장 대비 원칙 (난이도·재난)
+- TimeManager는 하루 시작·밤 시작 등 시간 이벤트를 C# event로 알린다.
+- 생존 수치 감소 속도와 자원 재생성 시간에는 배율(multiplier) 값을 둔다.
+- 난이도는 SurvivalConfig 에셋을 바꿔 끼우는 것으로 구현할 수 있어야 한다.
+
+## 작업 방식
+- 기능 하나 = specs/ 폴더 하나 = Git 브랜치 하나. 통과한 기능만 main에 병합한다.
+- 스크립트를 바꾼 뒤에는 MCP로 콘솔을 읽고 에러가 0건이 될 때까지 고친다.
+- 태스크 범위 밖의 파일·오브젝트·에셋은 건드리지 않는다. 삭제는 먼저 물어본다.
+- 구현이 끝나면 사용자가 확인할 플레이 테스트 절차를 3~5개 제시한다.
+- 진행 상황이 바뀌면 `docs/HANDOFF.md`의 "현재 상태"와 "다음 할 일"을 갱신한다.
