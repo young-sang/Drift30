@@ -48,6 +48,14 @@ claude.ai 대화(2026-10-27 ~ 11-02)에서 정리한 내용을 Claude Code 세�
   - 피드백 ② 2차(2026-11-02): 카메라 지연 제거(플레이어에 붙음). 1차의 "늘리기" 방식이 화면을 10픽셀 단위로 끊어 움직여 프레임 저하처럼 보여 되돌림. 검은 줄은 여백 사본 시트(`*_tilemap_padded.png`)로 근본 해결 → **새 타일은 `_padded` 시트에서 고를 것** (ASSET_RESEARCH)
   - 콘솔의 "More than one global light" 오류는 `SampleScene`이 `Island`와 함께 열려 있어서였다. 사용자 동의로 `SampleScene`을 저장 없이 닫았다(테스트 오브젝트 `MCP_Test`, `MCP_ConnectionTest` 폐기, 2026-11-02). 이후 플레이 모드 콘솔 오류·경고 0건
   - MCP 팁: Unity 오브젝트에 `??`를 쓰면 안 된다(가짜 null). Unity 창에 포커스가 없으면 플레이 모드 시간이 멈춘다
+- 2026-11-02 002 채집·자원 재생성 (브랜치 `002-gathering-respawn`, 플레이 테스트 대기)
+  - 세부 기획서 확정: 자원 25개(큰 나무 8·돌무더기 4·덤불 4·풀숲 4·열매 덤불 3·야자수 2). **큰 나무는 그루터기로 남고 다시 자라지 않음, 돌무더기는 한 번만(2개 고정)**, 덤불류·야자수 코코넛만 재생성. 감지 1.2칸, E 연타 0.3초
+  - ⚠️ 이 결정은 GAME_SPEC 5-2·5-3과 다르다. 기획서 맨 아래 "GAME_SPEC 수정 제안"을 사용자가 반영해야 병합 가능(헌법 원칙 I)
+  - 스크립트 11개 `Scripts/{Data,Gathering,Inventory,UI}/`, SO `Data/Items/`(7)·`Data/ResourceNodes/`(6)·`GatheringConfig`·`SurvivalConfig`(하루 길이 480·재생성 배율), 프리팹 `Prefabs/Resources/` 6종, 씬 `ResourceNodes` 아래 25개 + `HUD` 캔버스, Player에 `ResourceGatherer`·`TemporaryStash`
+  - 그림: 시트 칸을 한 장씩 따로 PNG로 뽑아 `Art/Sprites/Resources/`에 둠(검은 줄 없음). 야자수·그루터기는 시트 팔레트로 직접 그림. 정렬 기준점은 밑동 0.5칸 위(플레이어 그림이 가운데 기준점이라 맞춤)
+  - `Renderer2D` 정렬을 Custom Axis (0,1,0)로 바꿈(나무 뒤로 가면 가려짐)
+  - 돌도끼(006) 전에는 `GatheringConfig`의 "Debug Has Stone Axe"로 시험. 인벤토리(003)에서 `TemporaryStash`와 왼쪽 위 글자를 교체
+  - MCP 팁: 스크립트를 바꾼 뒤 Unity 창에 포커스가 없으면 다시 불러오기가 끝나지 않아 MCP 연결이 끊긴다 → Unity 창을 한 번 클릭. `execute_code`는 codedom(C# 6)만 된다(튜플·Roslyn 안 됨). 화면 오버레이 UI는 카메라 렌더 캡처에 안 찍힌다
 - MCP for Unity Git URL: `https://github.com/CoplayDev/unity-mcp.git?path=/MCPForUnity#main` (버전 고정 시 `#v태그`). 설정은 Window → MCP for Unity → Configure All Detected Clients
 
 ## 다음 할 일 (순서대로)
@@ -56,7 +64,8 @@ claude.ai 대화(2026-10-27 ~ 11-02)에서 정리한 내용을 Claude Code 세�
 2. ~~헌법 생성~~ 완료 (v1.0.0)
 3. ~~Tilemap 섬 그리기~~ 완료 (`Assets/Scenes/Island.unity`, 그림 `docs/images/island_v2.png`)
 4. ~~001 플레이어 이동·카메라~~ 완료 (2026-11-02 main 병합, 회고 `specs/001-player-movement/retro.md`, 캐릭터 `TinyDungeon_112`)
-5. **002 채집·자원 재생성** — 세부 기획서 초안 `docs/design/002-*.md`부터 시작(피드백 ①은 세션 대화로). 근거 GAME_SPEC 5-2, 백로그 AI_STRATEGY 6장 002. 새 브랜치에서 진행
+5. **002 채집·자원 재생성** — 구현 완료, 플레이 테스트(피드백 ②) 대기. 절차는 `specs/002-gathering-respawn/quickstart.md`. 통과하면 GAME_SPEC 반영 확인 → `retro.md` → main 병합
+6. 003 인벤토리·UI — 세부 기획서 초안부터. `TemporaryStash`·`StashDebugText`를 교체
 
 ## 새 세션 첫 메시지 예시
 
