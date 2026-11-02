@@ -21,6 +21,7 @@ MonoBehaviour:
   zeroStatDamagePerSecond: 1
   healthRegenPerSecond: 0.1
   healthRegenThreshold: 50
+  springSipThirst: 25
   warningThreshold: 20
   warningFlashInterval: 0.5
   resourceRespawnMultiplier: 1
