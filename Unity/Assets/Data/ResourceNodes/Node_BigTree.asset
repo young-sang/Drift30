@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 89eb4d11ba316094fbb94ce64c308ea1, type: 3}
+  m_Name: Node_BigTree
+  m_EditorClassIdentifier: Assembly-CSharp::ResourceNodeData
+  displayName: "\uD070 \uB098\uBB34"
+  dropItem: {fileID: 11400000, guid: e8b32726d4a094546a7ac65f9cc2c223, type: 2}
+  dropMin: 2
+  dropMax: 2
+  requiredTool: {fileID: 11400000, guid: c1aa5f447fd2dcc4eae109634061cb14, type: 2}
+  toolMissingText: "\uB3C4\uB07C\uAC00 \uD544\uC694\uD558\uB2E4"
+  hitsRequired: 3
+  respawns: 0
+  respawnSeconds: 0
+  respawnDays: 0
+  vanishWhenDepleted: 0
