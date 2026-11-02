@@ -35,13 +35,20 @@ claude.ai 대화(2026-10-27 ~ 11-02)에서 정리한 내용을 Claude Code 세�
 - 2026-11-02 완료: 첫 커밋(`4c76b00`), MCP 최종 확인(`SampleScene`에 빈 오브젝트 `MCP_ConnectionTest` 생성 성공, 콘솔 에러 0건 — 씬은 저장하지 않음), 헌법 v1.0.0 생성(`.specify/memory/constitution.md`)
 - 2026-11-02 완료: 아트 팩 Kenney Tiny 4종 결정·임포트, `CREDITS.md` 생성
   - 콘솔에 Burst JIT DLL이 Windows Smart App Control에 막혔다는 경고가 뜬다. 에러는 아니고 다시 컴파일하면 사라진다. 보안 설정은 건드리지 않는다.
+- 2026-11-02 완료: 섬 맵 (`Assets/Scenes/Island.unity`) — AI가 생성하고 사용자가 2차안으로 확정
+  - 지도 64×48칸(밖으로 바다 6칸 더), 땅 약 1,070칸. 1칸 = 1유닛
+  - `Grid` 아래 Tilemap 3장: `Sea`(바다·물가, 001에서 충돌체 붙일 곳), `Ground`(풀), `Beach`(남쪽 모래사장, 봉화 설치 판정용)
+  - 샘물 연못 3×3칸: 동쪽 내륙 셀 (44~46, 27~29). `Sea` Tilemap에 포함되어 있다
+  - 사용 타일은 `Assets/Art/Tiles/`의 Tile 에셋 29종. `Main Camera`(직교 크기 25, 섬 전체가 보이는 위치)와 `Global Light 2D` 포함
+  - `SampleScene`에는 저장 안 된 변경과 MCP 테스트 오브젝트 `MCP_ConnectionTest`가 남아 있다 (정리 여부는 사용자에게 물어볼 것)
+  - 맵 크기·모래사장·샘물 위치는 아직 `GAME_SPEC.md`에 없다 → 001 스펙 작성 때 기획서에 추가
 - MCP for Unity Git URL: `https://github.com/CoplayDev/unity-mcp.git?path=/MCPForUnity#main` (버전 고정 시 `#v태그`). 설정은 Window → MCP for Unity → Configure All Detected Clients
 
 ## 다음 할 일 (순서대로)
 
 1. ~~환경 세팅~~ 완료
 2. ~~헌법 생성~~ 완료 (v1.0.0)
-3. **Tilemap 섬 그리기** — 바다·모래·풀, 001 시작 전에 사람이 직접. Tiny 팩 4종은 `Unity/Assets/Art/Kenney/`에 임포트 완료(16×16으로 잘라 둠). 지형은 `TinyBattle_tilemap`으로 Tile Palette를 만들어 그린다.
+3. ~~Tilemap 섬 그리기~~ 완료 (`Assets/Scenes/Island.unity`, 그림 `docs/images/island_v2.png`)
 4. **001 플레이어 이동·카메라** — `/speckit-specify`로 첫 반복 시작.
 
 ## 새 세션 첫 메시지 예시
