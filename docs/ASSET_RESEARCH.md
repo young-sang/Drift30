@@ -40,6 +40,7 @@
 - 보충 후보: [Light Masks](https://kenney.nl/assets/light-masks)(밤 조명), [Pixel UI Pack](https://kenney.nl/assets/pixel-ui-pack) 또는 [UI Pack - Pixel Adventure](https://kenney.nl/assets/ui-pack-pixel-adventure)(UI).
 - 알려진 빈칸: 캐릭터가 한 장짜리라 걷기 애니메이션이 없다(이동 시 좌우 뒤집기·흔들림으로 대신). 야자수·코코넛, 모닥불, 빗물받이, 구조 봉화는 미리보기에서 확인하지 못했다 → 받은 뒤 확인하고, 없으면 색 네모나 직접 수정으로 대체.
 - 임포트 (2026-11-02): `Unity/Assets/Art/Kenney/<팩>/<팩>_tilemap.png`(간격 없는 packed 시트)와 `License.txt`만 넣었다. Sprite Multiple, PPU 16, Point, Uncompressed, 밉맵 끔, 16×16 격자로 잘라 스프라이트 이름은 `<팩>_000`부터. 개별 타일 PNG와 Tiled 파일은 넣지 않았다.
+- **여백 사본 시트 (2026-11-02)**: packed 시트는 타일 사이 간격이 없어 홀수 해상도 창에서 옆 타일 테두리가 섞여 검은 줄이 생겼다. 그래서 각 칸 바깥으로 가장자리 픽셀을 1픽셀 늘려 붙인 `<팩>_tilemap_padded.png`(18×18 칸, 스프라이트 이름은 원본과 같음)를 만들어 쓴다. 지금 TinyBattle·TinyTown·TinyDungeon이 있고, **새 Tile·스프라이트는 `_padded` 시트에서 고른다.** 다른 팩을 쓰기 시작하면 같은 방식으로 사본을 만든다.
 - 받은 시트를 보니 야자수·코코넛·모닥불·빗물받이·봉화는 없다. 색 네모나 기존 그림 수정으로 대체한다.
 - 다른 후보(Ninja Adventure, Tiny Swords, Sprout Lands)는 비교 후 제외했다.
 

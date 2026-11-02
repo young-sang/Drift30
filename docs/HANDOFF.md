@@ -41,8 +41,13 @@ claude.ai 대화(2026-10-27 ~ 11-02)에서 정리한 내용을 Claude Code 세�
   - `Grid` 아래 Tilemap 3장: `Sea`(바다·물가, 001에서 충돌체 붙일 곳), `Ground`(풀), `Beach`(남쪽 모래사장, 봉화 설치 판정용)
   - 샘물 연못 3×3칸: 동쪽 내륙 셀 (44~46, 27~29). `Sea` Tilemap에 포함되어 있다
   - 사용 타일은 `Assets/Art/Tiles/`의 Tile 에셋 29종. `Main Camera`(직교 크기 25, 섬 전체가 보이는 위치)와 `Global Light 2D` 포함
-  - `SampleScene`에는 저장 안 된 변경과 MCP 테스트 오브젝트 `MCP_ConnectionTest`가 남아 있다 (정리 여부는 사용자에게 물어볼 것)
+  - (해결) `SampleScene`의 저장 안 된 MCP 테스트 오브젝트는 2026-11-02 폐기하고 씬을 닫았다
   - 맵 크기·모래사장·샘물 위치는 아직 `GAME_SPEC.md`에 없다 → 001 스펙 작성 때 AI가 추가할 문장을 제안하고 사용자가 기획서에 반영
+- 2026-11-02 001 구현: 스크립트 `Assets/Scripts/{Data,Player,CameraSystem}/` 6개, 설정 에셋 `Assets/Data/PlayerMovementConfig.asset`·`CameraConfig.asset`, `Sea`에 충돌체, `Player`(시작 31.5, 15.5), `Main Camera`에 Pixel Perfect Camera(192×108 = 1080p에서 가로 12칸, 정수 배율)
+  - 피드백 ② 1차(2026-11-02): 화면 24칸 → 12칸, 게임 화면의 검은 가로줄 수정(간격 없는 타일 시트 + 홀수 해상도 문제 → 기준 해상도로 그린 뒤 늘리고 세로 픽셀은 항상 짝수). 이제 창 크기와 상관없이 같은 범위가 보인다. Game 뷰 비율이 16:9가 아니면 양옆·위아래에 검은 여백이 생기는 건 정상
+  - 피드백 ② 2차(2026-11-02): 카메라 지연 제거(플레이어에 붙음). 1차의 "늘리기" 방식이 화면을 10픽셀 단위로 끊어 움직여 프레임 저하처럼 보여 되돌림. 검은 줄은 여백 사본 시트(`*_tilemap_padded.png`)로 근본 해결 → **새 타일은 `_padded` 시트에서 고를 것** (ASSET_RESEARCH)
+  - 콘솔의 "More than one global light" 오류는 `SampleScene`이 `Island`와 함께 열려 있어서였다. 사용자 동의로 `SampleScene`을 저장 없이 닫았다(테스트 오브젝트 `MCP_Test`, `MCP_ConnectionTest` 폐기, 2026-11-02). 이후 플레이 모드 콘솔 오류·경고 0건
+  - MCP 팁: Unity 오브젝트에 `??`를 쓰면 안 된다(가짜 null). Unity 창에 포커스가 없으면 플레이 모드 시간이 멈춘다
 - MCP for Unity Git URL: `https://github.com/CoplayDev/unity-mcp.git?path=/MCPForUnity#main` (버전 고정 시 `#v태그`). 설정은 Window → MCP for Unity → Configure All Detected Clients
 
 ## 다음 할 일 (순서대로)
@@ -50,7 +55,8 @@ claude.ai 대화(2026-10-27 ~ 11-02)에서 정리한 내용을 Claude Code 세�
 1. ~~환경 세팅~~ 완료
 2. ~~헌법 생성~~ 완료 (v1.0.0)
 3. ~~Tilemap 섬 그리기~~ 완료 (`Assets/Scenes/Island.unity`, 그림 `docs/images/island_v2.png`)
-4. **001 플레이어 이동·카메라** — 세부 기획서 초안 `docs/design/001-player-movement.md` 작성 완료(2026-11-02). **사용자 피드백 ① 대기 중.** "확정"되면 `/speckit-specify`부터 구현까지 진행.
+4. ~~001 플레이어 이동·카메라~~ 완료 (2026-11-02 main 병합, 회고 `specs/001-player-movement/retro.md`, 캐릭터 `TinyDungeon_112`)
+5. **002 채집·자원 재생성** — 세부 기획서 초안 `docs/design/002-*.md`부터 시작(피드백 ①은 세션 대화로). 근거 GAME_SPEC 5-2, 백로그 AI_STRATEGY 6장 002. 새 브랜치에서 진행
 
 ## 새 세션 첫 메시지 예시
 
