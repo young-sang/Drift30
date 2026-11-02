@@ -14,11 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GatheringConfig
   detectRadius: 1.2
   gatherCooldown: 0.3
-  debugHasStoneAxe: 0
-  stoneAxe: {fileID: 11400000, guid: c1aa5f447fd2dcc4eae109634061cb14, type: 2}
-  debugHasPickaxe: 0
-  pickaxe: {fileID: 11400000, guid: 26f0490666661b84bbaa2a090372c190, type: 2}
   gatheredFormat: +{0} {1}
+  containerFilledFormat: "{0}\uC744 \uCC44\uC6E0\uB2E4"
   floatingTextDuration: 1
   floatingTextRise: 0.75
   floatingTextStartHeight: 1.2

@@ -14,5 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   id: stone
   displayName: "\uB3CC"
+  kind: 0
   icon: {fileID: 21300000, guid: 90babe3639c68c74ba8254be872f5f58, type: 3}
   maxStack: 20
+  hungerRestore: 0
+  thirstRestore: 0
+  healthRestore: 0
+  maxCharges: 0
+  chargeThirstRestore: 0

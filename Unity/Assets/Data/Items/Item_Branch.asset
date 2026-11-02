@@ -14,5 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   id: branch
   displayName: "\uB098\uBB47\uAC00\uC9C0"
+  kind: 0
   icon: {fileID: 21300000, guid: 582292185ee6ac64ca30237b7f419fba, type: 3}
   maxStack: 20
+  hungerRestore: 0
+  thirstRestore: 0
+  healthRestore: 0
+  maxCharges: 0
+  chargeThirstRestore: 0

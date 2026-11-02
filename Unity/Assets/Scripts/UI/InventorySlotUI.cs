@@ -31,8 +31,15 @@ public class InventorySlotUI : MonoBehaviour, IPointerClickHandler, IPointerEnte
         bool empty = slot.IsEmpty;
         icon.enabled = !empty;
         icon.sprite = empty ? null : slot.Item.Icon;
-        // 한 개짜리는 숫자가 없어도 알 수 있어 화면을 덜 어지럽힌다
-        countLabel.text = !empty && slot.Count > 1 ? slot.Count.ToString() : string.Empty;
+        // 한 개짜리는 숫자가 없어도 알 수 있어 화면을 덜 어지럽힌다. 물병은 개수 대신 남은 횟수를 보인다
+        if (!empty && slot.Item.IsWaterContainer)
+        {
+            countLabel.text = slot.Charges.ToString();
+        }
+        else
+        {
+            countLabel.text = !empty && slot.Count > 1 ? slot.Count.ToString() : string.Empty;
+        }
 
         if (flash)
         {

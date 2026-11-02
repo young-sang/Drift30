@@ -14,8 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   id: coconut
   displayName: "\uCF54\uCF54\uB11B"
+  kind: 2
   icon: {fileID: 21300000, guid: 508f84fa19d84a14e8c283a316992ad1, type: 3}
   maxStack: 20
   hungerRestore: 10
   thirstRestore: 20
   healthRestore: 0
+  maxCharges: 0
+  chargeThirstRestore: 0

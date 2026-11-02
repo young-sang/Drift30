@@ -1,7 +1,17 @@
 using UnityEngine;
 
+// 아이템 종류 (GAME_SPEC 5-7)
+public enum ItemKind
+{
+    Resource,
+    Tool,
+    Food,
+    Consumable,
+    Placeable
+}
+
 // 아이템 한 종류. 채집·인벤토리·제작이 모두 이 에셋을 같은 아이템의 기준으로 쓴다.
-// GAME_SPEC 5-7의 나머지 필드(종류, 설치 프리팹)는 필요한 단계(006~007)에서 추가한다.
+// GAME_SPEC 5-7의 설치 프리팹은 007에서 추가한다.
 [CreateAssetMenu(fileName = "Item_", menuName = "Drift30/Item Data")]
 public class ItemData : ScriptableObject
 {
@@ -11,10 +21,12 @@ public class ItemData : ScriptableObject
     [Tooltip("화면에 보이는 이름")]
     [SerializeField] private string displayName;
 
+    [SerializeField] private ItemKind kind;
+
     [Tooltip("가방 칸 아이콘 (16×16)")]
     [SerializeField] private Sprite icon;
 
-    [Tooltip("가방 한 칸에 쌓이는 최대 개수. 세부 기획서 003: 자원 20, 도구 1")]
+    [Tooltip("가방 한 칸에 쌓이는 최대 개수. 세부 기획서 003·006")]
     [SerializeField] private int maxStack = 20;
 
     [Header("먹었을 때 회복량 (GAME_SPEC 5-4). 하나라도 0보다 크면 먹을 수 있다")]
@@ -22,14 +34,25 @@ public class ItemData : ScriptableObject
     [SerializeField] private float thirstRestore;
     [SerializeField] private float healthRestore;
 
+    [Header("물 담기 (물병, GAME_SPEC 5-3). 0이면 물을 담지 않는다")]
+    [Tooltip("샘에서 채우면 담기는 횟수")]
+    [SerializeField] private int maxCharges;
+
+    [Tooltip("한 번 마실 때 오르는 갈증")]
+    [SerializeField] private float chargeThirstRestore;
+
     public string Id => id;
     public string DisplayName => displayName;
+    public ItemKind Kind => kind;
     public Sprite Icon => icon;
     public int MaxStack => maxStack;
     public float HungerRestore => hungerRestore;
     public float ThirstRestore => thirstRestore;
     public float HealthRestore => healthRestore;
     public bool IsConsumable => hungerRestore > 0f || thirstRestore > 0f || healthRestore > 0f;
+    public int MaxCharges => maxCharges;
+    public float ChargeThirstRestore => chargeThirstRestore;
+    public bool IsWaterContainer => maxCharges > 0;
 
     private void OnValidate()
     {
@@ -37,5 +60,12 @@ public class ItemData : ScriptableObject
         hungerRestore = Mathf.Max(0f, hungerRestore);
         thirstRestore = Mathf.Max(0f, thirstRestore);
         healthRestore = Mathf.Max(0f, healthRestore);
+        maxCharges = Mathf.Max(0, maxCharges);
+        chargeThirstRestore = Mathf.Max(0f, chargeThirstRestore);
+        // 남은 횟수는 칸마다 따로 가지므로 물병은 한 칸에 하나만 둔다
+        if (maxCharges > 0)
+        {
+            maxStack = 1;
+        }
     }
 }
