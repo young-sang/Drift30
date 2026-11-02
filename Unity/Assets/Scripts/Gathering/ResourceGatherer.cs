@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-// 플레이어 주변의 E 대상(자원, 샘물)을 감지해 가장 가까운 것을 고르고, E를 누르면 채집하거나 마신다 (GAME_SPEC 3장).
+// 플레이어 주변의 E 대상(자원, 샘물)을 감지해 가장 가까운 것을 고르고, E를 누르면 채집하거나 마시거나 물병을 채운다 (GAME_SPEC 3장).
 // 화면 표시는 하지 않고 event로만 알린다. UI가 구독한다.
 public class ResourceGatherer : MonoBehaviour
 {
@@ -28,6 +28,7 @@ public class ResourceGatherer : MonoBehaviour
     public event Action<ItemData> InventoryFull;
     // 마신 양 (갈증)
     public event Action<float> Drank;
+    public event Action<ItemData> ContainerFilled;
 
     public Interactable CurrentTarget { get; private set; }
 
@@ -104,9 +105,19 @@ public class ResourceGatherer : MonoBehaviour
         }
     }
 
+    // 덜 찬 물병이 있으면 한 모금 대신 물병을 채운다 (세부 기획서 006 Q3).
     // 샘물은 무한하고 갈증이 가득이어도 마실 수 있다 (세부 기획서 005 Q2)
     private void Drink()
     {
+        int container = inventory.FindContainerToFill();
+        if (container >= 0)
+        {
+            ItemData bottle = inventory.GetSlot(container).Item;
+            inventory.SetCharges(container, bottle.MaxCharges);
+            ContainerFilled?.Invoke(bottle);
+            return;
+        }
+
         float amount = survivalConfig.SpringSipThirst;
         stats.Restore(StatType.Thirst, amount);
         Drank?.Invoke(amount);

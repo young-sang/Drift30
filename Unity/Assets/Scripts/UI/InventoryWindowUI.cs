@@ -117,12 +117,12 @@ public class InventoryWindowUI : MonoBehaviour
         }
     }
 
-    // 먹을 수 있는 칸만 설명한다. 다 먹어 빈칸이 되면 설명도 지운다
+    // 먹을 수 있는 칸(음식·붕대·물병)만 설명한다. 다 먹어 빈칸이 되면 설명도 지운다
     private void RefreshDescription()
     {
         Inventory.Slot slot = hoveredIndex >= 0 ? inventory.GetSlot(hoveredIndex) : default;
-        bool show = hoveredIndex >= 0 && !slot.IsEmpty && slot.Item.IsConsumable;
-        descriptionLabel.text = show ? ItemEffectText.Describe(slot.Item) : string.Empty;
+        bool show = hoveredIndex >= 0 && !slot.IsEmpty && (slot.Item.IsConsumable || slot.Item.IsWaterContainer);
+        descriptionLabel.text = show ? ItemEffectText.Describe(slot.Item, slot.Charges) : string.Empty;
     }
 
     private void RefreshAll()

@@ -14,5 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   id: log
   displayName: "\uD1B5\uB098\uBB34"
+  kind: 0
   icon: {fileID: 21300000, guid: a0f250a914768294eba0c9f6610d15d9, type: 3}
   maxStack: 20
+  hungerRestore: 0
+  thirstRestore: 0
+  healthRestore: 0
+  maxCharges: 0
+  chargeThirstRestore: 0

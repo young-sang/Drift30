@@ -15,6 +15,7 @@ public class FloatingTextUI : MonoBehaviour
 
     [SerializeField] private ResourceGatherer gatherer;
     [SerializeField] private ItemConsumer consumer;
+    [SerializeField] private Crafter crafter;
     [SerializeField] private GatheringConfig config;
     [SerializeField] private InventoryConfig inventoryConfig;
     [SerializeField] private Camera worldCamera;
@@ -34,6 +35,9 @@ public class FloatingTextUI : MonoBehaviour
         gatherer.InventoryFull += HandleInventoryFull;
         gatherer.Drank += HandleDrank;
         consumer.Consumed += HandleConsumed;
+        gatherer.ContainerFilled += HandleContainerFilled;
+        crafter.Crafted += HandleCrafted;
+        crafter.CraftFailed += HandleCraftFailed;
     }
 
     private void OnDisable()
@@ -43,6 +47,28 @@ public class FloatingTextUI : MonoBehaviour
         gatherer.InventoryFull -= HandleInventoryFull;
         gatherer.Drank -= HandleDrank;
         consumer.Consumed -= HandleConsumed;
+        gatherer.ContainerFilled -= HandleContainerFilled;
+        crafter.Crafted -= HandleCrafted;
+        crafter.CraftFailed -= HandleCraftFailed;
+    }
+
+    private void HandleContainerFilled(ItemData container)
+    {
+        Spawn(string.Format(config.ContainerFilledFormat, container.DisplayName));
+    }
+
+    private void HandleCrafted(RecipeData recipe)
+    {
+        Spawn(string.Format(config.GatheredFormat, recipe.ResultCount, recipe.Result.DisplayName));
+    }
+
+    // 재료 부족·모닥불 조건은 목록에서 이미 보이므로, 눌렀을 때 알려 줄 것은 가방이 찬 경우뿐이다
+    private void HandleCraftFailed(RecipeData recipe, CraftBlock block)
+    {
+        if (block == CraftBlock.NoRoom)
+        {
+            Spawn(inventoryConfig.InventoryFullText);
+        }
     }
 
     // 가득이라 실제로 덜 올라도 아이템 회복량을 그대로 보인다 (세부 기획서 005 Q2)

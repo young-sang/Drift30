@@ -11,22 +11,12 @@ public class GatheringConfig : ScriptableObject
     [Tooltip("연속 채집 최소 간격 (초). 큰 나무 3번 치기가 한순간에 끝나지 않게")]
     [SerializeField] private float gatherCooldown = 0.3f;
 
-    [Header("디버그 (도구 제작 006 전까지)")]
-    [Tooltip("켜면 돌도끼를 가진 것으로 친다")]
-    [SerializeField] private bool debugHasStoneAxe;
-
-    [Tooltip("디버그 체크가 대신하는 도구")]
-    [SerializeField] private ItemData stoneAxe;
-
-    [Tooltip("켜면 곡괭이를 가진 것으로 친다")]
-    [SerializeField] private bool debugHasPickaxe;
-
-    [Tooltip("디버그 체크가 대신하는 도구")]
-    [SerializeField] private ItemData pickaxe;
-
     [Header("문구")]
-    [Tooltip("채집했을 때. {0} = 개수, {1} = 아이템 이름")]
+    [Tooltip("채집·제작으로 얻었을 때. {0} = 개수, {1} = 아이템 이름")]
     [SerializeField] private string gatheredFormat = "+{0} {1}";
+
+    [Tooltip("샘에서 물병을 채웠을 때. {0} = 아이템 이름")]
+    [SerializeField] private string containerFilledFormat = "{0}을 채웠다";
 
     [Header("연출")]
     [Tooltip("머리 위 글자가 보이는 시간 (초)")]
@@ -49,11 +39,8 @@ public class GatheringConfig : ScriptableObject
 
     public float DetectRadius => detectRadius;
     public float GatherCooldown => gatherCooldown;
-    public bool DebugHasStoneAxe => debugHasStoneAxe;
-    public ItemData StoneAxe => stoneAxe;
-    public bool DebugHasPickaxe => debugHasPickaxe;
-    public ItemData Pickaxe => pickaxe;
     public string GatheredFormat => gatheredFormat;
+    public string ContainerFilledFormat => containerFilledFormat;
     public float FloatingTextDuration => floatingTextDuration;
     public float FloatingTextRise => floatingTextRise;
     public float FloatingTextStartHeight => floatingTextStartHeight;

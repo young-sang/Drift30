@@ -14,5 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   id: pickaxe
   displayName: "\uACE1\uAD2D\uC774"
+  kind: 1
   icon: {fileID: 21300000, guid: dae97ab6ab72c884abdae2a007e8d7dc, type: 3}
   maxStack: 1
+  hungerRestore: 0
+  thirstRestore: 0
+  healthRestore: 0
+  maxCharges: 0
+  chargeThirstRestore: 0
