@@ -75,7 +75,7 @@ claude.ai 대화(2026-10-27 ~ 11-02)에서 정리한 내용을 Claude Code 세�
   - 새 스크립트: `Interactable`, `WaterSource`, `ItemConsumer`, `ItemEffectText`. `ItemData` 회복량 3개, `SurvivalStats.Restore`, `Inventory.RemoveFromSlot`, `SurvivalConfig.springSipThirst`
   - 씬: `Spring`(연못 위 3×3 트리거, 중심 45.5, 28.5), 가방 창 아래 설명 글자, **HUD에 `GraphicRaycaster` 추가** — 004 게임 오버 버튼도 그동안 마우스로는 안 눌렸을 것(Enter는 됨)
   - 화면 `docs/images/005_eat_drink.png`
-- 2026-11-02 006 제작 시스템 (브랜치 `006-crafting`, 플레이 테스트 대기)
+- 2026-11-02 006 제작 시스템 (2026-11-02 main 병합)
   - 세부 기획서 확정: 제작법 11종(GAME_SPEC 5-3, 곡괭이 = 나뭇가지 3 + 섬유 2), Tab으로 가방 오른쪽에 제작 목록, 즉시 제작, 물병은 샘에서 E로 채움(덜 찬 물병 우선, 모두 가득이면 한 모금)·클릭으로 갈증 +30·빈 물병 유지, 붕대 체력 +25
   - 스크립트: `RecipeData`, `Crafter`(CanCraft·TryCraft, `IsNearCampfire`는 007이 켬), `RecipeRowUI`, `CraftingWindowUI`. `Inventory`는 사본에서 빼기·넣기를 시험하는 `TryExchange`(전부 아니면 없음)와 칸별 `Charges`(물병) 추가. `ItemData`에 종류(5-7)·물 담기 필드
   - **`DebugStartingTools`와 `GatheringConfig`의 디버그 도구 필드를 지웠다** — 이제 도구는 제작으로만 얻는다
@@ -93,8 +93,8 @@ claude.ai 대화(2026-10-27 ~ 11-02)에서 정리한 내용을 Claude Code 세�
 6. ~~003 인벤토리·UI~~ 완료 (2026-11-02 main 병합, 회고 `specs/003-inventory-ui/retro.md`)
 7. ~~004 생존 수치·게임 오버~~ 완료 (2026-11-02 main 병합, 회고 `specs/004-survival-stats/retro.md`)
 8. ~~005 먹기·마시기·샘물~~ 완료 (2026-11-02 main 병합, 회고 `specs/005-eat-drink/retro.md`)
-9. **006 제작 시스템** — 구현 완료, 플레이 테스트(피드백 ②) 대기. 절차는 `specs/006-crafting/quickstart.md`. 통과하면 `retro.md` → main 병합
-10. 007 설치물(모닥불·거처·빗물받이) — 세부 기획서 초안부터. 가방의 설치물 놓기, `Crafter.IsNearCampfire` 연결(구운 열매), 빗물받이 물
+9. ~~006 제작 시스템~~ 완료 (2026-11-02 main 병합, 회고 `specs/006-crafting/retro.md`)
+10. **007 설치물(모닥불·거처·빗물받이)** — 세부 기획서 초안 `docs/design/007-*.md`부터(피드백 ①은 세션 대화로). 근거 GAME_SPEC 5-3·5-4, 백로그 AI_STRATEGY 6장 007. 새 브랜치에서 진행. 가방의 설치물 놓기, `Crafter.IsNearCampfire` 연결(구운 열매), 빗물받이 물
 
 ## 새 세션 첫 메시지 예시
 
