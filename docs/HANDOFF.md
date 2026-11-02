@@ -43,6 +43,10 @@ claude.ai 대화(2026-10-27 ~ 11-02)에서 정리한 내용을 Claude Code 세�
   - 사용 타일은 `Assets/Art/Tiles/`의 Tile 에셋 29종. `Main Camera`(직교 크기 25, 섬 전체가 보이는 위치)와 `Global Light 2D` 포함
   - `SampleScene`에는 저장 안 된 변경과 MCP 테스트 오브젝트 `MCP_ConnectionTest`가 남아 있다 (정리 여부는 사용자에게 물어볼 것)
   - 맵 크기·모래사장·샘물 위치는 아직 `GAME_SPEC.md`에 없다 → 001 스펙 작성 때 AI가 추가할 문장을 제안하고 사용자가 기획서에 반영
+- 2026-11-02 001 구현: 스크립트 `Assets/Scripts/{Data,Player,CameraSystem}/` 6개, 설정 에셋 `Assets/Data/PlayerMovementConfig.asset`·`CameraConfig.asset`, `Sea`에 충돌체, `Player`(시작 31.5, 15.5), `Main Camera`에 Pixel Perfect Camera(384×216 = 가로 24칸)
+  - Game 뷰가 1920×1080보다 작으면 Pixel Perfect Camera가 정수 배율을 지키느라 더 넓게 보인다. 플레이 테스트 때 Game 뷰 해상도를 1920×1080으로 둘 것
+  - `SampleScene`이 `Island`와 함께 열려 있어 "global light 2개" 경고가 뜬다. `SampleScene`에는 저장 안 된 테스트 오브젝트(`MCP_Test`, `MCP_ConnectionTest`)가 있어 닫지 않았다 → 정리 여부를 사용자에게 물어볼 것
+  - MCP 팁: Unity 오브젝트에 `??`를 쓰면 안 된다(가짜 null). Unity 창에 포커스가 없으면 플레이 모드 시간이 멈춘다
 - MCP for Unity Git URL: `https://github.com/CoplayDev/unity-mcp.git?path=/MCPForUnity#main` (버전 고정 시 `#v태그`). 설정은 Window → MCP for Unity → Configure All Detected Clients
 
 ## 다음 할 일 (순서대로)
@@ -50,7 +54,7 @@ claude.ai 대화(2026-10-27 ~ 11-02)에서 정리한 내용을 Claude Code 세�
 1. ~~환경 세팅~~ 완료
 2. ~~헌법 생성~~ 완료 (v1.0.0)
 3. ~~Tilemap 섬 그리기~~ 완료 (`Assets/Scenes/Island.unity`, 그림 `docs/images/island_v2.png`)
-4. **001 플레이어 이동·카메라** — 세부 기획서 `docs/design/001-player-movement.md` **확정**(2026-11-02, 화면 가로 24칸·통통 튀기 반영). 다음은 `/speckit-specify`부터 구현까지 AI가 진행 → 피드백 ② 플레이 테스트.
+4. **001 플레이어 이동·카메라** — 구현 완료(브랜치 `001-player-movement`, 2026-11-02). **사용자 피드백 ② 플레이 테스트 대기 중.** 캐릭터 후보 3개(`TinyDungeon_112` 기본·`085`·`099`, 그림 `docs/images/001_character_candidates.png`) 중 선택도 받을 것. 통과하면 `retro.md` 작성 → main 병합.
 
 ## 새 세션 첫 메시지 예시
 
