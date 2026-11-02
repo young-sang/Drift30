@@ -16,7 +16,7 @@ claude.ai 대화(2026-10-27 ~ 11-02)에서 정리한 내용을 Claude Code 세�
 | 입력 방식 | Input System 패키지만 사용 (템플릿 기본 포함, 2026-11-02 결정) | CLAUDE.md, 헌법 |
 | 아트 | Kenney Tiny 시리즈(Battle·Farm·Town·Dungeon), 16×16, CC0. PPU 16 (2026-11-02 결정) | ASSET_RESEARCH "최종 선택" |
 | 폴더 구조 | `Drift30/` 루트에 문서·specs, Unity 프로젝트는 `Drift30/Unity/` | AI_STRATEGY 3장 |
-| AI 역할·승인 | 승인은 spec·플레이 테스트 2번. 기획서는 사용자만 수정, 맵·밸런스·커밋·병합은 AI. 기능마다 `retro.md` (2026-11-02 결정) | AI_STRATEGY 4-1·4-2, CLAUDE.md |
+| AI 역할·피드백 | 단계마다 AI가 세부 기획서(`docs/design/`) 초안 → 피드백 ① → 확정 후 AI가 구현까지 → 플레이 테스트 피드백 ②. GAME_SPEC은 사용자만 수정, 맵·밸런스·커밋·병합은 AI. 기능마다 `retro.md` (2026-11-02 결정, 헌법 v2.0.0) | AI_STRATEGY 4-1·4-1-1·4-2, CLAUDE.md |
 | 과제 규정 | 수업의 AI 사용 제한·공개 의무 없음 (2026-11-02 확인) | AI_STRATEGY 7장 |
 
 ## 아직 정하지 않은 것
@@ -50,7 +50,7 @@ claude.ai 대화(2026-10-27 ~ 11-02)에서 정리한 내용을 Claude Code 세�
 1. ~~환경 세팅~~ 완료
 2. ~~헌법 생성~~ 완료 (v1.0.0)
 3. ~~Tilemap 섬 그리기~~ 완료 (`Assets/Scenes/Island.unity`, 그림 `docs/images/island_v2.png`)
-4. **001 플레이어 이동·카메라** — `/speckit-specify`로 첫 반복 시작.
+4. **001 플레이어 이동·카메라** — 세부 기획서 초안 `docs/design/001-player-movement.md` 작성 완료(2026-11-02). **사용자 피드백 ① 대기 중.** "확정"되면 `/speckit-specify`부터 구현까지 진행.
 
 ## 새 세션 첫 메시지 예시
 
