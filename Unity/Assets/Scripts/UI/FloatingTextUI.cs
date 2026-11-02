@@ -15,6 +15,7 @@ public class FloatingTextUI : MonoBehaviour
 
     [SerializeField] private ResourceGatherer gatherer;
     [SerializeField] private GatheringConfig config;
+    [SerializeField] private InventoryConfig inventoryConfig;
     [SerializeField] private Camera worldCamera;
 
     [Tooltip("글자가 따라다닐 대상 (플레이어)")]
@@ -29,12 +30,19 @@ public class FloatingTextUI : MonoBehaviour
     {
         gatherer.Gathered += HandleGathered;
         gatherer.ToolMissing += HandleToolMissing;
+        gatherer.InventoryFull += HandleInventoryFull;
     }
 
     private void OnDisable()
     {
         gatherer.Gathered -= HandleGathered;
         gatherer.ToolMissing -= HandleToolMissing;
+        gatherer.InventoryFull -= HandleInventoryFull;
+    }
+
+    private void HandleInventoryFull(ItemData item)
+    {
+        Spawn(inventoryConfig.InventoryFullText);
     }
 
     private void HandleGathered(ItemData item, int amount)

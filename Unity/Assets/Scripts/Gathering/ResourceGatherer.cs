@@ -8,7 +8,7 @@ using UnityEngine.InputSystem;
 public class ResourceGatherer : MonoBehaviour
 {
     [SerializeField] private GatheringConfig config;
-    [SerializeField] private TemporaryStash stash;
+    [SerializeField] private Inventory inventory;
 
     [Tooltip("Player/Interact (E). 템플릿 액션에 Hold가 걸려 있어 누른 순간만 읽는다")]
     [SerializeField] private InputActionReference interactAction;
@@ -21,6 +21,7 @@ public class ResourceGatherer : MonoBehaviour
     public event Action<ItemData, int> Gathered;
     // 안내 문구가 자원 종류마다 달라("도끼가 필요하다" / "곡괭이가 필요하다") 자원 데이터를 넘긴다
     public event Action<ResourceNodeData> ToolMissing;
+    public event Action<ItemData> InventoryFull;
 
     public ResourceNode CurrentTarget { get; private set; }
 
@@ -94,24 +95,30 @@ public class ResourceGatherer : MonoBehaviour
             return;
         }
 
+        // 얻는 개수는 마지막 타격에서 정해지므로, 그 전에 자리를 확인해야 자원이 헛되이 사라지지 않는다.
+        // 범위 드롭은 최대치로 확인해 굴림 결과와 상관없이 넘치지 않게 한다 (세부 기획서 003 Q3)
+        bool lastHit = CurrentTarget.HitsLeft == 1;
+        if (lastHit && !inventory.CanAdd(data.DropItem, data.DropMax))
+        {
+            InventoryFull?.Invoke(data.DropItem);
+            return;
+        }
+
         int amount = CurrentTarget.Strike();
         if (amount <= 0)
         {
             return;
         }
 
-        stash.Add(data.DropItem, amount);
+        inventory.TryAdd(data.DropItem, amount);
         Gathered?.Invoke(data.DropItem, amount);
         // 다 캔 자원은 바로 대상에서 빠진다
         SetTarget(FindNearestAvailable());
     }
 
-    // 006(제작)에서 인벤토리에 도구가 있는지로 바꾼다. 지금은 디버그 체크로 대신한다.
     private bool HasTool(ItemData tool)
     {
-        return tool == null
-            || (config.DebugHasStoneAxe && tool == config.StoneAxe)
-            || (config.DebugHasPickaxe && tool == config.Pickaxe);
+        return tool == null || inventory.Has(tool);
     }
 
     private void SetTarget(ResourceNode target)

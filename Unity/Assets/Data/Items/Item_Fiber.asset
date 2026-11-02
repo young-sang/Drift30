@@ -14,4 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   id: fiber
   displayName: "\uC12C\uC720"
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: 1e7270bbb0e178349b105946a23c4991, type: 3}
+  maxStack: 20
