@@ -55,7 +55,8 @@ claude.ai 대화(2026-10-27 ~ 11-02)에서 정리한 내용을 Claude Code 세�
 1. ~~환경 세팅~~ 완료
 2. ~~헌법 생성~~ 완료 (v1.0.0)
 3. ~~Tilemap 섬 그리기~~ 완료 (`Assets/Scenes/Island.unity`, 그림 `docs/images/island_v2.png`)
-4. **001 플레이어 이동·카메라** — 구현 완료(브랜치 `001-player-movement`, 2026-11-02). **사용자 피드백 ② 플레이 테스트 대기 중.** 캐릭터 후보 3개(`TinyDungeon_112` 기본·`085`·`099`, 그림 `docs/images/001_character_candidates.png`) 중 선택도 받을 것. 통과하면 `retro.md` 작성 → main 병합.
+4. ~~001 플레이어 이동·카메라~~ 완료 (2026-11-02 main 병합, 회고 `specs/001-player-movement/retro.md`, 캐릭터 `TinyDungeon_112`)
+5. **002 채집·자원 재생성** — 세부 기획서 초안 `docs/design/002-*.md`부터 시작(피드백 ①은 세션 대화로). 근거 GAME_SPEC 5-2, 백로그 AI_STRATEGY 6장 002. 새 브랜치에서 진행
 
 ## 새 세션 첫 메시지 예시
 
