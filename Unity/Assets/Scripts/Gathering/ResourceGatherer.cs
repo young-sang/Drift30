@@ -26,8 +26,7 @@ public class ResourceGatherer : MonoBehaviour
     private void Awake()
     {
         // 덤불처럼 지나갈 수 있는 자원은 트리거라서 트리거도 잡아야 한다
-        filter = new ContactFilter2D();
-        filter.NoFilter();
+        filter = ContactFilter2D.noFilter;
         filter.useTriggers = true;
     }
 
