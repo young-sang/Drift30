@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
-// 플레이어 머리 위에 "+2 나뭇가지"나 "도끼가 필요하다"를 띄워 위로 떠오르며 사라지게 한다.
+// 플레이어 머리 위에 "+2 나뭇가지", "도끼가 필요하다", "+12 배고픔" 같은 글자를 띄워 위로 떠오르며 사라지게 한다.
 // 카메라 이동 뒤 위치로 맞추려고 GatherPromptUI처럼 실행 순서를 늦춘다.
 [DefaultExecutionOrder(100)]
 public class FloatingTextUI : MonoBehaviour
@@ -14,6 +14,7 @@ public class FloatingTextUI : MonoBehaviour
     }
 
     [SerializeField] private ResourceGatherer gatherer;
+    [SerializeField] private ItemConsumer consumer;
     [SerializeField] private GatheringConfig config;
     [SerializeField] private InventoryConfig inventoryConfig;
     [SerializeField] private Camera worldCamera;
@@ -31,6 +32,8 @@ public class FloatingTextUI : MonoBehaviour
         gatherer.Gathered += HandleGathered;
         gatherer.ToolMissing += HandleToolMissing;
         gatherer.InventoryFull += HandleInventoryFull;
+        gatherer.Drank += HandleDrank;
+        consumer.Consumed += HandleConsumed;
     }
 
     private void OnDisable()
@@ -38,6 +41,19 @@ public class FloatingTextUI : MonoBehaviour
         gatherer.Gathered -= HandleGathered;
         gatherer.ToolMissing -= HandleToolMissing;
         gatherer.InventoryFull -= HandleInventoryFull;
+        gatherer.Drank -= HandleDrank;
+        consumer.Consumed -= HandleConsumed;
+    }
+
+    // 가득이라 실제로 덜 올라도 아이템 회복량을 그대로 보인다 (세부 기획서 005 Q2)
+    private void HandleConsumed(ItemData item)
+    {
+        Spawn(ItemEffectText.Gain(item));
+    }
+
+    private void HandleDrank(float amount)
+    {
+        Spawn(ItemEffectText.Gain(StatType.Thirst, amount));
     }
 
     private void HandleInventoryFull(ItemData item)

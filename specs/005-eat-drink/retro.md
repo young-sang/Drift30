@@ -1,0 +1,24 @@
+# 005 먹기·마시기·샘물 회고
+
+- 기간: 2026-11-02 ~ 2026-11-02, 소요 약 2~3시간 (세부 기획서 → 구현 → 플레이 테스트 1회 통과)
+- 🤖 AI가 한 일:
+  - 세부 기획서 초안(질문 Q1~Q3). Q2 "항상 먹을 수 있음"에 맞춰 머리 위 글자는 회복량 그대로 보이게 정함
+  - spec·plan·quickstart·tasks 작성
+  - 새 스크립트 4개(`Interactable`, `WaterSource`, `ItemConsumer`, `ItemEffectText`), 수정 10개(`ItemData`, `SurvivalConfig`, `SurvivalStats`, `Inventory`, `ResourceNode`, `ResourceGatherer`, `GatherPromptUI`, `FloatingTextUI`, `InventorySlotUI`, `InventoryWindowUI`)
+  - E 대상을 `Interactable`로 일반화해 자원과 샘물이 같은 감지·대상 고르기·E 표시를 쓰게 함
+  - 씬: `Spring`(연못 트리거), 가방 창 설명 글자, HUD `GraphicRaycaster`
+  - `execute_code`로 먹기·가득 먹기·비음식 클릭·마우스 올림·샘물 대상 거리·마시기·바닷가 측정, 화면 캡처
+- 👤 내가 한 일:
+  - 세부 기획서 피드백 ①: 클릭 먹기·샘물 1곳은 추천대로, 가득일 때는 "항상 먹을 수 있음"으로 변경 → 확정
+  - 플레이 테스트 피드백 ②: 한 번에 통과
+- 잘된 점:
+  - 004에서 회복을 염두에 두고 수치를 한곳(`SurvivalStats`)에 모아 둬서 `Restore` 하나로 먹기·마시기를 붙였다.
+  - 화면 캡처에서 샘물 "E"가 화면 밖으로 밀려나는 걸 사용자 테스트 전에 찾아 고쳤다(연못이 넓어 가운데 기준이 맞지 않음).
+  - 마우스 클릭을 붙이다 HUD에 `GraphicRaycaster`가 없다는 걸 찾았고, 004 게임 오버 버튼의 숨은 문제(마우스로 안 눌림)도 함께 고쳤다.
+- 막힌 점 (AI가 틀린 부분 포함):
+  - 004에서 게임 오버 버튼을 만들 때 `GraphicRaycaster`를 빠뜨렸고, 버튼 클릭은 리플렉션으로만 확인해 놓쳤다. 사용자는 Enter로 테스트해 통과했다. → UI를 만들면 실제 입력 경로(레이캐스터·EventSystem)가 갖춰졌는지 확인할 것.
+  - `Interactable`로 바꾸며 E 표시 위치를 처음엔 고정점(`PromptAnchor`)으로 두었다가, 넓은 연못에서 맞지 않아 보는 위치를 받는 `GetPromptAnchor(viewer)`로 바꿨다.
+  - 002 기획서에 열매가 "하루 약 32개"라고 적었는데 실제 배치(열매 덤불 3개)로는 약 16개다. 005 기획서에는 바르게 적었다.
+- 헌법·CLAUDE.md에 추가할 규칙 (제안):
+  - 마우스로 누르는 UI를 만들면 캔버스에 `GraphicRaycaster`, 씬에 `EventSystem`이 있는지 함께 확인한다.
+  - 넓은 대상(연못·건물)의 거리와 표시 위치는 중심이 아니라 가장 가까운 가장자리 기준으로 한다.

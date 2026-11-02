@@ -3,12 +3,16 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-// 플레이어 주변 자원을 감지해 대상을 고르고, E를 누르면 채집한다 (GAME_SPEC 3장).
+// 플레이어 주변의 E 대상(자원, 샘물)을 감지해 가장 가까운 것을 고르고, E를 누르면 채집하거나 마신다 (GAME_SPEC 3장).
 // 화면 표시는 하지 않고 event로만 알린다. UI가 구독한다.
 public class ResourceGatherer : MonoBehaviour
 {
     [SerializeField] private GatheringConfig config;
     [SerializeField] private Inventory inventory;
+
+    [Tooltip("샘물을 마시면 갈증을 채운다")]
+    [SerializeField] private SurvivalStats stats;
+    [SerializeField] private SurvivalConfig survivalConfig;
 
     [Tooltip("Player/Interact (E). 템플릿 액션에 Hold가 걸려 있어 누른 순간만 읽는다")]
     [SerializeField] private InputActionReference interactAction;
@@ -17,17 +21,19 @@ public class ResourceGatherer : MonoBehaviour
     private ContactFilter2D filter;
     private float nextGatherTime;
 
-    public event Action<ResourceNode> TargetChanged;
+    public event Action<Interactable> TargetChanged;
     public event Action<ItemData, int> Gathered;
     // 안내 문구가 자원 종류마다 달라("도끼가 필요하다" / "곡괭이가 필요하다") 자원 데이터를 넘긴다
     public event Action<ResourceNodeData> ToolMissing;
     public event Action<ItemData> InventoryFull;
+    // 마신 양 (갈증)
+    public event Action<float> Drank;
 
-    public ResourceNode CurrentTarget { get; private set; }
+    public Interactable CurrentTarget { get; private set; }
 
     private void Awake()
     {
-        // 덤불처럼 지나갈 수 있는 자원은 트리거라서 트리거도 잡아야 한다
+        // 덤불처럼 지나갈 수 있는 자원과 샘물 영역은 트리거라서 트리거도 잡아야 한다
         filter = ContactFilter2D.noFilter;
         filter.useTriggers = true;
     }
@@ -49,37 +55,37 @@ public class ResourceGatherer : MonoBehaviour
 
         if (interactAction.action.WasPressedThisFrame())
         {
-            TryGather();
+            TryInteract();
         }
     }
 
-    private ResourceNode FindNearestAvailable()
+    private Interactable FindNearestAvailable()
     {
         Vector2 origin = transform.position;
         Physics2D.OverlapCircle(origin, config.DetectRadius, filter, overlapResults);
 
-        ResourceNode nearest = null;
-        float nearestSqr = float.MaxValue;
+        Interactable nearest = null;
+        float nearestDistance = float.MaxValue;
         foreach (Collider2D hit in overlapResults)
         {
-            ResourceNode node = hit.GetComponentInParent<ResourceNode>();
-            if (node == null || !node.IsAvailable)
+            Interactable target = hit.GetComponentInParent<Interactable>();
+            if (target == null || !target.IsAvailable)
             {
                 continue;
             }
 
-            // 큰 나무처럼 충돌체가 커도 '밑동까지의 거리'로 비교해야 가까운 쪽이 직관과 맞는다
-            float sqr = (node.Position - origin).sqrMagnitude;
-            if (sqr < nearestSqr)
+            // 큰 나무는 밑동까지, 넓은 연못은 가장자리까지 재야 가까운 쪽이 직관과 맞는다
+            float distance = target.DistanceTo(origin);
+            if (distance < nearestDistance)
             {
-                nearestSqr = sqr;
-                nearest = node;
+                nearestDistance = distance;
+                nearest = target;
             }
         }
         return nearest;
     }
 
-    private void TryGather()
+    private void TryInteract()
     {
         // 길게 누르거나 아주 빠르게 연타해도 간격을 지킨다 (세부 기획서 002: 0.3초)
         if (CurrentTarget == null || Time.time < nextGatherTime)
@@ -88,7 +94,27 @@ public class ResourceGatherer : MonoBehaviour
         }
         nextGatherTime = Time.time + config.GatherCooldown;
 
-        ResourceNodeData data = CurrentTarget.Data;
+        if (CurrentTarget is WaterSource)
+        {
+            Drink();
+        }
+        else if (CurrentTarget is ResourceNode node)
+        {
+            Gather(node);
+        }
+    }
+
+    // 샘물은 무한하고 갈증이 가득이어도 마실 수 있다 (세부 기획서 005 Q2)
+    private void Drink()
+    {
+        float amount = survivalConfig.SpringSipThirst;
+        stats.Restore(StatType.Thirst, amount);
+        Drank?.Invoke(amount);
+    }
+
+    private void Gather(ResourceNode node)
+    {
+        ResourceNodeData data = node.Data;
         if (!HasTool(data.RequiredTool))
         {
             ToolMissing?.Invoke(data);
@@ -97,14 +123,14 @@ public class ResourceGatherer : MonoBehaviour
 
         // 얻는 개수는 마지막 타격에서 정해지므로, 그 전에 자리를 확인해야 자원이 헛되이 사라지지 않는다.
         // 범위 드롭은 최대치로 확인해 굴림 결과와 상관없이 넘치지 않게 한다 (세부 기획서 003 Q3)
-        bool lastHit = CurrentTarget.HitsLeft == 1;
+        bool lastHit = node.HitsLeft == 1;
         if (lastHit && !inventory.CanAdd(data.DropItem, data.DropMax))
         {
             InventoryFull?.Invoke(data.DropItem);
             return;
         }
 
-        int amount = CurrentTarget.Strike();
+        int amount = node.Strike();
         if (amount <= 0)
         {
             return;
@@ -121,7 +147,7 @@ public class ResourceGatherer : MonoBehaviour
         return tool == null || inventory.Has(tool);
     }
 
-    private void SetTarget(ResourceNode target)
+    private void SetTarget(Interactable target)
     {
         if (target == CurrentTarget)
         {

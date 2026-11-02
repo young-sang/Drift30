@@ -16,3 +16,6 @@ MonoBehaviour:
   displayName: "\uC5F4\uB9E4"
   icon: {fileID: 21300000, guid: aeb5edc58b997f94eb54d6c37aa8f0a4, type: 3}
   maxStack: 20
+  hungerRestore: 12
+  thirstRestore: 0
+  healthRestore: 0

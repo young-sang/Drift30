@@ -1,8 +1,11 @@
+using System;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 // 가방 칸 하나의 표시: 아이콘, 개수(2개 이상일 때), 들어왔을 때 깜빡임.
-public class InventorySlotUI : MonoBehaviour
+// 클릭·마우스 올림은 직접 처리하지 않고 창(InventoryWindowUI)에 알린다.
+public class InventorySlotUI : MonoBehaviour, IPointerClickHandler, IPointerEnterHandler, IPointerExitHandler
 {
     [SerializeField] private InventoryConfig config;
     [SerializeField] private Image icon;
@@ -15,6 +18,13 @@ public class InventorySlotUI : MonoBehaviour
     [SerializeField] private float flashAlpha = 0.6f;
 
     private float flashTimeLeft;
+
+    public event Action<InventorySlotUI> Clicked;
+    public event Action<InventorySlotUI> PointerEntered;
+    public event Action<InventorySlotUI> PointerExited;
+
+    // 가방 칸 번호. 창이 만들 때 정한다
+    public int Index { get; set; }
 
     public void Show(Inventory.Slot slot, bool flash)
     {
@@ -29,6 +39,25 @@ public class InventorySlotUI : MonoBehaviour
             flashTimeLeft = config.FlashDuration;
         }
         SetFlash();
+    }
+
+    public void OnPointerClick(PointerEventData eventData)
+    {
+        // 오른쪽 클릭은 나중(제작·설치)에 다른 용도로 남겨 둔다
+        if (eventData.button == PointerEventData.InputButton.Left)
+        {
+            Clicked?.Invoke(this);
+        }
+    }
+
+    public void OnPointerEnter(PointerEventData eventData)
+    {
+        PointerEntered?.Invoke(this);
+    }
+
+    public void OnPointerExit(PointerEventData eventData)
+    {
+        PointerExited?.Invoke(this);
     }
 
     private void OnDisable()

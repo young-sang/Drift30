@@ -32,6 +32,9 @@ public class SurvivalConfig : ScriptableObject
     [Tooltip("배고픔·갈증이 둘 다 이 값 이상이어야 체력이 회복된다")]
     [SerializeField] private float healthRegenThreshold = 50f;
 
+    [Tooltip("샘물 한 모금에 오르는 갈증. GAME_SPEC 5-4: 25")]
+    [SerializeField] private float springSipThirst = 25f;
+
     [Header("경고")]
     [Tooltip("이 값 이하인 수치의 바가 빨갛게 깜빡인다")]
     [SerializeField] private float warningThreshold = 20f;
@@ -64,6 +67,7 @@ public class SurvivalConfig : ScriptableObject
     public float ZeroStatDamagePerSecond => zeroStatDamagePerSecond;
     public float HealthRegenPerSecond => healthRegenPerSecond * healthRegenMultiplier;
     public float HealthRegenThreshold => healthRegenThreshold;
+    public float SpringSipThirst => springSipThirst;
     public float WarningThreshold => warningThreshold;
     public float WarningFlashInterval => warningFlashInterval;
     public float[] DebugTimeScales => debugTimeScales;

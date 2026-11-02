@@ -100,6 +100,21 @@ public class Inventory : MonoBehaviour
         return total;
     }
 
+    // 먹기처럼 특정 칸에서 빼야 할 때 쓴다. 다 빠지면 빈칸이 된다
+    public bool RemoveFromSlot(int index, int count)
+    {
+        Slot slot = Slots[index];
+        if (slot.IsEmpty || count <= 0 || slot.Count < count)
+        {
+            return false;
+        }
+
+        int left = slot.Count - count;
+        Slots[index] = left > 0 ? new Slot { Item = slot.Item, Count = left } : new Slot();
+        SlotChanged?.Invoke(index);
+        return true;
+    }
+
     // 칸에 들어가는 만큼 넣고 남은 개수를 돌려준다
     private int FillSlot(int index, ItemData item, int amount)
     {

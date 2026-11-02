@@ -3,7 +3,7 @@ using UnityEngine;
 
 // 섬 위 자원 한 자리의 상태(채집 가능 / 빔)와 남은 타격 수만 맡는다.
 // 도구 확인은 채집하는 쪽(ResourceGatherer), 다시 생기기는 ResourceRespawner, 그림은 ResourceNodeVisual이 한다.
-public class ResourceNode : MonoBehaviour
+public class ResourceNode : Interactable
 {
     [SerializeField] private ResourceNodeData data;
 
@@ -11,13 +11,14 @@ public class ResourceNode : MonoBehaviour
     [SerializeField] private Collider2D[] collidersToDisableWhenGone;
 
     private int hitsLeft;
+    private bool isAvailable = true;
 
     public event Action<ResourceNode> Hit;
     public event Action<ResourceNode> Depleted;
     public event Action<ResourceNode> Restored;
 
     public ResourceNodeData Data => data;
-    public bool IsAvailable { get; private set; } = true;
+    public override bool IsAvailable => isAvailable;
     public int HitsLeft => hitsLeft;
 
     // 프리팹 루트를 밑동에 두므로 거리 비교와 E 표시 기준점은 루트 위치다
@@ -45,7 +46,7 @@ public class ResourceNode : MonoBehaviour
             return 0;
         }
 
-        IsAvailable = false;
+        isAvailable = false;
         if (data.VanishWhenDepleted)
         {
             SetCollidersEnabled(false);
@@ -61,7 +62,7 @@ public class ResourceNode : MonoBehaviour
             return;
         }
 
-        IsAvailable = true;
+        isAvailable = true;
         hitsLeft = data.HitsRequired;
         SetCollidersEnabled(true);
         Restored?.Invoke(this);

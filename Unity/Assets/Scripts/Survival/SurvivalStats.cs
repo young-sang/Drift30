@@ -54,6 +54,24 @@ public class SurvivalStats : MonoBehaviour
         }
     }
 
+    // 먹기·마시기(005), 붕대(006) 등 회복 수단이 쓴다. 최댓값을 넘는 만큼은 버린다 (세부 기획서 005 Q2)
+    public void Restore(StatType type, float amount)
+    {
+        if (IsDead || amount <= 0f)
+        {
+            return;
+        }
+
+        switch (type)
+        {
+            case StatType.Hunger: Hunger = Clamp(Hunger + amount); break;
+            case StatType.Thirst: Thirst = Clamp(Thirst + amount); break;
+            case StatType.Temperature: Temperature = Clamp(Temperature + amount); break;
+            default: Health = Clamp(Health + amount); break;
+        }
+        Changed?.Invoke();
+    }
+
     private void Tick(float deltaTime)
     {
         // 쓰러진 뒤에는 수치도, Died 알림도 다시 나오지 않게 한다
