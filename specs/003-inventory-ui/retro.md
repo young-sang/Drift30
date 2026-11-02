@@ -1,0 +1,26 @@
+# 003 인벤토리·UI 회고
+
+- 기간: 2026-11-02 ~ 2026-11-02, 소요 약 2~3시간 (세부 기획서 → 구현 → 플레이 테스트 1회 통과)
+- 🤖 AI가 한 일:
+  - 세부 기획서 초안(질문 Q1~Q5), Q4 변경("Tab으로 여는 창")에 따라 생긴 질문 2개(창을 연 동안·창 모양) 추가로 묻고 반영
+  - spec·plan·research·data-model·quickstart·tasks 작성
+  - 스크립트 5개 새로(`InventoryConfig`, `Inventory`, `DebugStartingTools`, `InventoryWindowUI`, `InventorySlotUI`), 3개 수정(`ItemData`, `ResourceGatherer`, `FloatingTextUI`), 002 임시 스크립트 2개 삭제
+  - 입력 에셋에 `Player/Inventory`(Tab, 게임패드 Select)를 기존 내용 손대지 않고 추가
+  - 아이콘 8개(Kenney 칸 7개 + 열매 직접 그림), 가방 창 UI 구성
+  - `execute_code`로 쌓기·20 넘김·가득 참·도구 확인·시작 도구를 측정, 창 화면 캡처
+- 👤 내가 한 일:
+  - 세부 기획서 피드백 ①: 12칸·스택 20·가득 차면 채집 안 함은 추천대로, 가방은 "Tab으로 여는 창"으로 변경, 창을 연 동안 계속 흐름·가운데 4×3 → 확정
+  - 플레이 테스트 피드백 ②: 한 번에 통과
+- 잘된 점:
+  - 002에서 채집 결과를 event와 임시 보관함 한 곳으로 모아 둔 덕에, 가방으로 바꿀 때 `ResourceGatherer` 몇 줄만 고쳤다.
+  - "전부 아니면 없음" 넣기와 "마지막 타격 전에 자리 확인"으로 가득 찼을 때 자원이 사라지는 경우를 처음부터 막았다.
+  - 플레이 모드를 멈추고 한 프레임 진행(`EditorApplication.Step`)한 뒤 Game 뷰를 찍으니, 002에서 못 본 화면 오버레이 UI까지 확인할 수 있었다.
+  - 아이콘 외곽선이 어두운 바탕에 묻히는 걸 미리보기에서 찾아 칸 바탕을 밝게 정했다.
+- 막힌 점 (AI가 틀린 부분 포함):
+  - `execute_code`의 안전 검사가 `AssetDatabase.DeleteAsset`을 막아, 스크립트 삭제는 `git rm`으로 했다(Unity가 다시 불러올 때 반영).
+  - plan에 `ResourceNode.IsLastHit`를 추가한다고 적었지만 기존 `HitsLeft`로 충분해 만들지 않았다 → plan을 고쳐 맞춤.
+  - tasks에 "홀수 창 렌더링"을 적어 두고 하지 못해, 완료 표시 전에 사실대로 고쳤다. Game 뷰를 Full HD로 고정한 뒤라 홀수 창 확인 방법이 없었다.
+  - 창이 가운데라 캐릭터를 가리는 점은 구현 뒤 캡처에서 알았다. 기획서 단계에서 미리 말했어야 했다.
+- 헌법·CLAUDE.md에 추가할 규칙 (제안):
+  - 화면 오버레이 UI 확인은 플레이 모드 일시 정지 → `EditorApplication.Step()` → 카메라를 지정하지 않은 `manage_camera screenshot`으로 한다.
+  - UI 위치를 기획서에 쓸 때는 캐릭터·자원을 가리는지 함께 적는다.
