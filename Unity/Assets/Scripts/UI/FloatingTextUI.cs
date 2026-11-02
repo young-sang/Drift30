@@ -1,0 +1,93 @@
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.UI;
+
+// 플레이어 머리 위에 "+2 나뭇가지"나 "도끼가 필요하다"를 띄워 위로 떠오르며 사라지게 한다.
+// 카메라 이동 뒤 위치로 맞추려고 GatherPromptUI처럼 실행 순서를 늦춘다.
+[DefaultExecutionOrder(100)]
+public class FloatingTextUI : MonoBehaviour
+{
+    private class Entry
+    {
+        public Text Label;
+        public float Elapsed;
+    }
+
+    [SerializeField] private ResourceGatherer gatherer;
+    [SerializeField] private GatheringConfig config;
+    [SerializeField] private Camera worldCamera;
+
+    [Tooltip("글자가 따라다닐 대상 (플레이어)")]
+    [SerializeField] private Transform anchor;
+
+    [Tooltip("복제해서 쓰는 꺼진 글자 원본")]
+    [SerializeField] private Text template;
+
+    private readonly List<Entry> entries = new List<Entry>();
+
+    private void OnEnable()
+    {
+        gatherer.Gathered += HandleGathered;
+        gatherer.ToolMissing += HandleToolMissing;
+    }
+
+    private void OnDisable()
+    {
+        gatherer.Gathered -= HandleGathered;
+        gatherer.ToolMissing -= HandleToolMissing;
+    }
+
+    private void HandleGathered(ItemData item, int amount)
+    {
+        Spawn(string.Format(config.GatheredFormat, amount, item.DisplayName));
+    }
+
+    private void HandleToolMissing(ItemData tool)
+    {
+        Spawn(config.ToolMissingText);
+    }
+
+    private void Spawn(string message)
+    {
+        // 같은 문구를 연타해도 겹쳐 쌓이지 않게, 남아 있는 글자는 새 글자에 자리를 내준다
+        foreach (Entry old in entries)
+        {
+            Destroy(old.Label.gameObject);
+        }
+        entries.Clear();
+
+        Text label = Instantiate(template, template.transform.parent);
+        label.text = message;
+        label.gameObject.SetActive(true);
+        entries.Add(new Entry { Label = label });
+        Place(entries[0]);
+    }
+
+    private void LateUpdate()
+    {
+        for (int i = entries.Count - 1; i >= 0; i--)
+        {
+            Entry entry = entries[i];
+            entry.Elapsed += Time.deltaTime;
+            if (entry.Elapsed >= config.FloatingTextDuration)
+            {
+                Destroy(entry.Label.gameObject);
+                entries.RemoveAt(i);
+                continue;
+            }
+            Place(entry);
+        }
+    }
+
+    private void Place(Entry entry)
+    {
+        float t = entry.Elapsed / config.FloatingTextDuration;
+        float height = config.FloatingTextStartHeight + config.FloatingTextRise * t;
+        entry.Label.rectTransform.position = worldCamera.WorldToScreenPoint(anchor.position + Vector3.up * height);
+
+        // 뒤쪽 절반 동안 흐려진다
+        Color color = entry.Label.color;
+        color.a = Mathf.Clamp01((1f - t) * 2f);
+        entry.Label.color = color;
+    }
+}
