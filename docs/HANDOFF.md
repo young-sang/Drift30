@@ -50,7 +50,7 @@ claude.ai 대화(2026-10-27 ~ 11-02)에서 정리한 내용을 Claude Code 세�
 1. ~~환경 세팅~~ 완료
 2. ~~헌법 생성~~ 완료 (v1.0.0)
 3. ~~Tilemap 섬 그리기~~ 완료 (`Assets/Scenes/Island.unity`, 그림 `docs/images/island_v2.png`)
-4. **001 플레이어 이동·카메라** — 세부 기획서 초안 `docs/design/001-player-movement.md` 작성 완료(2026-11-02). **사용자 피드백 ① 대기 중.** "확정"되면 `/speckit-specify`부터 구현까지 진행.
+4. **001 플레이어 이동·카메라** — 세부 기획서 `docs/design/001-player-movement.md` **확정**(2026-11-02, 화면 가로 24칸·통통 튀기 반영). 다음은 `/speckit-specify`부터 구현까지 AI가 진행 → 피드백 ② 플레이 테스트.
 
 ## 새 세션 첫 메시지 예시
 
