@@ -1,0 +1,26 @@
+# 008 낮/밤·체온·쉬기 회고
+
+- 기간: 2026-11-08 ~ 2026-11-08, 소요 약 3~4시간 (세부 기획서 → 피드백 ① 2차 → 구현 → 플레이 테스트 1회 통과)
+- 🤖 AI가 한 일:
+  - 세부 기획서 초안(질문 Q1~Q5). 사용자가 잠을 빼자고 한 뒤 해질녘 체온·텐트 쉬기 규칙과 수치(-0.4, +0.5, 배고픔 2배)를 다시 제안
+  - GAME_SPEC 수정 7건 제안, 사용자 지시("확정, GAME_SPEC도")로 반영
+  - spec·plan·quickstart·tasks 작성
+  - 새 스크립트 8개(`TimeManager`, `DayNightLighting`, `TorchHolder`, `ShelterRest`, `DayClockUI`, `DayBannerUI`, `TorchTimerUI`, `RestOverlayUI`), 수정 9개(`SurvivalConfig`, `ItemData`, `SurvivalStats`, `GameOverController`, `EnvironmentSensor`, `Shelter`, `ResourceGatherer`, `InventoryWindowUI`, `FloatingTextUI`)
+  - 씬 연결(시간 관리자, 전역 조명, 횃불 빛, HUD 4개, 배속 표시 위치), 횃불 데이터 값
+  - `execute_code`로 시간대 경계·이벤트 순서·체온·쉬기·횃불·게임 오버 날짜 측정, 밤 화면 캡처
+- 👤 내가 한 일:
+  - 세부 기획서 피드백 ①: 잠을 없애고 "저녁·밤이 되면 기온이 내려가고, 텐트를 쓰면 체력은 조금 차고 배고픔은 내려가는" 방향으로 바꿈. 밤 시야는 "안 보임" → 확정
+  - 플레이 테스트 피드백 ②: 한 번에 통과
+- 잘된 점:
+  - 007에서 체온 규칙을 `TemperatureRate()` 한 곳에 모아 둔 덕에 해질녘은 분기 하나로 끝났다.
+  - `TimeManager.Advance`로 시간을 건너뛰어도 경계마다 event가 순서대로 나가게 해, 하루를 기다리지 않고 측정했다. 재난(011)도 같은 event를 구독하면 된다.
+  - 거처를 `Interactable`로 바꿔 E 표시·대상 고르기를 그대로 썼다. "쉬는 중"도 E 표시 글자로 해결했다.
+- 막힌 점 (AI가 틀린 부분 포함):
+  - 밤 캡처가 덜 어두웠다. 프로젝트가 Linear 색 공간이라 조명 세기 0.15가 눈에는 약 42%로 보였다. 기획 밝기를 감마 값으로 보고 Linear로 바꿔 넣게 고쳤다. → 007의 "전역 조명을 낮춰 빛 확인"도 같은 착시가 있었을 수 있다.
+  - 셸 heredoc 안 Python으로 여러 C# 파일을 고치려다 따옴표 파싱 에러로 하나도 적용되지 않았다. 편집 도구로 다시 했다(007 회고와 같은 교훈).
+  - `execute_code`에서 `Object`가 `object`와 겹쳐 두 번 컴파일 실패했다. `UnityEngine.Object`로 쓴다.
+  - Unity 창이 뒤에 있으면 플레이 중에도 프레임이 돌지 않아, "밖으로 나가면 쉬기 끝"이 처음엔 안 되는 것처럼 보였다. 일시정지 후 `EditorApplication.Step()`으로 확인했다.
+  - 홀수 크기 창 렌더링 확인은 하지 않았다(Game 뷰 Full HD 고정).
+- 헌법·CLAUDE.md에 추가할 규칙 (제안):
+  - 밝기·색 수치는 눈에 보이는 값(감마)으로 기획하고, 코드에서 색 공간에 맞게 바꾼다.
+  - MCP로 플레이 중 동작을 확인할 때는 일시정지 + `EditorApplication.Step()`으로 프레임을 직접 넘긴다.

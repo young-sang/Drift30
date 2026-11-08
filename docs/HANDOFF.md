@@ -87,7 +87,7 @@ claude.ai 대화(2026-10-27 ~ 11-02)에서 정리한 내용을 Claude Code 세�
   - 에셋: 그림 `Art/Sprites/Placeables/`(모닥불 3장·빗물받이·32×32 천막), 프리팹 `Prefabs/Placeables/` 3개. 씬: `Placeables` 부모, `PlacementPreview`, Player에 PlacementController·EnvironmentSensor
   - **MCP 팁: 세션 시작 때 Unity MCP 서버가 꺼져 있으면 이 세션의 연결이 실패한 채 남는다.** 서버를 켠 뒤 `/mcp`에서 Reconnect 하거나, 임시로 `http://127.0.0.1:8765/mcp`에 JSON-RPC(initialize → tools/call)를 직접 보내 작업할 수 있다
   - 화면 `docs/images/007_placeables.png`(전역 조명을 낮춰 모닥불 빛 확인)
-- 2026-11-08 008 낮/밤·체온·쉬기 (브랜치 `008-day-night`, 플레이 테스트 대기)
+- 2026-11-08 008 낮/밤·체온·쉬기 (2026-11-08 main 병합)
   - 세부 기획서 확정(피드백 ①로 **잠을 없앰**): 하루 480초 새벽 0~40·낮 40~280·해질녘 280~340·밤 340~480, 밝기 0.3→1.0 / 1.0 / 1.0→0.15 / 0.15. 1일째 새벽 시작. 야외 체온 해질녘 -0.4·밤 -0.8. 텐트 안 E로 쉬기(체력 +0.5/초, 배고픔 2배, 움직이면 끝). 횃불 클릭 240초·반경 4칸. 오른쪽 위 "N일째 · 시간대" + 남은 막대, 가운데 "N일째"·"해가 진다" 2초
   - **GAME_SPEC 7곳을 사용자 지시("확정, GAME_SPEC도")로 AI가 고쳤다**: 5-1 전체 플레이, 5-3 거처, 5-4 체온·체력·아래 문장, 5-5 아래 문장·해질녘
   - 스크립트: 새 `DayNight/TimeManager`(DayStarted·PhaseChanged·NightStarted event, `Advance`로 건너뛰기), `DayNightLighting`, `TorchHolder`, `Survival/ShelterRest`, UI `DayClockUI`·`DayBannerUI`·`TorchTimerUI`·`RestOverlayUI`. `SurvivalStats`는 `IsNight`·`ElapsedSeconds` 대신 시간대를 구독, `Shelter`는 `Interactable`이 됨, `GameOverController`는 `TimeManager.Day`
@@ -108,8 +108,8 @@ claude.ai 대화(2026-10-27 ~ 11-02)에서 정리한 내용을 Claude Code 세�
 8. ~~005 먹기·마시기·샘물~~ 완료 (2026-11-02 main 병합, 회고 `specs/005-eat-drink/retro.md`)
 9. ~~006 제작 시스템~~ 완료 (2026-11-02 main 병합, 회고 `specs/006-crafting/retro.md`)
 10. ~~007 설치물(모닥불·거처·빗물받이)~~ 완료 (2026-11-08 main 병합, 회고 `specs/007-placeables/retro.md`)
-11. **008 낮/밤·체온·쉬기** — 구현·측정 완료, 사용자 플레이 테스트(피드백 ②) 대기. 통과하면 `specs/008-day-night/retro.md` 작성 후 main 병합
-12. 009 구조 봉화·엔딩·저장 — 세부 기획서 초안부터
+11. ~~008 낮/밤·체온·쉬기~~ 완료 (2026-11-08 main 병합, 회고 `specs/008-day-night/retro.md`)
+12. **009 구조 봉화·엔딩·저장** — 세부 기획서 초안 `docs/design/009-*.md`부터(피드백 ①은 세션 대화로). 근거 GAME_SPEC 5-6·5-5, 백로그 AI_STRATEGY 6장 009. 새 브랜치에서 진행. 날짜는 `TimeManager.Day`·`DayStarted`(새벽마다 자동 저장 지점)를 쓴다
 
 ## 새 세션 첫 메시지 예시
 
