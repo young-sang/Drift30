@@ -15,23 +15,26 @@ public class SurvivalStats : MonoBehaviour
 {
     [SerializeField] private SurvivalConfig config;
 
+    [Tooltip("시간대 바뀜을 구독해 해질녘·밤 체온을 정한다 (세부 기획서 008)")]
+    [SerializeField] private TimeManager timeManager;
+
     public float Health { get; private set; }
     public float Hunger { get; private set; }
     public float Thirst { get; private set; }
     public float Temperature { get; private set; }
 
-    // 008 TimeManager가 밤 시작·하루 시작 이벤트에서 바꾼다. 그 전에는 늘 낮이다 (세부 기획서 004 Q1)
-    public bool IsNight { get; set; }
+    // TimeManager.PhaseChanged로만 바뀐다
+    public DayPhase Phase { get; private set; } = DayPhase.Dawn;
 
     // EnvironmentSensor가 매 프레임 바꾼다 (세부 기획서 007)
     public bool IsNearFire { get; set; }
     public bool IsSheltered { get; set; }
 
-    // 설정 에셋의 "늘 밤" 디버그는 낮/밤(008) 전에 모닥불·거처 효과를 확인하려고 둔다
-    public bool IsNightNow => IsNight || config.DebugAlwaysNight;
+    // ShelterRest가 쉬기를 켜고 끈다 (세부 기획서 008)
+    public bool IsResting { get; set; }
 
-    // 게임 오버 화면의 "N일째" 계산용. 날짜 시스템(008) 전까지 이 값으로 대신한다
-    public float ElapsedSeconds { get; private set; }
+    // 설정 에셋의 "늘 밤" 디버그는 낮에도 모닥불·거처 효과를 확인하려고 둔다
+    public bool IsNightNow => Phase == DayPhase.Night || config.DebugAlwaysNight;
     public bool IsDead { get; private set; }
 
     public event Action Changed;
@@ -43,6 +46,21 @@ public class SurvivalStats : MonoBehaviour
         Hunger = config.MaxValue;
         Thirst = config.MaxValue;
         Temperature = config.MaxValue;
+    }
+
+    private void OnEnable()
+    {
+        timeManager.PhaseChanged += HandlePhaseChanged;
+    }
+
+    private void OnDisable()
+    {
+        timeManager.PhaseChanged -= HandlePhaseChanged;
+    }
+
+    private void HandlePhaseChanged(DayPhase phase)
+    {
+        Phase = phase;
     }
 
     private void Update()
@@ -86,9 +104,9 @@ public class SurvivalStats : MonoBehaviour
         {
             return;
         }
-        ElapsedSeconds += deltaTime;
-
-        Hunger = Clamp(Hunger - config.HungerDecayPerSecond * deltaTime);
+        // 쉬는 동안 체력을 되찾는 대가로 배가 빨리 고프다 (세부 기획서 008 Q2-3)
+        float hungerRate = config.HungerDecayPerSecond * (IsResting ? config.RestHungerMultiplier : 1f);
+        Hunger = Clamp(Hunger - hungerRate * deltaTime);
         Thirst = Clamp(Thirst - config.ThirstDecayPerSecond * deltaTime);
         Temperature = Clamp(Temperature + TemperatureRate() * deltaTime);
 
@@ -97,6 +115,11 @@ public class SurvivalStats : MonoBehaviour
         if (zeroCount > 0)
         {
             Health = Clamp(Health - zeroCount * config.ZeroStatDamagePerSecond * deltaTime);
+        }
+        else if (IsResting)
+        {
+            // 쉬기는 배고픔·갈증 50 조건과 상관없이 찬다
+            Health = Clamp(Health + config.RestHealthPerSecond * deltaTime);
         }
         else if (Hunger >= config.HealthRegenThreshold && Thirst >= config.HealthRegenThreshold)
         {
@@ -112,7 +135,7 @@ public class SurvivalStats : MonoBehaviour
         }
     }
 
-    // 모닥불 근처가 가장 먼저(밤 감소 대신 +2), 그다음 밤이면 거처 밖만 줄고, 낮에는 오른다 (GAME_SPEC 5-4)
+    // 모닥불 근처가 가장 먼저(+2), 그다음 해질녘·밤이면 거처 밖만 줄고, 새벽·낮에는 오른다 (GAME_SPEC 5-4)
     private float TemperatureRate()
     {
         if (IsNearFire)
@@ -122,6 +145,10 @@ public class SurvivalStats : MonoBehaviour
         if (IsNightNow)
         {
             return IsSheltered ? 0f : -config.TemperatureNightLossPerSecond;
+        }
+        if (Phase == DayPhase.Dusk)
+        {
+            return IsSheltered ? 0f : -config.TemperatureDuskLossPerSecond;
         }
         return config.TemperatureDayGainPerSecond;
     }

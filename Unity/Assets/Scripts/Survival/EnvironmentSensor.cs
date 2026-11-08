@@ -15,6 +15,9 @@ public class EnvironmentSensor : MonoBehaviour
     private readonly List<Collider2D> results = new List<Collider2D>();
     private ContactFilter2D filter;
 
+    // 거처 안 판단을 쉬기(ShelterRest)도 같은 발 위치로 하게 연다
+    public Vector2 FootPosition => (Vector2)transform.position + footOffset;
+
     public bool IsNearFire { get; private set; }
     public bool IsSheltered { get; private set; }
 
@@ -27,7 +30,7 @@ public class EnvironmentSensor : MonoBehaviour
 
     private void Update()
     {
-        Vector2 foot = (Vector2)transform.position + footOffset;
+        Vector2 foot = FootPosition;
         IsNearFire = FindBurningCampfire(foot);
         IsSheltered = IsInsideShelter(foot);
 
