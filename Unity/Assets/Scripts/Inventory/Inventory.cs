@@ -85,6 +85,20 @@ public class Inventory : MonoBehaviour
         return CanAddTo(next, result, resultCount);
     }
 
+    // 칸과 상관없이 아이템을 빼야 할 때(모닥불 연료) 쓴다. 모자라면 아무것도 빼지 않는다
+    public bool TryRemove(ItemData item, int count)
+    {
+        if (item == null || count <= 0 || GetCount(item) < count)
+        {
+            return false;
+        }
+
+        Slot[] next = (Slot[])Slots.Clone();
+        RemoveFrom(next, item, count);
+        Commit(next);
+        return true;
+    }
+
     public bool Has(ItemData item)
     {
         return GetCount(item) > 0;

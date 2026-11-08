@@ -23,6 +23,13 @@ public class SurvivalStats : MonoBehaviour
     // 008 TimeManager가 밤 시작·하루 시작 이벤트에서 바꾼다. 그 전에는 늘 낮이다 (세부 기획서 004 Q1)
     public bool IsNight { get; set; }
 
+    // EnvironmentSensor가 매 프레임 바꾼다 (세부 기획서 007)
+    public bool IsNearFire { get; set; }
+    public bool IsSheltered { get; set; }
+
+    // 설정 에셋의 "늘 밤" 디버그는 낮/밤(008) 전에 모닥불·거처 효과를 확인하려고 둔다
+    public bool IsNightNow => IsNight || config.DebugAlwaysNight;
+
     // 게임 오버 화면의 "N일째" 계산용. 날짜 시스템(008) 전까지 이 값으로 대신한다
     public float ElapsedSeconds { get; private set; }
     public bool IsDead { get; private set; }
@@ -83,8 +90,7 @@ public class SurvivalStats : MonoBehaviour
 
         Hunger = Clamp(Hunger - config.HungerDecayPerSecond * deltaTime);
         Thirst = Clamp(Thirst - config.ThirstDecayPerSecond * deltaTime);
-        float temperatureRate = IsNight ? -config.TemperatureNightLossPerSecond : config.TemperatureDayGainPerSecond;
-        Temperature = Clamp(Temperature + temperatureRate * deltaTime);
+        Temperature = Clamp(Temperature + TemperatureRate() * deltaTime);
 
         // 0인 수치마다 피해가 더해진다. 피해를 받는 동안에는 회복하지 않는다(체온만 0일 때도)
         int zeroCount = (Hunger <= 0f ? 1 : 0) + (Thirst <= 0f ? 1 : 0) + (Temperature <= 0f ? 1 : 0);
@@ -104,6 +110,20 @@ public class SurvivalStats : MonoBehaviour
             IsDead = true;
             Died?.Invoke();
         }
+    }
+
+    // 모닥불 근처가 가장 먼저(밤 감소 대신 +2), 그다음 밤이면 거처 밖만 줄고, 낮에는 오른다 (GAME_SPEC 5-4)
+    private float TemperatureRate()
+    {
+        if (IsNearFire)
+        {
+            return config.FireWarmthPerSecond;
+        }
+        if (IsNightNow)
+        {
+            return IsSheltered ? 0f : -config.TemperatureNightLossPerSecond;
+        }
+        return config.TemperatureDayGainPerSecond;
     }
 
     private float Clamp(float value)

@@ -1,0 +1,28 @@
+# 007 설치물(모닥불·거처·빗물받이) 회고
+
+- 기간: 2026-11-08 ~ 2026-11-08, 소요 약 3~4시간 (세부 기획서 → 구현 → 플레이 테스트 1회 통과)
+- 🤖 AI가 한 일:
+  - 세부 기획서 초안(질문 Q1~Q5). 낮에는 체온이 이미 100이라 효과를 볼 수 없다는 점을 미리 짚고 "늘 밤" 디버그 체크를 제안
+  - spec·plan·quickstart·tasks 작성
+  - 새 스크립트 8개(`PlaceablesConfig`, `PlacementController`, `PlacementPreview`, `Campfire`, `CampfireVisual`, `RainCollector`, `Shelter`, `EnvironmentSensor`), 수정 9개(`ItemData`, `SurvivalConfig`, `SurvivalStats`, `Interactable`, `Inventory`, `ResourceGatherer`, `GatherPromptUI`, `InventoryWindowUI`, `FloatingTextUI`)
+  - 설치물 그림 5장(모닥불 3장·빗물받이·32×32 천막), 프리팹 3개, 설정 에셋, 씬 연결
+  - 세션의 Unity MCP 연결이 끊긴 동안, 켜진 서버에 JSON-RPC를 직접 보내는 도우미를 만들어 컴파일·에셋·측정을 이어 감
+  - `execute_code`로 놓기 판정·연료·꺼짐·체온(모닥불·거처·야외)·구운 열매·빗물받이 측정, 전역 조명을 낮춰 빛 확인
+- 👤 내가 한 일:
+  - 세부 기획서 피드백 ①: Q1~Q5 모두 추천안 → 확정
+  - Unity MCP 서버 다시 켜기
+  - 플레이 테스트 피드백 ②: 한 번에 통과
+- 잘된 점:
+  - 005의 `Interactable`을 그대로 넓혀 모닥불·빗물받이가 감지·E 표시·가까운 쪽 고르기를 공짜로 얻었다. 상태 글자(`GetPromptDetail`)만 하나 더했다.
+  - 체온 규칙을 `TemperatureRate()` 한 곳에 두고, 주변 판단은 `EnvironmentSensor`로 떼어 냈다. 008은 `IsNight`만 바꾸면 된다.
+  - 빗물받이를 샘물과 같은 규칙으로 정해 물병 채우기 코드를 거의 다시 썼다.
+  - "늘 밤" 디버그 덕에 008 없이도 체온 효과를 수치로 검증했다.
+- 막힌 점 (AI가 틀린 부분 포함):
+  - 세션을 시작할 때 Unity MCP 서버가 꺼져 있어 이 세션의 연결이 실패한 채 남았고, 서버를 켠 뒤에도 자동으로 다시 붙지 않았다. 직접 HTTP로 보내는 우회로 해결했다.
+  - Python으로 C# 문자열을 고치다 `\n`이 실제 줄바꿈으로 들어가 컴파일 에러가 났다. → 이스케이프가 섞인 코드 수정은 편집 도구로 한다.
+  - `execute_code` 안에서 람다 변수 이름(`g`)이 바깥 변수와 겹쳐 codedom이 거부했다.
+  - 미리보기 그림은 캡처 도중 실제 마우스를 따라가 화면에 담지 못했다(판정 값으로만 확인).
+  - Unity를 다시 켜면 `Temp/McpShots`가 지워져 저장이 실패했다. 스크립트 앞에서 폴더를 만들게 했다.
+- 헌법·CLAUDE.md에 추가할 규칙 (제안):
+  - 세션을 시작하기 전에 Unity와 MCP 서버를 먼저 켠다. 세션 중에 끊기면 `/mcp`에서 Reconnect 한다.
+  - MCP 스크린샷·임시 파일을 저장할 때는 `Temp/McpShots` 폴더를 먼저 만든다.

@@ -18,6 +18,7 @@ MonoBehaviour:
   thirstDecayPerSecond: 0.175
   temperatureDayGainPerSecond: 0.5
   temperatureNightLossPerSecond: 0.8
+  fireWarmthPerSecond: 2
   zeroStatDamagePerSecond: 1
   healthRegenPerSecond: 0.1
   healthRegenThreshold: 50
@@ -29,6 +30,7 @@ MonoBehaviour:
   thirstMultiplier: 1
   temperatureMultiplier: 1
   healthRegenMultiplier: 1
+  debugAlwaysNight: 0
   debugTimeScales:
   - 1
   - 5

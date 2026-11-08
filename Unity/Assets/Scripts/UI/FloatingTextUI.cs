@@ -36,6 +36,7 @@ public class FloatingTextUI : MonoBehaviour
         gatherer.Drank += HandleDrank;
         consumer.Consumed += HandleConsumed;
         gatherer.ContainerFilled += HandleContainerFilled;
+        gatherer.Feedback += Spawn;
         crafter.Crafted += HandleCrafted;
         crafter.CraftFailed += HandleCraftFailed;
     }
@@ -48,6 +49,7 @@ public class FloatingTextUI : MonoBehaviour
         gatherer.Drank -= HandleDrank;
         consumer.Consumed -= HandleConsumed;
         gatherer.ContainerFilled -= HandleContainerFilled;
+        gatherer.Feedback -= Spawn;
         crafter.Crafted -= HandleCrafted;
         crafter.CraftFailed -= HandleCraftFailed;
     }

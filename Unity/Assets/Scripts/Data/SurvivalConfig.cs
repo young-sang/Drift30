@@ -24,6 +24,9 @@ public class SurvivalConfig : ScriptableObject
     [Tooltip("밤에 야외에서 체온이 떨어지는 속도")]
     [SerializeField] private float temperatureNightLossPerSecond = 0.8f;
 
+    [Tooltip("불 붙은 모닥불 근처에서 체온이 오르는 속도. GAME_SPEC 5-4: +2")]
+    [SerializeField] private float fireWarmthPerSecond = 2f;
+
     [Tooltip("0인 수치 하나당 체력이 줄어드는 속도. 여러 개면 더한다")]
     [SerializeField] private float zeroStatDamagePerSecond = 1f;
 
@@ -55,6 +58,9 @@ public class SurvivalConfig : ScriptableObject
     [SerializeField] private float healthRegenMultiplier = 1f;
 
     [Header("디버그 (GAME_SPEC 5-1)")]
+    [Tooltip("켜면 낮/밤(008) 전에도 늘 밤으로 계산한다. 모닥불·거처 효과 확인용")]
+    [SerializeField] private bool debugAlwaysNight;
+
     [Tooltip("F1, F2, F3에 차례로 대응하는 배속")]
     [SerializeField] private float[] debugTimeScales = { 1f, 5f, 20f };
 
@@ -64,6 +70,7 @@ public class SurvivalConfig : ScriptableObject
     public float ThirstDecayPerSecond => thirstDecayPerSecond * thirstMultiplier;
     public float TemperatureDayGainPerSecond => temperatureDayGainPerSecond;
     public float TemperatureNightLossPerSecond => temperatureNightLossPerSecond * temperatureMultiplier;
+    public float FireWarmthPerSecond => fireWarmthPerSecond;
     public float ZeroStatDamagePerSecond => zeroStatDamagePerSecond;
     public float HealthRegenPerSecond => healthRegenPerSecond * healthRegenMultiplier;
     public float HealthRegenThreshold => healthRegenThreshold;
@@ -71,6 +78,7 @@ public class SurvivalConfig : ScriptableObject
     public float WarningThreshold => warningThreshold;
     public float WarningFlashInterval => warningFlashInterval;
     public float[] DebugTimeScales => debugTimeScales;
+    public bool DebugAlwaysNight => debugAlwaysNight;
 
     // 0이 되면 채집하자마자 되살아나 무한 채집이 되므로 읽을 때도 한 번 더 막는다
     public float ResourceRespawnMultiplier => Mathf.Max(MinMultiplier, resourceRespawnMultiplier);

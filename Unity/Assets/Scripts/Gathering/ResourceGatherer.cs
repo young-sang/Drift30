@@ -3,7 +3,8 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-// 플레이어 주변의 E 대상(자원, 샘물)을 감지해 가장 가까운 것을 고르고, E를 누르면 채집하거나 마시거나 물병을 채운다 (GAME_SPEC 3장).
+// 플레이어 주변의 E 대상(자원, 샘물, 모닥불, 빗물받이)을 감지해 가장 가까운 것을 고르고, E를 누르면
+// 채집하거나, 마시거나 물병을 채우거나, 모닥불에 나뭇가지를 넣는다 (GAME_SPEC 3장, 세부 기획서 005·007).
 // 화면 표시는 하지 않고 event로만 알린다. UI가 구독한다.
 public class ResourceGatherer : MonoBehaviour
 {
@@ -13,6 +14,7 @@ public class ResourceGatherer : MonoBehaviour
     [Tooltip("샘물을 마시면 갈증을 채운다")]
     [SerializeField] private SurvivalStats stats;
     [SerializeField] private SurvivalConfig survivalConfig;
+    [SerializeField] private PlaceablesConfig placeablesConfig;
 
     [Tooltip("Player/Interact (E). 템플릿 액션에 Hold가 걸려 있어 누른 순간만 읽는다")]
     [SerializeField] private InputActionReference interactAction;
@@ -29,6 +31,8 @@ public class ResourceGatherer : MonoBehaviour
     // 마신 양 (갈증)
     public event Action<float> Drank;
     public event Action<ItemData> ContainerFilled;
+    // 짧은 안내 문구 ("+120초", "물이 없다" 등)
+    public event Action<string> Feedback;
 
     public Interactable CurrentTarget { get; private set; }
 
@@ -99,6 +103,14 @@ public class ResourceGatherer : MonoBehaviour
         {
             Drink();
         }
+        else if (CurrentTarget is RainCollector collector)
+        {
+            DrinkFromCollector(collector);
+        }
+        else if (CurrentTarget is Campfire campfire)
+        {
+            FeedFire(campfire);
+        }
         else if (CurrentTarget is ResourceNode node)
         {
             Gather(node);
@@ -121,6 +133,48 @@ public class ResourceGatherer : MonoBehaviour
         float amount = survivalConfig.SpringSipThirst;
         stats.Restore(StatType.Thirst, amount);
         Drank?.Invoke(amount);
+    }
+
+    // 빗물받이도 샘물과 같은 규칙이지만 고인 만큼만 쓴다 (세부 기획서 007 Q4)
+    private void DrinkFromCollector(RainCollector collector)
+    {
+        if (collector.Charges <= 0)
+        {
+            Feedback?.Invoke(placeablesConfig.NoWaterText);
+            return;
+        }
+
+        int container = inventory.FindContainerToFill();
+        if (container >= 0)
+        {
+            Inventory.Slot slot = inventory.GetSlot(container);
+            int taken = collector.Take(slot.Item.MaxCharges - slot.Charges);
+            inventory.SetCharges(container, slot.Charges + taken);
+            ContainerFilled?.Invoke(slot.Item);
+            return;
+        }
+
+        collector.Take(1);
+        float amount = survivalConfig.SpringSipThirst;
+        stats.Restore(StatType.Thirst, amount);
+        Drank?.Invoke(amount);
+    }
+
+    // 나뭇가지 1개를 넣어 연료를 늘린다. 꺼진 모닥불도 다시 붙는다 (GAME_SPEC 5-3, 세부 기획서 007 Q3)
+    private void FeedFire(Campfire campfire)
+    {
+        if (!campfire.CanAddFuel)
+        {
+            Feedback?.Invoke(placeablesConfig.FuelFullText);
+            return;
+        }
+        if (!inventory.TryRemove(placeablesConfig.CampfireFuelItem, 1))
+        {
+            Feedback?.Invoke(placeablesConfig.FuelMissingText);
+            return;
+        }
+        campfire.AddFuel();
+        Feedback?.Invoke(string.Format(placeablesConfig.FuelAddedFormat, placeablesConfig.CampfireFuelPerItem));
     }
 
     private void Gather(ResourceNode node)
