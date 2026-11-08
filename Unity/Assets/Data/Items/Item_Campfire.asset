@@ -22,3 +22,5 @@ MonoBehaviour:
   healthRestore: 0
   maxCharges: 0
   chargeThirstRestore: 0
+  placeablePrefab: {fileID: 5397948492597253735, guid: 280010d4de16a2441817e1e9a1380dd5, type: 3}
+  footprint: {x: 1, y: 1}
