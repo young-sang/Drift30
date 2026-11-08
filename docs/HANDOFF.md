@@ -81,7 +81,7 @@ claude.ai 대화(2026-10-27 ~ 11-02)에서 정리한 내용을 Claude Code 세�
   - **`DebugStartingTools`와 `GatheringConfig`의 디버그 도구 필드를 지웠다** — 이제 도구는 제작으로만 얻는다
   - 에셋: 아이템 17개(새 9개, 아이콘은 물병·빗물받이는 Farm 시트, 나머지 7개는 직접 그림), 제작법 `Data/Recipes/` 11개. 씬: `HUD/BagAndCrafting`(가방 + 제작 창), Player에 `Crafter`
   - 백로그 006 줄을 "제작법 SO 11종"으로 고쳤다. 화면 `docs/images/006_crafting.png`
-- 2026-11-08 007 설치물 (브랜치 `007-placeables`, 플레이 테스트 대기)
+- 2026-11-08 007 설치물 (2026-11-08 main 병합)
   - 세부 기획서 확정: 가방에서 설치물 클릭 → 마우스 칸 미리보기(초록/빨강) → 왼쪽 클릭 놓기·오른쪽 클릭/Esc 취소, 플레이어 2칸 안 땅만. 다시 줍기 없음. 모닥불 480초·나뭇가지 +120초(최대 480)·꺼지면 남고 다시 붙음·3칸 안 체온 +2·빛·구운 열매. 거처 2×2 천막(걸어 들어감, 안이면 밤 체온 감소 없음). 빗물받이 240초마다 1회분(최대 2), E는 샘물 규칙
   - 스크립트: `PlaceablesConfig`, `PlacementController`, `PlacementPreview`, `Campfire`, `CampfireVisual`(Point Light 2D), `RainCollector`, `Shelter`, `EnvironmentSensor`. `SurvivalStats` 체온 규칙(모닥불 → 밤·거처 → 낮), `SurvivalConfig`에 모닥불 체온·**"늘 밤" 디버그(`Debug Always Night`)**
   - 에셋: 그림 `Art/Sprites/Placeables/`(모닥불 3장·빗물받이·32×32 천막), 프리팹 `Prefabs/Placeables/` 3개. 씬: `Placeables` 부모, `PlacementPreview`, Player에 PlacementController·EnvironmentSensor
@@ -100,8 +100,8 @@ claude.ai 대화(2026-10-27 ~ 11-02)에서 정리한 내용을 Claude Code 세�
 7. ~~004 생존 수치·게임 오버~~ 완료 (2026-11-02 main 병합, 회고 `specs/004-survival-stats/retro.md`)
 8. ~~005 먹기·마시기·샘물~~ 완료 (2026-11-02 main 병합, 회고 `specs/005-eat-drink/retro.md`)
 9. ~~006 제작 시스템~~ 완료 (2026-11-02 main 병합, 회고 `specs/006-crafting/retro.md`)
-10. **007 설치물(모닥불·거처·빗물받이)** — 구현 완료, 플레이 테스트(피드백 ②) 대기. 절차는 `specs/007-placeables/quickstart.md`. 통과하면 `retro.md` → main 병합
-11. 008 낮/밤·체온·잠 — 세부 기획서 초안부터. TimeManager가 `SurvivalStats.IsNight` 연결, Global Light 2D 밝기, 거처에서 잠들기(6배속), 횃불, 날짜 표시
+10. ~~007 설치물(모닥불·거처·빗물받이)~~ 완료 (2026-11-08 main 병합, 회고 `specs/007-placeables/retro.md`)
+11. **008 낮/밤·체온·잠** — 세부 기획서 초안 `docs/design/008-*.md`부터(피드백 ①은 세션 대화로). 근거 GAME_SPEC 5-5·5-4, 백로그 AI_STRATEGY 6장 008. 새 브랜치에서 진행. TimeManager(하루 시작·밤 시작 event)가 `SurvivalStats.IsNight` 연결, Global Light 2D 밝기, 거처에서 잠들기(6배속), 횃불, 날짜 표시, 게임 오버 "N일째"를 날짜로 교체
 
 ## 새 세션 첫 메시지 예시
 
