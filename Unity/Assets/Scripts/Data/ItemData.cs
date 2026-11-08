@@ -11,7 +11,6 @@ public enum ItemKind
 }
 
 // 아이템 한 종류. 채집·인벤토리·제작이 모두 이 에셋을 같은 아이템의 기준으로 쓴다.
-// GAME_SPEC 5-7의 설치 프리팹은 007에서 추가한다.
 [CreateAssetMenu(fileName = "Item_", menuName = "Drift30/Item Data")]
 public class ItemData : ScriptableObject
 {
@@ -41,6 +40,12 @@ public class ItemData : ScriptableObject
     [Tooltip("한 번 마실 때 오르는 갈증")]
     [SerializeField] private float chargeThirstRestore;
 
+    [Header("설치 (설치물만, GAME_SPEC 5-7)")]
+    [SerializeField] private GameObject placeablePrefab;
+
+    [Tooltip("차지하는 칸 (가로, 세로)")]
+    [SerializeField] private Vector2Int footprint = Vector2Int.one;
+
     public string Id => id;
     public string DisplayName => displayName;
     public ItemKind Kind => kind;
@@ -53,6 +58,9 @@ public class ItemData : ScriptableObject
     public int MaxCharges => maxCharges;
     public float ChargeThirstRestore => chargeThirstRestore;
     public bool IsWaterContainer => maxCharges > 0;
+    public GameObject PlaceablePrefab => placeablePrefab;
+    public Vector2Int Footprint => footprint;
+    public bool IsPlaceable => kind == ItemKind.Placeable && placeablePrefab != null;
 
     private void OnValidate()
     {
@@ -62,6 +70,7 @@ public class ItemData : ScriptableObject
         healthRestore = Mathf.Max(0f, healthRestore);
         maxCharges = Mathf.Max(0, maxCharges);
         chargeThirstRestore = Mathf.Max(0f, chargeThirstRestore);
+        footprint = new Vector2Int(Mathf.Max(1, footprint.x), Mathf.Max(1, footprint.y));
         // 남은 횟수는 칸마다 따로 가지므로 물병은 한 칸에 하나만 둔다
         if (maxCharges > 0)
         {

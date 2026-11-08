@@ -11,6 +11,12 @@ public abstract class Interactable : MonoBehaviour
         return transform.position;
     }
 
+    // E 표시 아래 덧붙일 상태 글자 (모닥불 "남은 6:30", 빗물받이 "물 1/2"). 없으면 null
+    public virtual string GetPromptDetail()
+    {
+        return null;
+    }
+
     // 가장 가까운 대상을 고를 때 쓰는 거리. 자원은 밑동까지, 넓은 연못은 가장자리까지 잰다
     public virtual float DistanceTo(Vector2 point)
     {
