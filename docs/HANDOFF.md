@@ -87,6 +87,13 @@ claude.ai 대화(2026-10-27 ~ 11-02)에서 정리한 내용을 Claude Code 세�
   - 에셋: 그림 `Art/Sprites/Placeables/`(모닥불 3장·빗물받이·32×32 천막), 프리팹 `Prefabs/Placeables/` 3개. 씬: `Placeables` 부모, `PlacementPreview`, Player에 PlacementController·EnvironmentSensor
   - **MCP 팁: 세션 시작 때 Unity MCP 서버가 꺼져 있으면 이 세션의 연결이 실패한 채 남는다.** 서버를 켠 뒤 `/mcp`에서 Reconnect 하거나, 임시로 `http://127.0.0.1:8765/mcp`에 JSON-RPC(initialize → tools/call)를 직접 보내 작업할 수 있다
   - 화면 `docs/images/007_placeables.png`(전역 조명을 낮춰 모닥불 빛 확인)
+- 2026-11-08 008 낮/밤·체온·쉬기 (브랜치 `008-day-night`, 플레이 테스트 대기)
+  - 세부 기획서 확정(피드백 ①로 **잠을 없앰**): 하루 480초 새벽 0~40·낮 40~280·해질녘 280~340·밤 340~480, 밝기 0.3→1.0 / 1.0 / 1.0→0.15 / 0.15. 1일째 새벽 시작. 야외 체온 해질녘 -0.4·밤 -0.8. 텐트 안 E로 쉬기(체력 +0.5/초, 배고픔 2배, 움직이면 끝). 횃불 클릭 240초·반경 4칸. 오른쪽 위 "N일째 · 시간대" + 남은 막대, 가운데 "N일째"·"해가 진다" 2초
+  - **GAME_SPEC 7곳을 사용자 지시("확정, GAME_SPEC도")로 AI가 고쳤다**: 5-1 전체 플레이, 5-3 거처, 5-4 체온·체력·아래 문장, 5-5 아래 문장·해질녘
+  - 스크립트: 새 `DayNight/TimeManager`(DayStarted·PhaseChanged·NightStarted event, `Advance`로 건너뛰기), `DayNightLighting`, `TorchHolder`, `Survival/ShelterRest`, UI `DayClockUI`·`DayBannerUI`·`TorchTimerUI`·`RestOverlayUI`. `SurvivalStats`는 `IsNight`·`ElapsedSeconds` 대신 시간대를 구독, `Shelter`는 `Interactable`이 됨, `GameOverController`는 `TimeManager.Day`
+  - **밝기는 감마 값으로 보고 Linear로 바꿔 넣는다** — 프로젝트가 Linear 색 공간이라 세기 0.15를 그대로 넣으면 약 42% 밝기로 보여 밤이 어둡지 않았다
+  - 측정(`execute_code`): 시간대 경계·날짜·이벤트 순서, 체온 해질녘 -4/10초·밤 -8/10초·낮 +5/10초, 쉬기 100초 체력 40→90·배고픔 80→55, 갈증 0이면 체력 감소, 거처 밖으로 나가면 쉬기 끝, 횃불 240초·두 번째 "이미 들고 있다"·다 타면 꺼짐, 게임 오버 "5일째"가 화면 날짜와 같음. 콘솔 0건
+  - 화면 `docs/images/008_night_torch.png`(밤, 횃불·모닥불). 카메라는 1칸 = Full HD 160px이라 횃불 4칸이 화면 대부분을 밝힌다
 - MCP for Unity Git URL: `https://github.com/CoplayDev/unity-mcp.git?path=/MCPForUnity#main` (버전 고정 시 `#v태그`). 설정은 Window → MCP for Unity → Configure All Detected Clients
 
 ## 다음 할 일 (순서대로)
@@ -101,7 +108,8 @@ claude.ai 대화(2026-10-27 ~ 11-02)에서 정리한 내용을 Claude Code 세�
 8. ~~005 먹기·마시기·샘물~~ 완료 (2026-11-02 main 병합, 회고 `specs/005-eat-drink/retro.md`)
 9. ~~006 제작 시스템~~ 완료 (2026-11-02 main 병합, 회고 `specs/006-crafting/retro.md`)
 10. ~~007 설치물(모닥불·거처·빗물받이)~~ 완료 (2026-11-08 main 병합, 회고 `specs/007-placeables/retro.md`)
-11. **008 낮/밤·체온·잠** — 세부 기획서 초안 `docs/design/008-*.md`부터(피드백 ①은 세션 대화로). 근거 GAME_SPEC 5-5·5-4, 백로그 AI_STRATEGY 6장 008. 새 브랜치에서 진행. TimeManager(하루 시작·밤 시작 event)가 `SurvivalStats.IsNight` 연결, Global Light 2D 밝기, 거처에서 잠들기(6배속), 횃불, 날짜 표시, 게임 오버 "N일째"를 날짜로 교체
+11. **008 낮/밤·체온·쉬기** — 구현·측정 완료, 사용자 플레이 테스트(피드백 ②) 대기. 통과하면 `specs/008-day-night/retro.md` 작성 후 main 병합
+12. 009 구조 봉화·엔딩·저장 — 세부 기획서 초안부터
 
 ## 새 세션 첫 메시지 예시
 

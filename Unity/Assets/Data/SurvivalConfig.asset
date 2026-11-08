@@ -13,15 +13,24 @@ MonoBehaviour:
   m_Name: SurvivalConfig
   m_EditorClassIdentifier: Assembly-CSharp::SurvivalConfig
   dayLengthSeconds: 480
+  dawnEndSeconds: 40
+  dayEndSeconds: 280
+  duskEndSeconds: 340
+  dawnStartBrightness: 0.3
+  dayBrightness: 1
+  nightBrightness: 0.15
   maxValue: 100
   hungerDecayPerSecond: 0.125
   thirstDecayPerSecond: 0.175
   temperatureDayGainPerSecond: 0.5
+  temperatureDuskLossPerSecond: 0.4
   temperatureNightLossPerSecond: 0.8
   fireWarmthPerSecond: 2
   zeroStatDamagePerSecond: 1
   healthRegenPerSecond: 0.1
   healthRegenThreshold: 50
+  restHealthPerSecond: 0.5
+  restHungerMultiplier: 2
   springSipThirst: 25
   warningThreshold: 20
   warningFlashInterval: 0.5

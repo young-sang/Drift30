@@ -16,6 +16,7 @@ public class FloatingTextUI : MonoBehaviour
     [SerializeField] private ResourceGatherer gatherer;
     [SerializeField] private ItemConsumer consumer;
     [SerializeField] private Crafter crafter;
+    [SerializeField] private TorchHolder torchHolder;
     [SerializeField] private GatheringConfig config;
     [SerializeField] private InventoryConfig inventoryConfig;
     [SerializeField] private Camera worldCamera;
@@ -39,6 +40,7 @@ public class FloatingTextUI : MonoBehaviour
         gatherer.Feedback += Spawn;
         crafter.Crafted += HandleCrafted;
         crafter.CraftFailed += HandleCraftFailed;
+        torchHolder.Feedback += Spawn;
     }
 
     private void OnDisable()
@@ -52,6 +54,7 @@ public class FloatingTextUI : MonoBehaviour
         gatherer.Feedback -= Spawn;
         crafter.Crafted -= HandleCrafted;
         crafter.CraftFailed -= HandleCraftFailed;
+        torchHolder.Feedback -= Spawn;
     }
 
     private void HandleContainerFilled(ItemData container)

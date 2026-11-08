@@ -46,6 +46,13 @@ public class ItemData : ScriptableObject
     [Tooltip("차지하는 칸 (가로, 세로)")]
     [SerializeField] private Vector2Int footprint = Vector2Int.one;
 
+    [Header("들고 다니는 빛 (횃불, GAME_SPEC 5-3). 0이면 빛을 내지 않는다")]
+    [Tooltip("불이 붙어 있는 시간 (초)")]
+    [SerializeField] private float carriedLightSeconds;
+
+    [Tooltip("빛이 닿는 반경 (칸)")]
+    [SerializeField] private float carriedLightRadius;
+
     public string Id => id;
     public string DisplayName => displayName;
     public ItemKind Kind => kind;
@@ -60,6 +67,9 @@ public class ItemData : ScriptableObject
     public bool IsWaterContainer => maxCharges > 0;
     public GameObject PlaceablePrefab => placeablePrefab;
     public Vector2Int Footprint => footprint;
+    public float CarriedLightSeconds => carriedLightSeconds;
+    public float CarriedLightRadius => carriedLightRadius;
+    public bool IsCarriedLight => carriedLightSeconds > 0f;
     public bool IsPlaceable => kind == ItemKind.Placeable && placeablePrefab != null;
 
     private void OnValidate()
@@ -70,6 +80,8 @@ public class ItemData : ScriptableObject
         healthRestore = Mathf.Max(0f, healthRestore);
         maxCharges = Mathf.Max(0, maxCharges);
         chargeThirstRestore = Mathf.Max(0f, chargeThirstRestore);
+        carriedLightSeconds = Mathf.Max(0f, carriedLightSeconds);
+        carriedLightRadius = Mathf.Max(0f, carriedLightRadius);
         footprint = new Vector2Int(Mathf.Max(1, footprint.x), Mathf.Max(1, footprint.y));
         // 남은 횟수는 칸마다 따로 가지므로 물병은 한 칸에 하나만 둔다
         if (maxCharges > 0)

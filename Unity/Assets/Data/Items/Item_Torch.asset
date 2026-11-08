@@ -22,3 +22,7 @@ MonoBehaviour:
   healthRestore: 0
   maxCharges: 0
   chargeThirstRestore: 0
+  placeablePrefab: {fileID: 0}
+  footprint: {x: 1, y: 1}
+  carriedLightSeconds: 240
+  carriedLightRadius: 4

@@ -3,8 +3,8 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-// 플레이어 주변의 E 대상(자원, 샘물, 모닥불, 빗물받이)을 감지해 가장 가까운 것을 고르고, E를 누르면
-// 채집하거나, 마시거나 물병을 채우거나, 모닥불에 나뭇가지를 넣는다 (GAME_SPEC 3장, 세부 기획서 005·007).
+// 플레이어 주변의 E 대상(자원, 샘물, 모닥불, 빗물받이, 거처)을 감지해 가장 가까운 것을 고르고, E를 누르면
+// 채집하거나, 마시거나 물병을 채우거나, 모닥불에 나뭇가지를 넣거나, 쉬기를 켜고 끈다 (GAME_SPEC 3장, 세부 기획서 005·007·008).
 // 화면 표시는 하지 않고 event로만 알린다. UI가 구독한다.
 public class ResourceGatherer : MonoBehaviour
 {
@@ -15,6 +15,9 @@ public class ResourceGatherer : MonoBehaviour
     [SerializeField] private SurvivalStats stats;
     [SerializeField] private SurvivalConfig survivalConfig;
     [SerializeField] private PlaceablesConfig placeablesConfig;
+
+    [Tooltip("거처 안에서 E로 쉬기를 켜고 끈다 (세부 기획서 008)")]
+    [SerializeField] private ShelterRest shelterRest;
 
     [Tooltip("Player/Interact (E). 템플릿 액션에 Hold가 걸려 있어 누른 순간만 읽는다")]
     [SerializeField] private InputActionReference interactAction;
@@ -78,6 +81,11 @@ public class ResourceGatherer : MonoBehaviour
             {
                 continue;
             }
+            // 거처는 발이 안에 있을 때만 대상이다. 천막 옆을 지나가며 "쉬기"가 뜨지 않게 한다
+            if (target is Shelter shelter && !shelterRest.IsInside(shelter))
+            {
+                continue;
+            }
 
             // 큰 나무는 밑동까지, 넓은 연못은 가장자리까지 재야 가까운 쪽이 직관과 맞는다
             float distance = target.DistanceTo(origin);
@@ -110,6 +118,10 @@ public class ResourceGatherer : MonoBehaviour
         else if (CurrentTarget is Campfire campfire)
         {
             FeedFire(campfire);
+        }
+        else if (CurrentTarget is Shelter shelter)
+        {
+            shelterRest.Toggle(shelter);
         }
         else if (CurrentTarget is ResourceNode node)
         {

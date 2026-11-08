@@ -5,13 +5,14 @@ using UnityEngine.UI;
 // Tab으로 여닫는 가방 창. 칸 표시는 가방 칸 수만큼 시작할 때 복제하고, 바뀐 칸만 다시 그린다.
 // 창을 열어도 시간·이동은 멈추지 않는다 (세부 기획서 003 Q4-1). 이 컴포넌트는 꺼지지 않는 HUD에 두고 창만 켜고 끈다.
 // 음식 칸을 클릭하면 먹고, 마우스를 올리면 창 아래에 효과를 보인다 (세부 기획서 005 Q1).
-// 설치물 칸을 클릭하면 창을 닫고 놓기 모드로 넘긴다 (세부 기획서 007 Q1).
+// 설치물 칸을 클릭하면 창을 닫고 놓기 모드로 넘긴다 (세부 기획서 007 Q1). 횃불은 클릭하면 불을 붙인다 (008 Q3).
 public class InventoryWindowUI : MonoBehaviour
 {
     [SerializeField] private Inventory inventory;
     [SerializeField] private InventoryConfig config;
     [SerializeField] private ItemConsumer consumer;
     [SerializeField] private PlacementController placement;
+    [SerializeField] private TorchHolder torchHolder;
 
     [Tooltip("Player/Inventory (Tab, 게임패드 Select)")]
     [SerializeField] private InputActionReference toggleAction;
@@ -111,6 +112,12 @@ public class InventoryWindowUI : MonoBehaviour
         {
             SetOpen(false);
             placement.Begin(slot.Index);
+            return;
+        }
+        // 횃불은 먹는 것이 아니라 불을 붙여 든다 (세부 기획서 008 Q3)
+        if (!clicked.IsEmpty && clicked.Item.IsCarriedLight)
+        {
+            torchHolder.TryLight(slot.Index);
             return;
         }
         consumer.TryConsume(slot.Index);

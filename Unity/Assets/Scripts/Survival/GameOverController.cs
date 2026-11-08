@@ -7,7 +7,8 @@ using UnityEngine.SceneManagement;
 public class GameOverController : MonoBehaviour
 {
     [SerializeField] private SurvivalStats stats;
-    [SerializeField] private SurvivalConfig config;
+    [Tooltip("게임 오버 화면의 날짜는 화면 오른쪽 위 날짜와 같아야 한다 (세부 기획서 008)")]
+    [SerializeField] private TimeManager timeManager;
 
     [Tooltip("게임 오버 때 끌 조작 컴포넌트 (이동, 채집, 가방 창, 디버그 배속)")]
     [SerializeField] private Behaviour[] disableOnGameOver;
@@ -41,8 +42,7 @@ public class GameOverController : MonoBehaviour
         }
         Time.timeScale = 0f;
 
-        int day = Mathf.FloorToInt(stats.ElapsedSeconds / config.DayLengthSeconds) + 1;
-        GameOver?.Invoke(day);
+        GameOver?.Invoke(timeManager.Day);
     }
 
     public void Restart()
