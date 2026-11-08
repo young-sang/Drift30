@@ -94,6 +94,13 @@ claude.ai 대화(2026-10-27 ~ 11-02)에서 정리한 내용을 Claude Code 세�
   - **밝기는 감마 값으로 보고 Linear로 바꿔 넣는다** — 프로젝트가 Linear 색 공간이라 세기 0.15를 그대로 넣으면 약 42% 밝기로 보여 밤이 어둡지 않았다
   - 측정(`execute_code`): 시간대 경계·날짜·이벤트 순서, 체온 해질녘 -4/10초·밤 -8/10초·낮 +5/10초, 쉬기 100초 체력 40→90·배고픔 80→55, 갈증 0이면 체력 감소, 거처 밖으로 나가면 쉬기 끝, 횃불 240초·두 번째 "이미 들고 있다"·다 타면 꺼짐, 게임 오버 "5일째"가 화면 날짜와 같음. 콘솔 0건
   - 화면 `docs/images/008_night_torch.png`(밤, 횃불·모닥불). 카메라는 1칸 = Full HD 160px이라 횃불 4칸이 화면 대부분을 밝힌다
+- 2026-11-08 ART-01 아트 리디자인 시안 (브랜치 `art-01-redesign`, 게임에는 아직 적용 안 함)
+  - 기획서 `docs/design/ART-01-art-redesign.md`(초안, 피드백 9차까지 기록). **교체는 009까지 기능을 끝낸 뒤 한 번에** (사용자 결정)
+  - 그림체 확정: Kenney 16px·32px 픽셀을 버리고 **SVG 손그림**(굵기 변하는 잉크선, 자동 초승달 그늘·빛, 어두운 녹색 바탕 + 자홍 발광 강조). 픽셀 도형 쌓기 1~2차, 평범한 SVG 3차는 탈락
+  - 자원 새 모습 확정: 나뭇가지=유목 더미, 섬유=억새 무리, 열매=열매 덩굴, 통나무=뒤틀린 고목, 돌=이끼 바위, 코코넛=굽은 야자수. GAME_SPEC 5-2 "채집 대상" 이름 반영은 사용자 동의함, 문장은 기획서 Q3(사용자가 고침)
+  - 생성기 `tools/artgen/`: `gen_svg.py`(캐릭터·자원·설치물), `gen_tiles.py`(바다·모래·풀 듀얼 그리드 16종 + 변형), `gen_icons.py`(아이콘 17, Unity 이름과 같음), `gen_ui.py`(9-slice UI, 테두리 `ui/borders.txt`), 미리보기 `render_svg.py`·`preview_tiles.py`. 실행은 `uv run --no-project --with resvg-py --with pillow --with numpy python tools/artgen/<파일>`
+  - 결과 `docs/images/art/v4/` (미리보기 `preview_camp_day/night.png`, `preview_ground.png`, `preview_ui_hud.png` 등)
+  - 남은 그림: 샘물 연못, 플레이어 걷기·바다 물결 애니메이션, 게임 오버 화면. 008에서 거처가 2×2 천막(걸어 들어감)이 됐으므로 교체 때 거처 그림 크기·입구를 맞출 것
 - MCP for Unity Git URL: `https://github.com/CoplayDev/unity-mcp.git?path=/MCPForUnity#main` (버전 고정 시 `#v태그`). 설정은 Window → MCP for Unity → Configure All Detected Clients
 
 ## 다음 할 일 (순서대로)
@@ -110,6 +117,7 @@ claude.ai 대화(2026-10-27 ~ 11-02)에서 정리한 내용을 Claude Code 세�
 10. ~~007 설치물(모닥불·거처·빗물받이)~~ 완료 (2026-11-08 main 병합, 회고 `specs/007-placeables/retro.md`)
 11. ~~008 낮/밤·체온·쉬기~~ 완료 (2026-11-08 main 병합, 회고 `specs/008-day-night/retro.md`)
 12. **009 구조 봉화·엔딩·저장** — 세부 기획서 초안 `docs/design/009-*.md`부터(피드백 ①은 세션 대화로). 근거 GAME_SPEC 5-6·5-5, 백로그 AI_STRATEGY 6장 009. 새 브랜치에서 진행. 날짜는 `TimeManager.Day`·`DayStarted`(새벽마다 자동 저장 지점)를 쓴다
+13. **ART-01 아트 교체** — 009 뒤에 한 번에. 남은 그림(샘물·애니메이션·게임 오버) 완성 → 기획서 확정 → Unity 임포트(PPU·카메라 크기 재설정, Tilemap 3장을 듀얼 그리드 타일로, UI 9-slice) → 쓰지 않는 Kenney 에셋 삭제는 사용자에게 먼저 묻기
 
 ## 새 세션 첫 메시지 예시
 
