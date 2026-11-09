@@ -9,6 +9,9 @@ public class TimeScaleIndicatorUI : MonoBehaviour
     [Tooltip("게임 오버로 시간이 멈추면 배속 표시를 숨긴다")]
     [SerializeField] private GameOverController gameOver;
 
+    [Tooltip("결말로 시간이 멈출 때도 숨긴다")]
+    [SerializeField] private EndingController ending;
+
     [SerializeField] private Text label;
 
     [Tooltip("{0} = 배속")]
@@ -18,6 +21,7 @@ public class TimeScaleIndicatorUI : MonoBehaviour
     {
         timeScale.ScaleChanged += Refresh;
         gameOver.GameOver += HandleGameOver;
+        ending.Ended += HandleEnded;
         Refresh(Time.timeScale);
     }
 
@@ -25,6 +29,12 @@ public class TimeScaleIndicatorUI : MonoBehaviour
     {
         timeScale.ScaleChanged -= Refresh;
         gameOver.GameOver -= HandleGameOver;
+        ending.Ended -= HandleEnded;
+    }
+
+    private void HandleEnded(EndingType type, int days, int crafts)
+    {
+        Refresh(0f);
     }
 
     private void HandleGameOver(int day)

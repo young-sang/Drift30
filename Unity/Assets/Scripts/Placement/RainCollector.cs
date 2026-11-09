@@ -11,6 +11,15 @@ public class RainCollector : Interactable
     public int Charges { get; private set; }
     public int MaxCharges => config.RainMaxCharges;
 
+    // 다음 1회분까지 쌓인 시간. 저장이 쓴다
+    public float Timer => timer;
+
+    public void LoadState(int charges, float elapsedTimer)
+    {
+        Charges = Mathf.Clamp(charges, 0, config.RainMaxCharges);
+        timer = Mathf.Max(0f, elapsedTimer);
+    }
+
     public override bool IsAvailable => true;
 
     private void Update()

@@ -208,6 +208,7 @@ GameObject:
   - component: {fileID: 9076686314715414955}
   - component: {fileID: 167404759384029004}
   - component: {fileID: 3136285962505966069}
+  - component: {fileID: 2672565413640656898}
   m_Layer: 0
   m_Name: Campfire
   m_TagString: Untagged
@@ -313,3 +314,16 @@ MonoBehaviour:
   frameInterval: 0.25
   flickerAmount: 0.1
   flickerSpeed: 13
+--- !u!114 &2672565413640656898
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5397948492597253735}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ce8e699a6ddd4bd4782cf5f8371feae4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Placeable
+  item: {fileID: 11400000, guid: c5226e2af53e35042b44a95a08f3e716, type: 2}

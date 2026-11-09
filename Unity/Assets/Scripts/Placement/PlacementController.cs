@@ -93,7 +93,7 @@ public class PlacementController : MonoBehaviour
         Vector2 screen = pointAction.action.ReadValue<Vector2>();
         Vector2 world = worldCamera.ScreenToWorldPoint(new Vector3(screen.x, screen.y, -worldCamera.transform.position.z));
         Vector2Int origin = OriginUnder(world, item.Footprint);
-        bool valid = CanPlace(origin, item.Footprint);
+        bool valid = CanPlace(origin, item.Footprint, item.RequiresBeach);
         Vector3 position = BasePosition(origin, item.Footprint);
         PreviewChanged?.Invoke(position, item, valid);
 
@@ -119,11 +119,18 @@ public class PlacementController : MonoBehaviour
 
     public bool CanPlace(Vector2Int origin, Vector2Int footprint)
     {
+        return CanPlace(origin, footprint, false);
+    }
+
+    // 구조 봉화처럼 해변에만 놓는 설치물은 모든 칸이 모래여야 한다 (GAME_SPEC 5-3)
+    public bool CanPlace(Vector2Int origin, Vector2Int footprint, bool requiresBeach)
+    {
         for (int x = 0; x < footprint.x; x++)
         {
             for (int y = 0; y < footprint.y; y++)
             {
-                if (!IsLand(new Vector3Int(origin.x + x, origin.y + y, 0)))
+                Vector3Int cell = new Vector3Int(origin.x + x, origin.y + y, 0);
+                if (requiresBeach ? !IsBeach(cell) : !IsLand(cell))
                 {
                     return false;
                 }
@@ -152,6 +159,12 @@ public class PlacementController : MonoBehaviour
     private bool IsLand(Vector3Int cell)
     {
         return !seaTilemap.HasTile(cell) && (groundTilemap.HasTile(cell) || beachTilemap.HasTile(cell));
+    }
+
+    // 모래사장 타일맵은 풀 위에 덧그린 층이라, 모래 타일이 있는 칸이면 해변이다
+    private bool IsBeach(Vector3Int cell)
+    {
+        return beachTilemap.HasTile(cell) && !seaTilemap.HasTile(cell);
     }
 
     private void Place(Vector3 position)

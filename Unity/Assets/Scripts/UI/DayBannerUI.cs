@@ -19,6 +19,7 @@ public class DayBannerUI : MonoBehaviour
     [SerializeField] private float fadeSeconds = 0.5f;
 
     private float shownAt = float.NegativeInfinity;
+    private string pendingText;
 
     private void Awake()
     {
@@ -52,13 +53,19 @@ public class DayBannerUI : MonoBehaviour
 
     private void Show(string text)
     {
-        label.text = text;
-        shownAt = Time.unscaledTime;
-        label.enabled = true;
+        // 시작 화면처럼 시간이 멈춘 동안 들어온 알림은 게임이 다시 흐를 때 띄운다 (세부 기획서 009)
+        pendingText = text;
     }
 
     private void Update()
     {
+        if (pendingText != null && Time.timeScale > 0f)
+        {
+            label.text = pendingText;
+            pendingText = null;
+            shownAt = Time.unscaledTime;
+            label.enabled = true;
+        }
         if (!label.enabled)
         {
             return;
