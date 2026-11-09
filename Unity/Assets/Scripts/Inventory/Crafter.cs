@@ -24,6 +24,14 @@ public class Crafter : MonoBehaviour
 
     public IReadOnlyList<RecipeData> Recipes => recipes;
 
+    // 구조 엔딩 화면의 "제작 N회" (GAME_SPEC 5-6). 저장에 들어간다
+    public int CraftCount { get; private set; }
+
+    public void SetCraftCount(int count)
+    {
+        CraftCount = Mathf.Max(0, count);
+    }
+
     // 007에서 모닥불 근처 판정이 이 값을 바꾼다. 그 전에는 구운 열매를 만들 수 없다
     public bool IsNearCampfire { get; set; }
 
@@ -55,6 +63,7 @@ public class Crafter : MonoBehaviour
             CraftFailed?.Invoke(recipe, block == CraftBlock.None ? CraftBlock.NoRoom : block);
             return false;
         }
+        CraftCount++;
         Crafted?.Invoke(recipe);
         return true;
     }

@@ -22,6 +22,8 @@ MonoBehaviour:
   campfireFuelItem: {fileID: 11400000, guid: 6f6530ff5c7db6c4fb57ea69d96d39c9, type: 2}
   rainSecondsPerCharge: 240
   rainMaxCharges: 2
+  beaconLightRadius: 5
+  beaconText: "\uAD6C\uC870 \uBD09\uD654"
   fuelAddedFormat: "+{0}\uCD08"
   fuelFullText: "\uB354 \uB123\uC744 \uC218 \uC5C6\uB2E4"
   fuelMissingText: "\uB098\uBB47\uAC00\uC9C0\uAC00 \uD544\uC694\uD558\uB2E4"

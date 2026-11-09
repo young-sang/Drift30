@@ -121,6 +121,15 @@
                     "processors": "",
                     "interactions": "",
                     "initialStateCheck": false
+                },
+                {
+                    "name": "DebugSkipPhase",
+                    "type": "Button",
+                    "id": "5b0e7c2a-3f41-4d8e-9a6c-0d9f1e2b7c41",
+                    "expectedControlType": "Button",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
                 }
             ],
             "bindings": [
@@ -561,6 +570,17 @@
                     "processors": "",
                     "groups": "Keyboard&Mouse",
                     "action": "DebugSpeed3",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "9d3a6f10-7c2e-4b5a-8e1f-2a4c6b8d0e13",
+                    "path": "<Keyboard>/f4",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "Keyboard&Mouse",
+                    "action": "DebugSkipPhase",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

@@ -79,6 +79,16 @@ public class SurvivalStats : MonoBehaviour
         }
     }
 
+    // 저장에서 불러올 때 쓴다 (세부 기획서 009)
+    public void SetValues(float health, float hunger, float thirst, float temperature)
+    {
+        Health = Clamp(health);
+        Hunger = Clamp(hunger);
+        Thirst = Clamp(thirst);
+        Temperature = Clamp(temperature);
+        Changed?.Invoke();
+    }
+
     // 먹기·마시기(005), 붕대(006) 등 회복 수단이 쓴다. 최댓값을 넘는 만큼은 버린다 (세부 기획서 005 Q2)
     public void Restore(StatType type, float amount)
     {

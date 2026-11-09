@@ -25,6 +25,7 @@ public class ResourceNodeVisual : MonoBehaviour
         node.Hit += HandleHit;
         node.Depleted += HandleStateChanged;
         node.Restored += HandleStateChanged;
+        node.StateLoaded += HandleStateChanged;
         Refresh();
     }
 
@@ -33,6 +34,7 @@ public class ResourceNodeVisual : MonoBehaviour
         node.Hit -= HandleHit;
         node.Depleted -= HandleStateChanged;
         node.Restored -= HandleStateChanged;
+        node.StateLoaded -= HandleStateChanged;
     }
 
     private void HandleHit(ResourceNode hitNode)

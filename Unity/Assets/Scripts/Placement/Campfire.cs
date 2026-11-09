@@ -49,6 +49,17 @@ public class Campfire : Interactable
         }
     }
 
+    // 저장에서 불러올 때 남은 연료를 그대로 맞춘다
+    public void SetFuel(float seconds)
+    {
+        bool wasBurning = IsBurning;
+        FuelSeconds = Mathf.Clamp(seconds, 0f, config.CampfireMaxFuel);
+        if (wasBurning != IsBurning)
+        {
+            BurningChanged?.Invoke(this);
+        }
+    }
+
     // 폭풍(011)처럼 불을 끄는 재난이 쓴다
     public void Extinguish()
     {

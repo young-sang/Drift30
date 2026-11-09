@@ -94,6 +94,17 @@ claude.ai 대화(2026-10-27 ~ 11-02)에서 정리한 내용을 Claude Code 세�
   - **밝기는 감마 값으로 보고 Linear로 바꿔 넣는다** — 프로젝트가 Linear 색 공간이라 세기 0.15를 그대로 넣으면 약 42% 밝기로 보여 밤이 어둡지 않았다
   - 측정(`execute_code`): 시간대 경계·날짜·이벤트 순서, 체온 해질녘 -4/10초·밤 -8/10초·낮 +5/10초, 쉬기 100초 체력 40→90·배고픔 80→55, 갈증 0이면 체력 감소, 거처 밖으로 나가면 쉬기 끝, 횃불 240초·두 번째 "이미 들고 있다"·다 타면 꺼짐, 게임 오버 "5일째"가 화면 날짜와 같음. 콘솔 0건
   - 화면 `docs/images/008_night_torch.png`(밤, 횃불·모닥불). 카메라는 1칸 = Full HD 160px이라 횃불 4칸이 화면 대부분을 밝힌다
+- 2026-11-09 009 구조 봉화·엔딩·저장 (브랜치 `009-ending-save`, 플레이 테스트 대기)
+  - 세부 기획서 확정(Q1~Q5 모두 추천안): 봉화 2×2·해변 모래 칸만·계속 타오름·빛 5칸. 30일째 밤 끝 → 봉화 있으면 배 연출 5초 뒤 "구조되었다·생존 30일·제작 N회", 없으면 "배가 섬을 지나쳐 갔다". 2일째부터 새벽마다 `save.json` 자동 저장(전부: 날짜·위치·수치·가방·자원·설치물·횃불·제작 횟수), 결말 나면 저장 삭제. 섬 위 시작 화면 [새로 시작][이어하기]. 게임 오버 [마지막 새벽부터][처음부터], 저장 유지. F4 = 다음 시간대로
+  - **GAME_SPEC 5-6 게임 오버 문장을 사용자 지시("확정, GAME_SPEC도")로 AI가 고쳤다**
+  - **브랜치: 이 폴더가 아트 세션의 `art-01-redesign`이었는데, 사용자 허락으로 main에서 `009-ending-save`를 만들어 바꿨다.** 아트 작업은 그 브랜치에 그대로 있다
+  - 스크립트: 새 `Save/`(SaveData·SaveFile·GameSaver·StartRequest), `Ending/`(EndingController·RescueCutscene), `Placeable`, `RescueBeacon`, `DebugPhaseSkip`, `SaveConfig`, UI `TitleScreen`·`EndingUI`·`SaveIndicatorUI`. `TimeManager`에 마지막 날·`FinalNightEnded`·`SkipToNextPhase`·`LoadElapsed`, 각 컴포넌트에 상태 넣기 메서드. `GameOverController`는 `ContinueFromSave`/`RestartNew`/`ReturnToTitle`
+  - 에셋: 그림 `RescueBeacon_A/B`(32×32)·`RescueShip`(48×32, 밤에도 보이게 Unlit 재질), 프리팹 `RescueBeacon`, 설치물 프리팹 4개에 `Placeable`, `Data/SaveConfig.asset`, 입력 `Player/DebugSkipPhase`(F4)
+  - **해변 = `Beach` 타일맵(풀 위에 덧그린 남쪽 모래사장 88칸)이다.** 처음에 "풀이 없는 모래"로 잘못 판정해 해변이 0칸이었다
+  - 측정: 해변 2×2만 봉화 가능, 2일째 새벽 저장 → 상태를 바꾼 뒤 불러오기 왕복 일치(날짜·위치·수치·가방·횃불·제작·자원 25개·설치물 3개), 30일째 끝 구조·표류, [처음으로]→시작 화면, 게임 오버 두 버튼. 콘솔 0건. 테스트 저장 파일은 지웠다
+  - F4 건너뛰기는 시계만 옮긴다(모닥불 연료·자원 재생성·생존 수치는 그동안 흐르지 않음)
+  - MCP 팁: Unity 창이 뒤에 있으면 플레이 프레임이 돌지 않는다. `Application.runInBackground = true`를 실행하면 돈다. 에디터 일시정지 중에 시작한 코루틴은 멈춘 채 남을 수 있다
+  - 화면 `docs/images/009_title.png`, `docs/images/009_rescue.png`
 - MCP for Unity Git URL: `https://github.com/CoplayDev/unity-mcp.git?path=/MCPForUnity#main` (버전 고정 시 `#v태그`). 설정은 Window → MCP for Unity → Configure All Detected Clients
 
 ## 다음 할 일 (순서대로)
@@ -109,7 +120,8 @@ claude.ai 대화(2026-10-27 ~ 11-02)에서 정리한 내용을 Claude Code 세�
 9. ~~006 제작 시스템~~ 완료 (2026-11-02 main 병합, 회고 `specs/006-crafting/retro.md`)
 10. ~~007 설치물(모닥불·거처·빗물받이)~~ 완료 (2026-11-08 main 병합, 회고 `specs/007-placeables/retro.md`)
 11. ~~008 낮/밤·체온·쉬기~~ 완료 (2026-11-08 main 병합, 회고 `specs/008-day-night/retro.md`)
-12. **009 구조 봉화·엔딩·저장** — 세부 기획서 초안 `docs/design/009-*.md`부터(피드백 ①은 세션 대화로). 근거 GAME_SPEC 5-6·5-5, 백로그 AI_STRATEGY 6장 009. 새 브랜치에서 진행. 날짜는 `TimeManager.Day`·`DayStarted`(새벽마다 자동 저장 지점)를 쓴다
+12. **009 구조 봉화·엔딩·저장** — 구현·측정 완료, 사용자 플레이 테스트(피드백 ②) 대기. 통과하면 `specs/009-ending-save/retro.md` 작성 후 main 병합
+13. 010 난이도 — 세부 기획서 초안부터
 
 ## 새 세션 첫 메시지 예시
 
