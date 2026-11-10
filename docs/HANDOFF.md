@@ -112,6 +112,16 @@ claude.ai 대화(2026-10-27 ~ 11-02)에서 정리한 내용을 Claude Code 세�
   - F4 건너뛰기는 시계만 옮긴다(모닥불 연료·자원 재생성·생존 수치는 그동안 흐르지 않음)
   - MCP 팁: Unity 창이 뒤에 있으면 플레이 프레임이 돌지 않는다. `Application.runInBackground = true`를 실행하면 돈다. 에디터 일시정지 중에 시작한 코루틴은 멈춘 채 남을 수 있다
   - 화면 `docs/images/009_title.png`, `docs/images/009_rescue.png`
+- 2026-11-10 ART-01 아트 교체 적용 (브랜치 `art-01-redesign`, main 병합 전 — 플레이 테스트 대기)
+  - 사용자 지시: "아트 브랜치를 main에 합치면서, 브랜치에 있던 그림으로 아트를 바꿔 줘". 010~012는 뒤로 미룸. 세부 기획서는 2026-11-08 상태로 되돌려 둠(초안)
+  - 그림: `docs/images/art/v4` → `Art/Sprites/{Resources,Placeables,Items,Player}`, `Art/Tiles/Island/Sprites`, `Art/UI`. 기존 PNG는 덮어써서 GUID(프리팹·SO 참조) 유지. **1칸 = 256px, PPU 256, Bilinear·밉맵**, 기준점은 기존 규칙(그림 밑동에서 0.5칸 위). UI는 PPU 200(2배 해상도) + `borders.txt` 9-slice
+  - 유목 더미는 시안이 한 장이라 채집 후(`Bush_Empty`)는 같은 그림을 30% 투명도로 만들었다. 봉화는 점화 그림 한 장만 씀. 구조선·시작/결말 화면·저장 표시는 시안이 없어 그대로
+  - 바닥: 데이터 타일맵 `Sea`·`Ground`·`Beach`는 그리기만 끄고 충돌체·해변 판정 그대로. 반 칸 어긋난 그림 타일맵 `SeaDisplay`(-30)·`SandDisplay`(-20)·`GrassDisplay`(-10)를 `Grid`의 `DualGridDisplay`가 굽는다(컴포넌트 메뉴 **Bake**, 지도를 고치면 다시 굽기). 타일 묶음 `Data/DualGridTileSet.asset`, 바다는 물결 4프레임 `AnimatedTile`(0.4초). 샘물 3×3 칸은 `drawAsGrass`로 풀을 깔고 연못 그림(`Spring/Visual`)을 올림
+  - 카메라: Pixel Perfect Camera 제거, `PixelCameraSizer` → `CameraSizer`(GUID 유지)가 창 비율에 맞춰 가로 12칸 직교 크기를 정함
+  - 플레이어 `PlayerWalkVisual`: 정면·뒷모습·옆모습(왼쪽은 뒤집기) × 4프레임, `PlayerMovementConfig.walkFrameInterval` 0.15초(튀기 값 삭제). 모닥불 3프레임 0.15초. 새 `RainCollectorVisual`(물 있으면 찬 그림)
+  - UI: 창·칸·제작 줄·단추(SpriteSwap 3상태)·바 틀/채움·수치 아이콘(이름 글자 대신)·하루 시계 막대·게임 오버 제목 띠
+  - 확인: 1920×1080·1279×719 렌더에서 타일 줄 없음, 플레이 모드 시작 화면·가방/제작·밤 야영지·게임 오버 캡처(`Unity/Temp/McpShots/`), 콘솔 0건
+  - MCP 팁: 세션의 UnityMCP 연결이 실패해도 서버가 켜져 있으면 스크래치 스크립트로 `http://127.0.0.1:8765/mcp`에 JSON-RPC를 보내 작업할 수 있다(이번 세션 방식)
 - MCP for Unity Git URL: `https://github.com/CoplayDev/unity-mcp.git?path=/MCPForUnity#main` (버전 고정 시 `#v태그`). 설정은 Window → MCP for Unity → Configure All Detected Clients
 
 ## 다음 할 일 (순서대로)
@@ -128,7 +138,7 @@ claude.ai 대화(2026-10-27 ~ 11-02)에서 정리한 내용을 Claude Code 세�
 10. ~~007 설치물(모닥불·거처·빗물받이)~~ 완료 (2026-11-08 main 병합, 회고 `specs/007-placeables/retro.md`)
 11. ~~008 낮/밤·체온·쉬기~~ 완료 (2026-11-08 main 병합, 회고 `specs/008-day-night/retro.md`)
 12. ~~009 구조 봉화·엔딩·저장~~ 완료 (2026-11-09 main 병합, 회고 `specs/009-ending-save/retro.md`). 이것으로 기본 게임(001~009) 완성
-13. **ART-01 아트 교체** (2026-11-10 사용자 결정: 010~012보다 먼저) — 브랜치 `art-01-redesign`(main 합침). 기획서 최신화·확정 → Unity 임포트(PPU·카메라 크기 재설정, Tilemap 3장을 듀얼 그리드 타일로, UI 9-slice, 플레이어 걷기 애니메이션) → 플레이 테스트 통과 후 main 병합. 쓰지 않는 Kenney 에셋 삭제는 사용자에게 먼저 묻기
+13. **ART-01 아트 교체** — 적용 완료(브랜치 `art-01-redesign`). 사용자 플레이 테스트 통과 → 회고 `specs/ART-01-art-redesign/retro.md` → main 병합. 쓰지 않게 된 Kenney 에셋 삭제는 사용자에게 먼저 묻기
 14. **콘텐츠 추가** — 편의성 개선 · 자원·아이템·제작법 · 생물·위협 · 맵·지역 확장 (각각 세부 기획서 하나씩, 번호·순서는 아트 뒤에 정함)
 15. 뒤로 미룸: 010 난이도 · 011 재난 · 012 사운드·밸런스·빌드 (근거 GAME_SPEC 6~7장, 백로그 AI_STRATEGY 6장)
 
