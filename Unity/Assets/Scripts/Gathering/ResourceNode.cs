@@ -16,6 +16,8 @@ public class ResourceNode : Interactable
     public event Action<ResourceNode> Hit;
     public event Action<ResourceNode> Depleted;
     public event Action<ResourceNode> Restored;
+    // 저장에서 상태를 불러온 뒤. 다시 생기기 시간은 건드리지 않고 그림만 다시 그리게 Depleted와 나눈다
+    public event Action<ResourceNode> StateLoaded;
 
     public ResourceNodeData Data => data;
     public override bool IsAvailable => isAvailable;
@@ -53,6 +55,14 @@ public class ResourceNode : Interactable
         }
         Depleted?.Invoke(this);
         return data.RollDropAmount();
+    }
+
+    public void LoadState(int loadedHitsLeft, bool available)
+    {
+        isAvailable = available;
+        hitsLeft = available ? Mathf.Clamp(loadedHitsLeft, 1, data.HitsRequired) : 0;
+        SetCollidersEnabled(available || !data.VanishWhenDepleted);
+        StateLoaded?.Invoke(this);
     }
 
     public void Restore()

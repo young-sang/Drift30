@@ -20,6 +20,12 @@ public class TimeManager : MonoBehaviour
     private float elapsed;
     private bool started;
 
+    // 마지막 날 밤이 끝나 결말을 기다리는 중. 더는 시간이 흐르지 않는다
+    public bool IsFinished { get; private set; }
+
+    // 1일째 새벽부터 흐른 초. 저장(009)이 쓴다
+    public float ElapsedSeconds => elapsed;
+
     // 1일째부터
     public int Day { get; private set; } = 1;
     public DayPhase Phase { get; private set; } = DayPhase.Dawn;
@@ -60,6 +66,9 @@ public class TimeManager : MonoBehaviour
     public event Action<DayPhase> PhaseChanged;
     public event Action NightStarted;
 
+    // 마지막 날(30일째) 밤이 끝나는 순간. 새 날은 시작하지 않는다 (GAME_SPEC 5-6)
+    public event Action FinalNightEnded;
+
     private void Start()
     {
         // 구독자가 OnEnable에서 붙은 뒤에 1일째 새벽을 알린다 (세부 기획서 008 Q1)
@@ -76,7 +85,7 @@ public class TimeManager : MonoBehaviour
     // 측정·디버그에서 시간을 건너뛸 때도 경계마다 event가 빠짐없이 나가게 한 경로로 흘린다
     public void Advance(float deltaTime)
     {
-        if (!started || deltaTime <= 0f)
+        if (!started || IsFinished || deltaTime <= 0f)
         {
             return;
         }
@@ -94,6 +103,14 @@ public class TimeManager : MonoBehaviour
                     SetPhase(Phase + 1);
                     continue;
                 }
+                if (Day >= config.SurvivalDays)
+                {
+                    // 마지막 밤의 끝에 멈춘다. "31일째"는 뜨지 않는다
+                    elapsed = Day * config.DayLengthSeconds;
+                    IsFinished = true;
+                    FinalNightEnded?.Invoke();
+                    return;
+                }
                 Day++;
                 SetPhase(DayPhase.Dawn);
                 DayStarted?.Invoke(Day);
@@ -108,6 +125,24 @@ public class TimeManager : MonoBehaviour
             }
             break;
         }
+    }
+
+    // 디버그 F4: 지금 시간대가 끝나는 순간 바로 뒤로 건너뛴다 (세부 기획서 009 Q5)
+    public void SkipToNextPhase()
+    {
+        GetPhaseRange(Phase, out float start, out float end);
+        Advance(end - TimeOfDay + 0.01f);
+    }
+
+    // 저장에서 불러온 시각으로 옮기고, 화면·체온이 새 날짜·시간대를 알도록 다시 알린다
+    public void LoadElapsed(float seconds)
+    {
+        elapsed = Mathf.Max(0f, seconds);
+        IsFinished = false;
+        Day = Mathf.FloorToInt(elapsed / config.DayLengthSeconds) + 1;
+        Phase = PhaseAt(TimeOfDay);
+        DayStarted?.Invoke(Day);
+        PhaseChanged?.Invoke(Phase);
     }
 
     private void SetPhase(DayPhase phase)

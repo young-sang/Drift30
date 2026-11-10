@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: SurvivalConfig
   m_EditorClassIdentifier: Assembly-CSharp::SurvivalConfig
   dayLengthSeconds: 480
+  survivalDays: 30
   dawnEndSeconds: 40
   dayEndSeconds: 280
   duskEndSeconds: 340

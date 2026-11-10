@@ -101,6 +101,17 @@ claude.ai 대화(2026-10-27 ~ 11-02)에서 정리한 내용을 Claude Code 세�
   - 생성기 `tools/artgen/`: `gen_svg.py`(캐릭터·자원·설치물), `gen_tiles.py`(바다·모래·풀 듀얼 그리드 16종 + 변형), `gen_icons.py`(아이콘 17, Unity 이름과 같음), `gen_ui.py`(9-slice UI, 테두리 `ui/borders.txt`), 미리보기 `render_svg.py`·`preview_tiles.py`. 실행은 `uv run --no-project --with resvg-py --with pillow --with numpy python tools/artgen/<파일>`
   - 결과 `docs/images/art/v4/` (미리보기 `preview_camp_day/night.png`, `preview_ground.png`, `preview_ui_hud.png` 등)
   - 2026-11-08 추가: 샘물 연못, 플레이어 4방향 걷기(4프레임), 바다 물결(4프레임), 게임 오버 화면 — `gen_anim.py`. **교체 목록의 그림은 모두 준비됨**. 008에서 거처가 2×2 천막(걸어 들어감)이 됐으므로 교체 때 거처 그림 크기·입구를 맞출 것
+- 2026-11-09 009 구조 봉화·엔딩·저장 (2026-11-09 main 병합)
+  - 세부 기획서 확정(Q1~Q5 모두 추천안): 봉화 2×2·해변 모래 칸만·계속 타오름·빛 5칸. 30일째 밤 끝 → 봉화 있으면 배 연출 5초 뒤 "구조되었다·생존 30일·제작 N회", 없으면 "배가 섬을 지나쳐 갔다". 2일째부터 새벽마다 `save.json` 자동 저장(전부: 날짜·위치·수치·가방·자원·설치물·횃불·제작 횟수), 결말 나면 저장 삭제. 섬 위 시작 화면 [새로 시작][이어하기]. 게임 오버 [마지막 새벽부터][처음부터], 저장 유지. F4 = 다음 시간대로
+  - **GAME_SPEC 5-6 게임 오버 문장을 사용자 지시("확정, GAME_SPEC도")로 AI가 고쳤다**
+  - **브랜치: 이 폴더가 아트 세션의 `art-01-redesign`이었는데, 사용자 허락으로 main에서 `009-ending-save`를 만들어 바꿨다.** 아트 작업은 그 브랜치에 그대로 있다
+  - 스크립트: 새 `Save/`(SaveData·SaveFile·GameSaver·StartRequest), `Ending/`(EndingController·RescueCutscene), `Placeable`, `RescueBeacon`, `DebugPhaseSkip`, `SaveConfig`, UI `TitleScreen`·`EndingUI`·`SaveIndicatorUI`. `TimeManager`에 마지막 날·`FinalNightEnded`·`SkipToNextPhase`·`LoadElapsed`, 각 컴포넌트에 상태 넣기 메서드. `GameOverController`는 `ContinueFromSave`/`RestartNew`/`ReturnToTitle`
+  - 에셋: 그림 `RescueBeacon_A/B`(32×32)·`RescueShip`(48×32, 밤에도 보이게 Unlit 재질), 프리팹 `RescueBeacon`, 설치물 프리팹 4개에 `Placeable`, `Data/SaveConfig.asset`, 입력 `Player/DebugSkipPhase`(F4)
+  - **해변 = `Beach` 타일맵(풀 위에 덧그린 남쪽 모래사장 88칸)이다.** 처음에 "풀이 없는 모래"로 잘못 판정해 해변이 0칸이었다
+  - 측정: 해변 2×2만 봉화 가능, 2일째 새벽 저장 → 상태를 바꾼 뒤 불러오기 왕복 일치(날짜·위치·수치·가방·횃불·제작·자원 25개·설치물 3개), 30일째 끝 구조·표류, [처음으로]→시작 화면, 게임 오버 두 버튼. 콘솔 0건. 테스트 저장 파일은 지웠다
+  - F4 건너뛰기는 시계만 옮긴다(모닥불 연료·자원 재생성·생존 수치는 그동안 흐르지 않음)
+  - MCP 팁: Unity 창이 뒤에 있으면 플레이 프레임이 돌지 않는다. `Application.runInBackground = true`를 실행하면 돈다. 에디터 일시정지 중에 시작한 코루틴은 멈춘 채 남을 수 있다
+  - 화면 `docs/images/009_title.png`, `docs/images/009_rescue.png`
 - MCP for Unity Git URL: `https://github.com/CoplayDev/unity-mcp.git?path=/MCPForUnity#main` (버전 고정 시 `#v태그`). 설정은 Window → MCP for Unity → Configure All Detected Clients
 
 ## 다음 할 일 (순서대로)
@@ -116,8 +127,10 @@ claude.ai 대화(2026-10-27 ~ 11-02)에서 정리한 내용을 Claude Code 세�
 9. ~~006 제작 시스템~~ 완료 (2026-11-02 main 병합, 회고 `specs/006-crafting/retro.md`)
 10. ~~007 설치물(모닥불·거처·빗물받이)~~ 완료 (2026-11-08 main 병합, 회고 `specs/007-placeables/retro.md`)
 11. ~~008 낮/밤·체온·쉬기~~ 완료 (2026-11-08 main 병합, 회고 `specs/008-day-night/retro.md`)
-12. **009 구조 봉화·엔딩·저장** — 세부 기획서 초안 `docs/design/009-*.md`부터(피드백 ①은 세션 대화로). 근거 GAME_SPEC 5-6·5-5, 백로그 AI_STRATEGY 6장 009. 새 브랜치에서 진행. 날짜는 `TimeManager.Day`·`DayStarted`(새벽마다 자동 저장 지점)를 쓴다
-13. **ART-01 아트 교체** — 009 뒤에 한 번에. 기획서 확정 → Unity 임포트(PPU·카메라 크기 재설정, Tilemap 3장을 듀얼 그리드 타일로, UI 9-slice) → 쓰지 않는 Kenney 에셋 삭제는 사용자에게 먼저 묻기
+12. ~~009 구조 봉화·엔딩·저장~~ 완료 (2026-11-09 main 병합, 회고 `specs/009-ending-save/retro.md`). 이것으로 기본 게임(001~009) 완성
+13. **ART-01 아트 교체** (2026-11-10 사용자 결정: 010~012보다 먼저) — 브랜치 `art-01-redesign`(main 합침). 기획서 최신화·확정 → Unity 임포트(PPU·카메라 크기 재설정, Tilemap 3장을 듀얼 그리드 타일로, UI 9-slice, 플레이어 걷기 애니메이션) → 플레이 테스트 통과 후 main 병합. 쓰지 않는 Kenney 에셋 삭제는 사용자에게 먼저 묻기
+14. **콘텐츠 추가** — 편의성 개선 · 자원·아이템·제작법 · 생물·위협 · 맵·지역 확장 (각각 세부 기획서 하나씩, 번호·순서는 아트 뒤에 정함)
+15. 뒤로 미룸: 010 난이도 · 011 재난 · 012 사운드·밸런스·빌드 (근거 GAME_SPEC 6~7장, 백로그 AI_STRATEGY 6장)
 
 ## 새 세션 첫 메시지 예시
 

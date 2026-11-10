@@ -22,3 +22,8 @@ MonoBehaviour:
   healthRestore: 0
   maxCharges: 0
   chargeThirstRestore: 0
+  placeablePrefab: {fileID: 1850614208278771183, guid: 1207d7d9096e7a34297b17b845509a99, type: 3}
+  footprint: {x: 2, y: 2}
+  requiresBeach: 1
+  carriedLightSeconds: 0
+  carriedLightRadius: 0

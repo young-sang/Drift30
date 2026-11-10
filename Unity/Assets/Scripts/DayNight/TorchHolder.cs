@@ -58,6 +58,20 @@ public class TorchHolder : MonoBehaviour
         return true;
     }
 
+    // 저장에서 불러올 때. 남은 시간이 0이면 꺼진 상태로 둔다
+    public void LoadState(ItemData item, float seconds)
+    {
+        bool lit = item != null && seconds > 0f;
+        CurrentItem = lit ? item : null;
+        RemainingSeconds = lit ? seconds : 0f;
+        torchLight.enabled = lit;
+        if (lit)
+        {
+            torchLight.pointLightOuterRadius = item.CarriedLightRadius;
+        }
+        LitChanged?.Invoke();
+    }
+
     private void Update()
     {
         if (!IsLit)

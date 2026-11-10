@@ -15,6 +15,12 @@ public class ResourceRespawner : MonoBehaviour
     public bool IsWaiting => waiting;
     public float TimeLeft => timeLeft;
 
+    public void LoadState(bool isWaiting, float secondsLeft)
+    {
+        waiting = isWaiting;
+        timeLeft = secondsLeft;
+    }
+
     private void OnEnable()
     {
         node.Depleted += HandleDepleted;

@@ -136,6 +136,17 @@ public class Inventory : MonoBehaviour
         SlotChanged?.Invoke(index);
     }
 
+    // 저장에서 불러올 때 칸 전체를 바꾼다. 칸 수가 다르면 앞에서부터 맞는 만큼만 넣는다 (세부 기획서 009)
+    public void SetSlots(Slot[] loaded)
+    {
+        Slot[] next = new Slot[Slots.Length];
+        for (int i = 0; i < next.Length && i < loaded.Length; i++)
+        {
+            next[i] = loaded[i].IsEmpty ? new Slot() : loaded[i];
+        }
+        Commit(next);
+    }
+
     // 샘에서 채울 물병: 덜 찬 것 중 앞 칸 (세부 기획서 006 Q3). 없으면 -1
     public int FindContainerToFill()
     {

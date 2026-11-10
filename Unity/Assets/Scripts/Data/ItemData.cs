@@ -46,6 +46,9 @@ public class ItemData : ScriptableObject
     [Tooltip("차지하는 칸 (가로, 세로)")]
     [SerializeField] private Vector2Int footprint = Vector2Int.one;
 
+    [Tooltip("켜면 차지하는 칸이 모두 해변(모래)일 때만 놓인다. 구조 봉화 (GAME_SPEC 5-3)")]
+    [SerializeField] private bool requiresBeach;
+
     [Header("들고 다니는 빛 (횃불, GAME_SPEC 5-3). 0이면 빛을 내지 않는다")]
     [Tooltip("불이 붙어 있는 시간 (초)")]
     [SerializeField] private float carriedLightSeconds;
@@ -67,6 +70,7 @@ public class ItemData : ScriptableObject
     public bool IsWaterContainer => maxCharges > 0;
     public GameObject PlaceablePrefab => placeablePrefab;
     public Vector2Int Footprint => footprint;
+    public bool RequiresBeach => requiresBeach;
     public float CarriedLightSeconds => carriedLightSeconds;
     public float CarriedLightRadius => carriedLightRadius;
     public bool IsCarriedLight => carriedLightSeconds > 0f;
