@@ -112,7 +112,7 @@ claude.ai 대화(2026-10-27 ~ 11-02)에서 정리한 내용을 Claude Code 세�
   - F4 건너뛰기는 시계만 옮긴다(모닥불 연료·자원 재생성·생존 수치는 그동안 흐르지 않음)
   - MCP 팁: Unity 창이 뒤에 있으면 플레이 프레임이 돌지 않는다. `Application.runInBackground = true`를 실행하면 돈다. 에디터 일시정지 중에 시작한 코루틴은 멈춘 채 남을 수 있다
   - 화면 `docs/images/009_title.png`, `docs/images/009_rescue.png`
-- 2026-11-10 ART-01 아트 교체 적용 (브랜치 `art-01-redesign`, main 병합 전 — 플레이 테스트 대기)
+- 2026-11-10 ART-01 아트 교체 적용 (2026-11-10 플레이 테스트 통과, main 병합)
   - 사용자 지시: "아트 브랜치를 main에 합치면서, 브랜치에 있던 그림으로 아트를 바꿔 줘". 010~012는 뒤로 미룸. 세부 기획서는 2026-11-08 상태로 되돌려 둠(초안)
   - 그림: `docs/images/art/v4` → `Art/Sprites/{Resources,Placeables,Items,Player}`, `Art/Tiles/Island/Sprites`, `Art/UI`. 기존 PNG는 덮어써서 GUID(프리팹·SO 참조) 유지. **1칸 = 256px, PPU 256, Bilinear·밉맵**, 기준점은 기존 규칙(그림 밑동에서 0.5칸 위). UI는 PPU 200(2배 해상도) + `borders.txt` 9-slice
   - 유목 더미는 시안이 한 장이라 채집 후(`Bush_Empty`)는 같은 그림을 30% 투명도로 만들었다. 봉화는 점화 그림 한 장만 씀. 구조선·시작/결말 화면·저장 표시는 시안이 없어 그대로
@@ -138,8 +138,8 @@ claude.ai 대화(2026-10-27 ~ 11-02)에서 정리한 내용을 Claude Code 세�
 10. ~~007 설치물(모닥불·거처·빗물받이)~~ 완료 (2026-11-08 main 병합, 회고 `specs/007-placeables/retro.md`)
 11. ~~008 낮/밤·체온·쉬기~~ 완료 (2026-11-08 main 병합, 회고 `specs/008-day-night/retro.md`)
 12. ~~009 구조 봉화·엔딩·저장~~ 완료 (2026-11-09 main 병합, 회고 `specs/009-ending-save/retro.md`). 이것으로 기본 게임(001~009) 완성
-13. **ART-01 아트 교체** — 적용 완료(브랜치 `art-01-redesign`). 사용자 플레이 테스트 통과 → 회고 `specs/ART-01-art-redesign/retro.md` → main 병합. 쓰지 않게 된 Kenney 에셋 삭제는 사용자에게 먼저 묻기
-14. **콘텐츠 추가** — 편의성 개선 · 자원·아이템·제작법 · 생물·위협 · 맵·지역 확장 (각각 세부 기획서 하나씩, 번호·순서는 아트 뒤에 정함)
+13. ~~ART-01 아트 교체~~ 완료 (2026-11-10 main 병합, 회고 `specs/ART-01-art-redesign/retro.md`). 쓰지 않게 된 Kenney 에셋(`Art/Kenney`, `Art/Tiles/TinyBattle`·`TinyTown`, 바닥 데이터 타일맵이 아직 참조)은 남아 있음 — 삭제는 사용자에게 먼저 묻기
+14. **콘텐츠 추가** (다음) — 편의성 개선 · 자원·아이템·제작법 · 생물·위협 · 맵·지역 확장 (각각 세부 기획서 하나씩, 번호·순서는 아트 뒤에 정함)
 15. 뒤로 미룸: 010 난이도 · 011 재난 · 012 사운드·밸런스·빌드 (근거 GAME_SPEC 6~7장, 백로그 AI_STRATEGY 6장)
 
 ## 새 세션 첫 메시지 예시
