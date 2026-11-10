@@ -309,9 +309,10 @@ MonoBehaviour:
   burningFrames:
   - {fileID: 21300000, guid: 38787b6ad346ad941b7a8790bfada36e, type: 3}
   - {fileID: 21300000, guid: 9f1b1348e1483bc4692c10324a36540f, type: 3}
+  - {fileID: 21300000, guid: 8a50afaa3a7a0cd469894af15dcc8e1f, type: 3}
   outSprite: {fileID: 21300000, guid: eb8f1385ffbe9654ca7e1094e535c37b, type: 3}
   fireLight: {fileID: 8126866975093479688}
-  frameInterval: 0.25
+  frameInterval: 0.15
   flickerAmount: 0.1
   flickerSpeed: 13
 --- !u!114 &2672565413640656898

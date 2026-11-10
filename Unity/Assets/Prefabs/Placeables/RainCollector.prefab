@@ -104,6 +104,7 @@ GameObject:
   - component: {fileID: 5565573846886174121}
   - component: {fileID: 4424203370076919981}
   - component: {fileID: 6773526338649199861}
+  - component: {fileID: 7309253759789826468}
   m_Layer: 0
   m_Name: RainCollector
   m_TagString: Untagged
@@ -199,3 +200,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Placeable
   item: {fileID: 11400000, guid: d9633153b891ff94bbc622540a80a287, type: 2}
+--- !u!114 &7309253759789826468
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7906454241408611965}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7b04d8b44c0172744a13d75d1705cc25, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RainCollectorVisual
+  rainCollector: {fileID: 4424203370076919981}
+  spriteRenderer: {fileID: 6090731337123836064}
+  emptySprite: {fileID: 21300000, guid: a3195ddc63a4f3b44b0f18452102c409, type: 3}
+  filledSprite: {fileID: 21300000, guid: 7d12da2156f3e7546bfa23033bf3c4dc, type: 3}

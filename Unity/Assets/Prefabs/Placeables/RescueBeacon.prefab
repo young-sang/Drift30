@@ -98,7 +98,6 @@ MonoBehaviour:
   spriteRenderer: {fileID: 4524892261357540989}
   flameFrames:
   - {fileID: 21300000, guid: 188fcfb2b4ce38f4f8704301651ba52f, type: 3}
-  - {fileID: 21300000, guid: a347d19478c6f3e459c3125a7c0018ee, type: 3}
   beaconLight: {fileID: 6637159306445741000}
   frameInterval: 0.2
   flickerAmount: 0.12

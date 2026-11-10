@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 320" width="192" height="320">
+  <!-- 뒤틀린 고목 (통나무 자원). 손그림 규칙:
+       ① 모든 면은 잉크 stroke를 fill 아래에 깔아(paint-order) 바깥선만 굵게 보이게 한다.
+       ② 전체에 잡음 변위 필터를 걸어 선이 손으로 그린 듯 흔들리게 한다.
+       ③ 그늘은 평면색 + 끝이 가는 빗금. 빛은 왼쪽 위. -->
+  <defs>
+    <filter id="rough" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="4" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="glow" x="-100%" y="-100%" width="300%" height="300%">
+      <feGaussianBlur stdDeviation="3"/>
+    </filter>
+    <clipPath id="canopyClip">
+      <path id="canopyShape" d="M 26,126 C 6,112 4,84 24,70 C 16,46 40,26 64,34 C 70,12 104,4 122,22
+               C 142,10 172,22 170,48 C 190,58 194,92 176,108 C 184,118 178,130 168,128
+               Q 166,140 158,148 Q 154,134 148,130 Q 144,146 134,156 Q 130,140 124,134
+               Q 118,150 108,160 Q 106,142 98,136 Q 92,150 80,156 Q 80,140 74,134
+               Q 66,146 54,150 Q 56,136 50,130 Q 42,140 30,142 Q 34,132 26,126 Z"/>
+    </clipPath>
+  </defs>
+
+  <g filter="url(#rough)" stroke-linejoin="round" stroke-linecap="round">
+    <!-- 바닥 그림자 -->
+    <ellipse cx="98" cy="308" rx="84" ry="10" fill="#0e140f" opacity="0.55"/>
+
+    <!-- 줄기 + 뿌리 -->
+    <path d="M 14,308 C 38,302 56,292 66,270 C 74,246 56,218 68,188 C 78,164 74,142 84,118
+             L 114,118 C 110,144 122,166 114,192 C 106,218 124,242 122,268
+             C 132,290 154,300 180,308 C 158,314 132,306 112,314 C 104,304 92,302 82,314
+             C 64,306 40,314 14,308 Z"
+          fill="#4a3a2c" stroke="#14110f" stroke-width="7" paint-order="stroke"/>
+    <!-- 줄기 오른쪽 그늘 -->
+    <path d="M 114,122 C 108,146 120,168 112,192 C 104,218 122,242 120,268 C 128,286 146,298 170,306
+             C 150,306 132,298 122,286 C 108,262 112,238 102,214 C 96,190 108,162 100,124 Z"
+          fill="#2a1f19"/>
+    <!-- 줄기 결 (끝이 가는 선) -->
+    <path d="M 80,150 C 76,176 84,196 76,226" fill="none" stroke="#14110f" stroke-width="2.2"/>
+    <path d="M 92,140 C 90,170 96,200 90,250 C 88,268 84,282 72,296" fill="none" stroke="#14110f" stroke-width="1.6"/>
+    <path d="M 74,250 C 70,266 60,280 44,296" fill="none" stroke="#14110f" stroke-width="1.6"/>
+    <!-- 줄기 빛 (왼쪽) -->
+    <path d="M 70,196 C 66,214 70,232 72,248" fill="none" stroke="#6e5a42" stroke-width="3"/>
+    <path d="M 82,128 C 78,144 80,156 76,170" fill="none" stroke="#6e5a42" stroke-width="2.5"/>
+    <!-- 옹이 구멍 -->
+    <ellipse cx="98" cy="226" rx="6" ry="9" fill="#0e0b09" stroke="#14110f" stroke-width="3"/>
+    <path d="M 92,220 C 94,214 102,214 104,220" fill="none" stroke="#6e5a42" stroke-width="2"/>
+
+    <!-- 뒤쪽 가지 (잎 사이로 보임) -->
+    <path d="M 88,124 C 70,104 52,98 36,100 M 108,120 C 124,96 146,92 160,98"
+          fill="none" stroke="#14110f" stroke-width="9"/>
+    <path d="M 88,124 C 70,104 52,98 36,100 M 108,120 C 124,96 146,92 160,98"
+          fill="none" stroke="#3a2d22" stroke-width="4"/>
+
+    <!-- 잎 덩어리: 바탕 (변위 필터에 오른쪽이 잘리지 않게 살짝 줄여 가운데로) -->
+    <g transform="translate(9,6) scale(0.92)">
+    <use href="#canopyShape" fill="#2f4a2e" stroke="#14110f" stroke-width="8" paint-order="stroke"/>
+    <g clip-path="url(#canopyClip)">
+      <!-- 아래쪽 깊은 그늘 -->
+      <path d="M 0,96 C 40,118 70,100 98,112 C 130,124 160,100 192,104 L 192,170 L 0,170 Z" fill="#1c2c1f"/>
+      <!-- 덩어리 사이 그늘 -->
+      <path d="M 60,40 C 70,62 64,80 46,92 C 62,92 76,80 80,62 Z" fill="#22381f"/>
+      <path d="M 124,24 C 132,46 128,64 112,76 C 130,74 142,60 144,40 Z" fill="#22381f"/>
+      <!-- 빛 받는 윗면 -->
+      <path d="M 28,72 C 26,56 40,42 58,44 C 50,52 44,62 46,74 C 40,70 34,70 28,72 Z" fill="#4f6b3a"/>
+      <path d="M 70,34 C 76,18 98,12 114,22 C 102,24 92,30 88,42 C 82,36 76,34 70,34 Z" fill="#4f6b3a"/>
+      <path d="M 128,26 C 144,18 162,26 164,42 C 154,36 144,36 136,40 C 134,34 132,30 128,26 Z" fill="#4f6b3a"/>
+      <path d="M 40,52 C 44,48 50,46 54,47 M 84,22 C 90,18 98,17 104,19 M 142,26 C 148,25 154,27 158,31"
+            fill="none" stroke="#7c8f52" stroke-width="3"/>
+      <!-- 빗금 (그늘) -->
+      <g stroke="#14110f" stroke-width="1.5" opacity="0.75">
+        <path d="M 30,120 l 8,-10 M 40,124 l 9,-11 M 52,126 l 9,-11 M 64,124 l 8,-10"/>
+        <path d="M 112,128 l 9,-11 M 124,126 l 9,-11 M 136,124 l 9,-11 M 148,120 l 8,-10 M 160,116 l 7,-9"/>
+        <path d="M 54,82 l 7,-8 M 62,84 l 7,-8 M 118,72 l 7,-8 M 126,72 l 7,-8"/>
+      </g>
+    </g>
+    <!-- 덩어리 경계 선 (잎이 겹친 곳) -->
+    <path d="M 46,92 C 64,82 72,66 66,44" fill="none" stroke="#14110f" stroke-width="3"/>
+    <path d="M 112,76 C 130,66 140,52 136,30" fill="none" stroke="#14110f" stroke-width="3"/>
+    <path d="M 22,98 C 34,92 42,94 50,100" fill="none" stroke="#14110f" stroke-width="2.4"/>
+    <path d="M 150,100 C 160,92 170,92 180,96" fill="none" stroke="#14110f" stroke-width="2.4"/>
+    </g>
+
+    <!-- 늘어진 덩굴 -->
+    <g fill="none" stroke-linecap="round">
+      <path d="M 44,134 C 40,152 48,166 42,184" stroke="#14110f" stroke-width="5"/>
+      <path d="M 44,134 C 40,152 48,166 42,184" stroke="#4a3557" stroke-width="2.4"/>
+      <path d="M 132,150 C 136,170 128,184 134,204" stroke="#14110f" stroke-width="5"/>
+      <path d="M 132,150 C 136,170 128,184 134,204" stroke="#4a3557" stroke-width="2.4"/>
+      <path d="M 158,140 C 160,152 156,160 158,170" stroke="#14110f" stroke-width="4.5"/>
+      <path d="M 158,140 C 160,152 156,160 158,170" stroke="#4a3557" stroke-width="2"/>
+    </g>
+    <path d="M 44,160 q -8,-2 -10,4 q 6,2 10,-4 Z M 132,176 q 8,-3 10,3 q -6,3 -10,-3 Z"
+          fill="#2f4a2e" stroke="#14110f" stroke-width="2.5" paint-order="stroke"/>
+
+    <!-- 빛나는 열매·버섯 (자홍 생물발광) -->
+    <g>
+      <circle cx="42" cy="188" r="7" fill="#f0559f" filter="url(#glow)" opacity="0.8"/>
+      <circle cx="42" cy="188" r="4.2" fill="#f0559f" stroke="#14110f" stroke-width="2.5" paint-order="stroke"/>
+      <circle cx="40.5" cy="186.5" r="1.4" fill="#ffd6ea"/>
+      <circle cx="134" cy="208" r="7" fill="#f0559f" filter="url(#glow)" opacity="0.8"/>
+      <circle cx="134" cy="208" r="4.2" fill="#f0559f" stroke="#14110f" stroke-width="2.5" paint-order="stroke"/>
+      <circle cx="132.5" cy="206.5" r="1.4" fill="#ffd6ea"/>
+      <circle cx="158" cy="173" r="3.4" fill="#f0559f" stroke="#14110f" stroke-width="2.2" paint-order="stroke"/>
+    </g>
+    <g>
+      <ellipse cx="66" cy="262" rx="14" ry="10" fill="#f0559f" filter="url(#glow)" opacity="0.55"/>
+      <path d="M 66,266 L 66,258 M 74,270 L 74,264" stroke="#14110f" stroke-width="5"/>
+      <path d="M 66,266 L 66,258 M 74,270 L 74,264" stroke="#ffd6ea" stroke-width="2.2"/>
+      <path d="M 58,259 C 58,250 74,250 74,259 Z" fill="#c8307e" stroke="#14110f" stroke-width="5" paint-order="stroke"/>
+      <path d="M 68,265 C 68,259 80,259 80,265 Z" fill="#c8307e" stroke="#14110f" stroke-width="4" paint-order="stroke"/>
+      <circle cx="63" cy="255" r="1.3" fill="#ffd6ea"/>
+      <circle cx="68" cy="254" r="1" fill="#ffd6ea"/>
+      <circle cx="73" cy="262" r="1" fill="#ffd6ea"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,12 @@
+# 9-slice 테두리 (px, 2배 해상도 PNG 기준) — Unity Sprite Editor Border: L B R T
+ui_panel: 48 48 48 48
+ui_slot: 32 32 32 32
+ui_slot_selected: 32 32 32 32
+ui_row: 36 28 36 28
+ui_row_disabled: 36 28 36 28
+ui_button_normal: 32 28 32 28
+ui_button_hover: 32 28 32 28
+ui_button_disabled: 32 28 32 28
+ui_tooltip: 28 24 28 24
+ui_bar_frame: 36 20 36 20
+ui_bar_fill: 12 0 12 0

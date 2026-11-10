@@ -1,7 +1,8 @@
 using UnityEngine;
 
-// 걷기 프레임이 없는 한 장짜리 캐릭터라, 좌우 뒤집기와 통통 튀기로 걷는 느낌을 낸다.
-// 충돌체가 있는 부모는 움직이지 않고 그림(자식)만 움직여 물리에 영향을 주지 않는다.
+// 이동 방향에 맞는 걷기 프레임을 보여 준다 (ART-01: 정면·뒷모습·옆모습 × 4프레임).
+// 왼쪽은 따로 그리지 않고 옆모습(오른쪽)을 뒤집어 쓴다.
+// 멈추면 마지막으로 본 방향의 0번 프레임(서 있기)으로 돌아간다.
 public class PlayerWalkVisual : MonoBehaviour
 {
     private const float WalkThreshold = 0.01f;
@@ -10,42 +11,55 @@ public class PlayerWalkVisual : MonoBehaviour
     [SerializeField] private PlayerMover mover;
     [SerializeField] private SpriteRenderer spriteRenderer;
 
-    [Tooltip("원본 그림이 오른쪽을 보고 있으면 체크. 캐릭터 그림을 바꿀 때 맞춘다")]
-    [SerializeField] private bool spriteFacesRight = true;
+    [Tooltip("아래(정면)로 걸을 때 프레임")]
+    [SerializeField] private Sprite[] frontFrames;
 
-    [Tooltip("튀는 높이를 픽셀 단위로 맞추기 위한 값. 아트 임포트 PPU와 같아야 한다")]
-    [SerializeField] private float pixelsPerUnit = 16f;
+    [Tooltip("위(뒷모습)로 걸을 때 프레임")]
+    [SerializeField] private Sprite[] backFrames;
 
+    [Tooltip("오른쪽(옆모습)으로 걸을 때 프레임. 왼쪽은 뒤집어 쓴다")]
+    [SerializeField] private Sprite[] sideFrames;
+
+    private Sprite[] currentFrames;
+    private bool facingLeft;
     private float walkTime;
+
+    private void Awake()
+    {
+        currentFrames = frontFrames;
+    }
 
     private void LateUpdate()
     {
         Vector2 velocity = mover.CurrentVelocity;
+        bool walking = velocity.sqrMagnitude > WalkThreshold * WalkThreshold;
 
-        if (velocity.x > WalkThreshold)
+        if (walking)
         {
-            spriteRenderer.flipX = !spriteFacesRight;
-        }
-        else if (velocity.x < -WalkThreshold)
-        {
-            spriteRenderer.flipX = spriteFacesRight;
-        }
-        // 위아래로만 움직일 때는 마지막으로 본 방향을 유지한다
-
-        float bob = 0f;
-        if (velocity.sqrMagnitude > WalkThreshold * WalkThreshold)
-        {
+            // 대각선은 더 크게 움직이는 축을 따른다. 같으면 옆모습이 걷는 느낌이 더 분명하다
+            if (Mathf.Abs(velocity.x) >= Mathf.Abs(velocity.y))
+            {
+                currentFrames = sideFrames;
+                facingLeft = velocity.x < 0f;
+            }
+            else
+            {
+                currentFrames = velocity.y > 0f ? backFrames : frontFrames;
+                facingLeft = false;
+            }
             walkTime += Time.deltaTime;
-            // |sin|은 반 주기마다 한 번 튀므로 π × 빈도로 1초에 빈도만큼 튄다
-            bob = config.BobHeight * Mathf.Abs(Mathf.Sin(Mathf.PI * config.BobFrequency * walkTime));
-            // 픽셀 아트가 번지지 않게 1픽셀 단위로 맞춘다
-            bob = Mathf.Round(bob * pixelsPerUnit) / pixelsPerUnit;
         }
         else
         {
             walkTime = 0f;
         }
 
-        transform.localPosition = new Vector3(0f, bob, 0f);
+        spriteRenderer.flipX = facingLeft;
+        if (currentFrames == null || currentFrames.Length == 0)
+        {
+            return;
+        }
+        int frame = walking ? Mathf.FloorToInt(walkTime / config.WalkFrameInterval) % currentFrames.Length : 0;
+        spriteRenderer.sprite = currentFrames[frame];
     }
 }
