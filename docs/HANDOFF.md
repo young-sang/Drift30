@@ -122,6 +122,9 @@ claude.ai 대화(2026-10-27 ~ 11-02)에서 정리한 내용을 Claude Code 세�
   - UI: 창·칸·제작 줄·단추(SpriteSwap 3상태)·바 틀/채움·수치 아이콘(이름 글자 대신)·하루 시계 막대·게임 오버 제목 띠
   - 확인: 1920×1080·1279×719 렌더에서 타일 줄 없음, 플레이 모드 시작 화면·가방/제작·밤 야영지·게임 오버 캡처(`Unity/Temp/McpShots/`), 콘솔 0건
   - MCP 팁: 세션의 UnityMCP 연결이 실패해도 서버가 켜져 있으면 스크래치 스크립트로 `http://127.0.0.1:8765/mcp`에 JSON-RPC를 보내 작업할 수 있다(이번 세션 방식)
+- 2026-11-18 콘텐츠 기획·CNT-01 맵 생성 되감기 (사용자 지시)
+  - main은 ART-01 병합 직후 상태로 되돌림(`CONTENT-plan.md` 초안 커밋을 revert). CNT-01 브랜치의 기획서·GAME_SPEC 수정·spec·섬 자동 생성 구현·바이옴 그림은 main에 들어간 적 없음
+  - 1차 시도 전체는 태그 `archive/cnt-01-v1`(`a0e6e07`)에 보관. 필요하면 `git show archive/cnt-01-v1:경로`로 꺼내 쓴다
 - MCP for Unity Git URL: `https://github.com/CoplayDev/unity-mcp.git?path=/MCPForUnity#main` (버전 고정 시 `#v태그`). 설정은 Window → MCP for Unity → Configure All Detected Clients
 
 ## 다음 할 일 (순서대로)
