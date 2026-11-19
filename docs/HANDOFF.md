@@ -25,6 +25,8 @@ claude.ai 대화(2026-10-27 ~ 11-02)에서 정리한 내용을 Claude Code 세�
 
 ## 현재 상태
 
+- 표류 선원 1번의 모자·망토 없는 버전을 `Unity/Assets/Art/Sprites/Player/Deckhand/`에 준비했다. `PlayerWalkVisual`의 방향별 배열에 순서대로 연결할 수 있는 정면·후면·오른쪽 각 4장(0번 대기), 256 PPU와 기존 기준점으로 맞춘 투명 스프라이트다. 비교용 원본은 `docs/images/Drift30_Deckhand_WalkSheet.png`.
+- 2026-11-19 결정: 앞으로 ChatGPT로 제작하는 시각 게임 에셋은 `docs/images/Drift30_Castaway_Concepts.png`를 기본 아트 레퍼런스로 사용한다. 제작 규칙은 `AGENTS.md`의 "ChatGPT 게임 에셋 아트 기준"에 기록했다.
 - 문서 준비 완료: `CLAUDE.md`, `docs/GAME_SPEC.md`, `docs/AI_STRATEGY.md`, `docs/ASSET_RESEARCH.md`, `.gitignore`
 - 2026-11-02 완료: `git init -b main`(커밋 전), Python 3.12.10·uv 0.12.19 확인, Spec Kit CLI 1.2.6 설치 후 `specify init --here --integration claude --script ps` 실행 (`.claude/skills/speckit-*`, `.specify/` 생성)
   - Spec Kit 최신 버전은 `--ai` 대신 `--integration`을 쓰고, 명령 이름이 `/speckit.constitution`이 아니라 `/speckit-constitution`(하이픈)이다.
@@ -137,6 +139,14 @@ claude.ai 대화(2026-10-27 ~ 11-02)에서 정리한 내용을 Claude Code 세�
   - 측정: 32일째까지 흘려 결말 없음·새벽 저장 31회, 게임 오버 창(제목·버튼 2개) → [마지막 새벽부터]로 32일째 새벽 복귀, 봉화가 든 예전 저장은 봉화만 빠지고 불러옴, 콘솔 0건. 캡처 `Unity/Temp/McpShots/sys01_title.png`·`sys01_gameover.png`. 측정용 저장 파일은 지웠다(⚠️ 에디터 저장 파일을 덮어썼으므로 이전 플레이 저장은 남아 있지 않음)
 - MCP for Unity Git URL: `https://github.com/CoplayDev/unity-mcp.git?path=/MCPForUnity#main` (버전 고정 시 `#v태그`). 설정은 Window → MCP for Unity → Configure All Detected Clients
 
+- 2026-11-19 SYS-02 맵과 이동만 남기기 (2026-11-19 플레이 테스트 통과, main 병합)
+  - 사용자 결정: 기능을 다 걷어내고 맵과 이동만 남긴 뒤 하나씩 다시 쌓는다. 지우기 전 main(`f30b026`)은 로컬 태그 `archive/full-v1`
+  - 남은 것: 스크립트 8개(`PlayerMover`·`PlayerWalkVisual`·`CameraFollow`·`CameraSizer`·`DualGridDisplay`, 설정 `PlayerMovementConfig`·`CameraConfig`·`DualGridTileSet`), 씬 최상위 `Main Camera`·`Global Light 2D`(1.0 고정)·`Grid`·`Player`, 그림은 섬 타일·플레이어만, 입력은 `Player/Move`만
+  - 지운 것: 나머지 스크립트 전부, `Prefabs`, 아이템·제작법·자원 데이터와 설정 5개, 자원·설치물·아이템·UI·연못 그림, 씬의 기능 오브젝트 7개. 샘물 연못 3×3칸은 풀로 덮음(`drawAsGrass` 비움, Bake)
+  - ⚠️ 타일을 바꾼 뒤 `Sea`의 CompositeCollider2D에 옛 연못 충돌이 남았다. `TilemapCollider2D`를 껐다 켜고 `GenerateGeometry()`로 다시 만들어 해결 → 타일맵 충돌 칸을 바꾸면 경로 수를 확인할 것
+  - 측정: 바다 쪽으로 걸으면 해안에서 멈춤, 옛 연못 자리를 지나감, E·Tab·F4 무반응, 콘솔 0건. 캡처 `Unity/Temp/McpShots/sys02_1920x1080.png`·`sys02_1279x719.png`·`sys02_shore.png`(타일 줄 없음)
+  - 작업 폴더에 내가 만들지 않은 새 그림이 있다(`Art/Sprites/Player/Castaway_Idle_ThreeQuarter.png`, `docs/images/Drift30_*`). 건드리지 않고 커밋에서 뺐다
+
 ## 다음 할 일 (순서대로)
 
 1. ~~환경 세팅~~ 완료
@@ -153,8 +163,9 @@ claude.ai 대화(2026-10-27 ~ 11-02)에서 정리한 내용을 Claude Code 세�
 12. ~~009 구조 봉화·엔딩·저장~~ 완료 (2026-11-09 main 병합, 회고 `specs/009-ending-save/retro.md`). 이것으로 기본 게임(001~009) 완성
 13. ~~ART-01 아트 교체~~ 완료 (2026-11-10 main 병합, 회고 `specs/ART-01-art-redesign/retro.md`). 쓰지 않게 된 Kenney 에셋(`Art/Kenney`, `Art/Tiles/TinyBattle`·`TinyTown`, 바닥 데이터 타일맵이 아직 참조)은 남아 있음 — 삭제는 사용자에게 먼저 묻기
 14. ~~SYS-01 끝없는 생존 전환~~ 완료 (2026-11-19 main 병합, 회고 `specs/SYS-01-endless-survival/retro.md`)
-15. **기본 다듬기** (다음) — 한 판 통째로 플레이해 보고 밸런스·손맛·알기 쉬움. 맵 생성·콘텐츠 확장은 그 뒤에 작게
-16. 뒤로 미룸: 010 난이도 · 011 재난 · 012 사운드·밸런스·빌드 (근거 GAME_SPEC 6~7장, 백로그 AI_STRATEGY 6장)
+15. ~~SYS-02 맵과 이동만 남기기~~ 완료 (2026-11-19 main 병합, 회고 `specs/SYS-02-core-reset/retro.md`)
+16. **다음 단계 기획** (다음) — 맵과 이동 위에 기능을 하나씩 다시 기획해 쌓는다(예전 코드는 태그 `archive/full-v1`)
+17. 뒤로 미룸: 010 난이도 · 011 재난 · 012 사운드·밸런스·빌드 (근거 GAME_SPEC 6~7장, 백로그 AI_STRATEGY 6장)
 
 ## 새 세션 첫 메시지 예시
 
