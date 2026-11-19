@@ -22,7 +22,11 @@ public class ItemData : ScriptableObject
     [Tooltip("한 칸에 쌓이는 최대 개수. INV-01 통나무·돌: 20")]
     [SerializeField] private int maxStack = 20;
 
+    [Tooltip("도구라면 손에 들었을 때의 도구 종류 (CRF-01). 도구가 아니면 EmptyHand")]
+    [SerializeField] private PlayerToolCarry.Tool toolKind = PlayerToolCarry.Tool.EmptyHand;
+
     public string Id => id;
+    public PlayerToolCarry.Tool ToolKind => toolKind;
     public string DisplayName => displayName;
     public Sprite WorldSprite => worldSprite;
     public float WorldWidth => worldWidth;
