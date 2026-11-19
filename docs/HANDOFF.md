@@ -25,6 +25,8 @@ claude.ai 대화(2026-10-27 ~ 11-02)에서 정리한 내용을 Claude Code 세�
 
 ## 현재 상태
 
+- 표류 선원 1번의 짧은 비율과 분리 파츠를 `Unity/Assets/Art/Sprites/Player/DeckhandPuppet/`에 Unity 프리팹으로 준비했다. 정면 `Front`·오른쪽 측면 `Side`·후면 `Back`마다 14개 파츠, 대기·걷기·달리기 루프와 Controller가 있다. 세 방향 모두 같은 관절 경로를 쓰며, `Locomotion` 값 0·1·2로 동작을 선택한다. 왼쪽은 측면 프리팹 전체를 X축 반전한다. 루트 원점은 골반에 있고 256 PPU로 제작했다.
+- 격리된 Unity 6.6 에디터에서 9개 클립과 관절 경로를 확인했다. 조립 미리보기는 `docs/images/Drift30_Deckhand_PuppetPreview.png`(왼쪽부터 정면·측면·후면, 위부터 대기·걷기·달리기). 실제 Player 교체와 입력 연결은 게임 적용 작업에서 진행한다.
 - 2026-11-19 아트 기준 확정: `docs/images/Drift30_2p5D_DarkTerrainAtlas.png`를 신규 에셋의 공통 색감·질감 레퍼런스로 지정했다. `AGENTS.md`에 규칙을 기록했고, `Unity/Assets/Art/Tiles/DarkTerrain/`에 바닥 재질 6종을 개별 Sprite로 추가했다.
 
 - 표류 선원 1번의 모자·망토 없는 버전을 `Unity/Assets/Art/Sprites/Player/Deckhand/`에 준비했다. `PlayerWalkVisual`의 방향별 배열에 순서대로 연결할 수 있는 정면·후면·오른쪽 각 4장(0번 대기), 256 PPU와 기존 기준점으로 맞춘 투명 스프라이트다. 비교용 원본은 `docs/images/Drift30_Deckhand_WalkSheet.png`.
