@@ -25,6 +25,8 @@ claude.ai 대화(2026-10-27 ~ 11-02)에서 정리한 내용을 Claude Code 세�
 
 ## 현재 상태
 
+- 표류 정비공의 걷기 8프레임을 교체했다. 두 손과 두 부츠의 실루엣을 벌리고 소매·부츠 명암을 달리했다. 수정 시트와 반복 미리보기는 `docs/images/Drift30_Mechanic_WalkSheet_v2.png`, `docs/images/Drift30_Mechanic_WalkPreview_v2.png`다. Island에서 1920×1080과 1279×719 렌더링을 확인했다.
+
 - 새 표류 정비공의 오른쪽 측면 걷기 시험본을 만들었다. 투명 8프레임 시트는 `docs/images/Drift30_Mechanic_WalkSheet.png`, 10 FPS 반복 미리보기는 `docs/images/Drift30_Mechanic_WalkPreview.png`다. 두 반주기의 팔·다리 자세가 비슷해 좌우 교대가 약하다. Island의 Player에 Mechanic 프리팹을 시험 연결했다. 10 FPS 걷기, 왼쪽 반전, 위아래 이동 시 마지막 좌우 방향 유지, 정지 시 걷기 두 번째 프레임을 사용한다. Unity에서 8개 프레임과 0.8초 반복, 1920×1080·1279×719 렌더링을 확인했다.
 
 - 붉은 리본과 겹치마의 여자 캐릭터를 `Unity/Assets/Art/Sprites/Player/RibbonCastawayFront/`에 정면 심볼 시험 에셋으로 추가했다. 기존 선원 시험과 같은 6개 슬롯과 `Locomotion` 0·1·2로 대기·걷기·달리기를 재생한다. 격리된 Unity에서 세 클립의 심볼 교체를 확인했다. 움직이는 미리보기는 `docs/images/Drift30_RibbonCastaway_Front.png`.
@@ -176,7 +178,7 @@ claude.ai 대화(2026-10-27 ~ 11-02)에서 정리한 내용을 Claude Code 세�
 
 ## 다음 할 일 (순서대로)
 
-Island에서 표류 정비공의 이동과 정지 전환을 플레이 테스트한다. 채택 시 대기 자세와 팔·다리의 좌우 교대를 보정한다.
+Island에서 수정한 정비공의 팔·다리 교대가 게임 크기에서도 읽히는지, 정지 전환이 자연스러운지 플레이 테스트한다.
 
 신규 지형 제작 시 확정 시트와 DarkTerrain 에셋을 사용한다. 2.5D 씬 적용 시 반복 경계와 지형 전환을 확인한다.
 
