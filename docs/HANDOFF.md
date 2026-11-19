@@ -6,8 +6,8 @@ claude.ai 대화(2026-10-27 ~ 11-02)에서 정리한 내용을 Claude Code 세�
 
 | 항목 | 결정 | 근거 문서 |
 | --- | --- | --- |
-| 게임 | 「표류 30일」 2D 탑다운 생존, 30일 버티고 구조 봉화로 구조 | GAME_SPEC 1~4장 |
-| 하루 길이 | 480초(8분), 굶지마와 동일. 30일 ≈ 4시간이라 새벽마다 자동 저장 | GAME_SPEC 5-1 |
+| 게임 | 「표류」 2D 탑다운 생존, 끝없이 오래 버티기(체력 0 = 게임 오버). 30일 결말·구조 봉화는 2026-11-19 뺌 | GAME_SPEC 1~4장 |
+| 하루 길이 | 480초(8분), 굶지마와 동일. 플레이가 길어 새벽마다 자동 저장 | GAME_SPEC 5-1 |
 | 세부 수치 | 자원 6종+샘물, 제작 10종, 생존 수치 4종(체온 포함), 엔딩 3종 | GAME_SPEC 5장 |
 | 난이도·재난 | 기본 게임(001~009) 완성 후 추가. 단, 확장 지점 3가지는 처음부터 지킨다 | GAME_SPEC 6~7장 |
 | 개발 방식 | SDD(GitHub Spec Kit) + 하이퍼 애자일(기능 1개 = 2~4시간 반복) + Unity MCP | AI_STRATEGY 1~4장 |
@@ -124,7 +124,12 @@ claude.ai 대화(2026-10-27 ~ 11-02)에서 정리한 내용을 Claude Code 세�
   - MCP 팁: 세션의 UnityMCP 연결이 실패해도 서버가 켜져 있으면 스크래치 스크립트로 `http://127.0.0.1:8765/mcp`에 JSON-RPC를 보내 작업할 수 있다(이번 세션 방식)
 - 2026-11-18 콘텐츠 기획·CNT-01 맵 생성 되감기 (사용자 지시)
   - main은 ART-01 병합 직후 상태로 되돌림(`CONTENT-plan.md` 초안 커밋을 revert). CNT-01 브랜치의 기획서·GAME_SPEC 수정·spec·섬 자동 생성 구현·바이옴 그림은 main에 들어간 적 없음
-  - 1차 시도 전체는 태그 `archive/cnt-01-v1`(`a0e6e07`)에 보관. 필요하면 `git show archive/cnt-01-v1:경로`로 꺼내 쓴다
+  - 1차 시도 전체는 태그 `archive/cnt-01-v1`(`a0e6e07`)에 보관(로컬만, 원격 브랜치는 삭제). 필요하면 `git show archive/cnt-01-v1:경로`로 꺼내 쓴다
+  - 원칙: 넓히기 전에 기본을 먼저 탄탄히 한다
+- 2026-11-19 목표를 '끝없이 오래 버티기'로 바꿈 (사용자 결정, GAME_SPEC은 사용자 지시로 AI가 반영)
+  - 30일 결말(구조·표류)과 구조 봉화를 뺌, 기록(최고 날수 등)은 두지 않음, 게임 오버 화면의 '버틴 일수'도 뺌, 제목 「표류」
+  - 다시 생기지 않는 큰 나무·돌무더기 문제는 맵 생성 단계에서 다시 정함
+  - 코드는 아직 그대로(`EndingController`·`RescueCutscene`·`EndingUI`·`RescueBeacon`·`TimeManager` 30일 판정·`TitleScreen`·`GameSaver`, `Item_RescueBeacon` 에셋)
 - MCP for Unity Git URL: `https://github.com/CoplayDev/unity-mcp.git?path=/MCPForUnity#main` (버전 고정 시 `#v태그`). 설정은 Window → MCP for Unity → Configure All Detected Clients
 
 ## 다음 할 일 (순서대로)
@@ -142,8 +147,9 @@ claude.ai 대화(2026-10-27 ~ 11-02)에서 정리한 내용을 Claude Code 세�
 11. ~~008 낮/밤·체온·쉬기~~ 완료 (2026-11-08 main 병합, 회고 `specs/008-day-night/retro.md`)
 12. ~~009 구조 봉화·엔딩·저장~~ 완료 (2026-11-09 main 병합, 회고 `specs/009-ending-save/retro.md`). 이것으로 기본 게임(001~009) 완성
 13. ~~ART-01 아트 교체~~ 완료 (2026-11-10 main 병합, 회고 `specs/ART-01-art-redesign/retro.md`). 쓰지 않게 된 Kenney 에셋(`Art/Kenney`, `Art/Tiles/TinyBattle`·`TinyTown`, 바닥 데이터 타일맵이 아직 참조)은 남아 있음 — 삭제는 사용자에게 먼저 묻기
-14. **콘텐츠 추가** (다음) — 편의성 개선 · 자원·아이템·제작법 · 생물·위협 · 맵·지역 확장 (각각 세부 기획서 하나씩, 번호·순서는 아트 뒤에 정함)
-15. 뒤로 미룸: 010 난이도 · 011 재난 · 012 사운드·밸런스·빌드 (근거 GAME_SPEC 6~7장, 백로그 AI_STRATEGY 6장)
+14. **끝없는 생존 전환** (다음) — 30일 결말·구조 봉화를 코드에서 빼는 세부 기획서 초안부터
+15. 그다음 기본 다듬기(한 판 통째로 플레이해 보고 밸런스·손맛·알기 쉬움). 맵 생성·콘텐츠 확장은 그 뒤에 작게
+16. 뒤로 미룸: 010 난이도 · 011 재난 · 012 사운드·밸런스·빌드 (근거 GAME_SPEC 6~7장, 백로그 AI_STRATEGY 6장)
 
 ## 새 세션 첫 메시지 예시
 
