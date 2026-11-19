@@ -324,13 +324,13 @@ MonoBehaviour:
   crafter: {fileID: 702315552}
   inventory: {fileID: 702315551}
   panel: {fileID: 172126694}
-  rowSprite: {fileID: 10905, guid: 0000000000000000f000000000000000, type: 0}
+  rowSprite: {fileID: 21300000, guid: 5c697dc6a3714990b35c974c1575dfe3, type: 3}
   font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
-  rowColor: {r: 0.16, g: 0.12, b: 0.09, a: 0.85}
-  buttonColor: {r: 0.55, g: 0.42, b: 0.28, a: 1}
-  enoughColor: {r: 1, g: 1, b: 1, a: 1}
+  rowColor: {r: 1, g: 1, b: 1, a: 1}
+  buttonColor: {r: 1, g: 0.88, b: 0.66, a: 1}
+  enoughColor: {r: 1, g: 0.94, b: 0.8, a: 1}
   lackColor: {r: 1, g: 0.4, b: 0.35, a: 1}
-  dimAlpha: 0.45
+  dimAlpha: 0.78
 --- !u!114 &182632786
 MonoBehaviour:
   m_ObjectHideFlags: 0
