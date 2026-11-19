@@ -14,6 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::InventoryConfig
   slotCount: 12
   pickupReach: 1.2
+  pickupSeconds: 0.6
+  pickupGrabSeconds: 0.3
   slotSize: 72
   slotSpacing: 6
   bottomMargin: 24

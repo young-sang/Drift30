@@ -18,6 +18,7 @@ public sealed class PlayerDirectionalAnimation : MonoBehaviour
     private Facing facing;
     private int activeState;
     private bool wasMoving;
+    private bool overriding;
 
     public bool IsFacingSide => facing == Facing.Side;
 
@@ -41,8 +42,30 @@ public sealed class PlayerDirectionalAnimation : MonoBehaviour
         spriteRenderer.flipX = facing == Facing.Side && direction.x < 0f;
     }
 
+    // 줍기처럼 한 번만 재생하는 동작을 이동 애니메이션 대신 보여 준다 (INV-01 줍기).
+    // 정면 동작만 있어 정면을 보게 한다. 끝나면 EndOverride로 이동 애니메이션으로 돌아온다
+    public void PlayOverride(int stateHash)
+    {
+        overriding = true;
+        facing = Facing.Front;
+        spriteRenderer.flipX = false;
+        animator.speed = 1f;
+        animator.Play(stateHash, 0, 0f);
+    }
+
+    public void EndOverride()
+    {
+        overriding = false;
+        // 다음 Update에서 지금 상태(대기·걷기)를 처음부터 다시 틀게 한다
+        activeState = 0;
+    }
+
     private void Update()
     {
+        if (overriding)
+        {
+            return;
+        }
         Vector3 velocity = mover.CurrentVelocity;
         bool moving = velocity.sqrMagnitude > config.IdleSpeed * config.IdleSpeed;
         if (moving)
