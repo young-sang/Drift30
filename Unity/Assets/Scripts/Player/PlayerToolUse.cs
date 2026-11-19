@@ -101,6 +101,7 @@ public class PlayerToolUse : MonoBehaviour
         yield return Tween(config.RaiseAngle, config.StrikeAngle, config.ClipRaiseEnd, config.ClipImpact, config.StrikeSeconds);
         if (target != null)
         {
+            target.ReceiveHit();
             Hit?.Invoke(target);
         }
         yield return Tween(config.StrikeAngle, 0f, config.ClipImpact, 1f, config.RecoverSeconds);
