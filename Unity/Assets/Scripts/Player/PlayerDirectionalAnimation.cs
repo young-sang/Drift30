@@ -46,6 +46,11 @@ public sealed class PlayerDirectionalAnimation : MonoBehaviour
             _ => moving ? FrontWalk : FrontIdle
         };
 
+        // 측면의 짧은 보폭에 맞춰 발 교대 간격을 줄이고, 스틱으로 천천히 움직일 때는 함께 늦춘다.
+        animator.speed = state == SideWalk
+            ? config.SideWalkPlaybackRate * Mathf.Clamp01(velocity.magnitude / config.MoveSpeed)
+            : 1f;
+
         if (state != activeState)
         {
             // 방향만 바뀌는 동안에는 현재 보행 주기를 이어 간다.

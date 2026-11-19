@@ -15,3 +15,4 @@ MonoBehaviour:
   moveSpeed: 4
   colliderRadius: 0.3
   idleSpeed: 0.1
+  sideWalkPlaybackRate: 1.33

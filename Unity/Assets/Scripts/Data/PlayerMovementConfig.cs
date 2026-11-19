@@ -13,9 +13,13 @@ public class PlayerMovementConfig : ScriptableObject
     [Tooltip("이 속도(칸/초)보다 느리면 멈춘 것으로 보고 대기 동작을 한다")]
     [SerializeField] private float idleSpeed = 0.1f;
 
+    [Tooltip("측면 걷기 클립의 재생 배율. 기본 이동 속도에서 발 교대 간격을 줄인다")]
+    [SerializeField, Min(1f)] private float sideWalkPlaybackRate = 1.33f;
+
     public float MoveSpeed => moveSpeed;
     public float ColliderRadius => colliderRadius;
     public float IdleSpeed => idleSpeed;
+    public float SideWalkPlaybackRate => sideWalkPlaybackRate;
 
     private void OnValidate()
     {
