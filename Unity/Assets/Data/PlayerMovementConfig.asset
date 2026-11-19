@@ -14,5 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovementConfig
   moveSpeed: 4
   colliderRadius: 0.3
-  puppetFootOffset: 0.26171875
+  puppetFootOffset: 0.24875
+  puppetScale: 1.44
   idleSpeed: 0.1

@@ -164,6 +164,12 @@ claude.ai 대화(2026-10-27 ~ 11-02)에서 정리한 내용을 Claude Code 세�
   - ⚠️ 퍼펫 얼굴·머리 모양이 다른 게임의 유명 캐릭터와 매우 닮았다. 공개 과제라면 독창적인 모습으로 다시 그리는 것을 권함
   - 측정: A로 왼쪽 해안에서 막힘·옆모습 뒤집기, W 후면·S 정면, 멈추면 대기(`Locomotion` 0), 카메라 추적, 콘솔 0건, Missing Script 0. 캡처 `Unity/Temp/McpShots/sys03_*.png`(1920×1080·1279×719 렌더)
 
+- 2026-11-19 CHAR-01 주인공을 `RibbonCastawayFront`(붉은 리본·겹치마 표류자, 정면 전용)로 교체 (브랜치 `char-01-ribbon-castaway`, 플레이 테스트 대기)
+  - `PlayerPuppetVisual`: 옆·뒷모습 퍼펫 칸이 비어 있으면 정면으로 대신한다. 옆·뒷모습이 생기면 `side`·`back`에 연결만 하면 된다
+  - 새 퍼펫 실제 키 0.83칸 → `PlayerMovementConfig.puppetScale` 1.44(키 약 1.2칸), `puppetFootOffset` 0.249
+  - 예전 `DeckhandPuppet`·`DeckhandSymbolsFront`는 씬에서 연결을 끊었고 파일은 남아 있다(다른 게임 캐릭터와 닮아 쓰지 않기로 함)
+  - 측정: D·W 걷기(`Locomotion` 1, Walk), 멈추면 Idle, 콘솔 0건. 캡처 `Unity/Temp/McpShots/char01_*.png`
+
 ## 다음 할 일 (순서대로)
 
 신규 지형 제작 시 확정 시트와 DarkTerrain 에셋을 사용한다. 2.5D 씬 적용 시 반복 경계와 지형 전환을 확인한다.
