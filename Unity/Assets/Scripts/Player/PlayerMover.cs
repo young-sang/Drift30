@@ -1,24 +1,28 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-// 입력을 받아 Rigidbody2D 속도로 옮기는 로직만 맡는다. 그림 표현은 PlayerWalkVisual이 한다.
-[RequireComponent(typeof(Rigidbody2D))]
+// 입력을 받아 땅 평면(X·Z) 위 Rigidbody 속도로 옮기는 로직만 맡는다 (세부 기획서 SYS-03).
+// 화면 위 = 북쪽 = +Z. 그림 표현은 PlayerPuppetVisual이 한다.
+[RequireComponent(typeof(Rigidbody))]
 public class PlayerMover : MonoBehaviour
 {
     [SerializeField] private PlayerMovementConfig config;
     [SerializeField] private InputActionReference moveAction;
-    [SerializeField] private Rigidbody2D body;
-    [SerializeField] private CircleCollider2D footCollider;
+    [SerializeField] private Rigidbody body;
+    [SerializeField] private CapsuleCollider bodyCollider;
 
     private Vector2 input;
 
-    // 걷기 표현이 매 프레임 읽는다. 물리 결과(벽에 막힘 포함)를 그대로 보여 주려고 실제 속도를 쓴다.
-    public Vector2 CurrentVelocity => body.linearVelocity;
+    // 그림 표현이 매 프레임 읽는다. 물리 결과(벽에 막힘 포함)를 그대로 보여 주려고 실제 속도를 쓴다.
+    public Vector3 CurrentVelocity => body.linearVelocity;
 
     private void Awake()
     {
         // 충돌 크기도 수치이므로 에셋 값으로 맞춘다
-        footCollider.radius = config.ColliderRadius;
+        bodyCollider.radius = config.ColliderRadius;
+        // 땅 위에서만 움직이므로 높이와 회전은 물리가 바꾸지 못하게 묶는다
+        body.useGravity = false;
+        body.constraints = RigidbodyConstraints.FreezeRotation | RigidbodyConstraints.FreezePositionY;
     }
 
     private void OnEnable()
@@ -44,6 +48,6 @@ public class PlayerMover : MonoBehaviour
     private void FixedUpdate()
     {
         // 가감속 없이 바로 최고 속도·바로 정지 (세부 기획서 001)
-        body.linearVelocity = input * config.MoveSpeed;
+        body.linearVelocity = new Vector3(input.x, 0f, input.y) * config.MoveSpeed;
     }
 }
