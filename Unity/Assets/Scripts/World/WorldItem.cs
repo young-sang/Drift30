@@ -1,13 +1,39 @@
+using System.Collections.Generic;
 using UnityEngine;
 
-// 땅에 떨어진 아이템 하나 (세부 기획서 GAT-01). 지금은 보이기만 한다. 줍기는 다음 단계에서 이 위에 붙인다.
+// 땅에 떨어진 아이템 하나 (세부 기획서 GAT-01). 줍기(INV-01)는 PlayerPickup이 이 목록에서 가까운 것을 찾는다.
 // 그림 기준점이 가운데여도 아래끝이 땅에 닿도록 그림을 위로 올리고, 카메라 기울기만큼 세운다.
 public class WorldItem : MonoBehaviour
 {
     [SerializeField] private ItemData item;
     [SerializeField] private SpriteRenderer spriteRenderer;
 
+    [Tooltip("이 묶음에 든 개수. 떨어뜨릴 때는 1개씩")]
+    [SerializeField] private int count = 1;
+
+    // 켜져 있는 떨어진 아이템 전부. 장면 전체를 뒤지지 않고 가까운 것을 고르려고 둔다
+    private static readonly List<WorldItem> active = new List<WorldItem>();
+
+    public static IReadOnlyList<WorldItem> Active => active;
     public ItemData Item => item;
+    public int Count => count;
+
+    private void OnEnable()
+    {
+        active.Add(this);
+    }
+
+    private void OnDisable()
+    {
+        active.Remove(this);
+    }
+
+    // 주워서 땅에서 없앤다
+    public void Collect()
+    {
+        active.Remove(this);
+        Destroy(gameObject);
+    }
 
     // 런타임에 떨어뜨릴 때 쓴다. 씬에 미리 놓을 때는 인스펙터 값으로 같은 모습을 만든다
     public static WorldItem Spawn(ItemData data, Vector3 groundPosition, CameraConfig cameraConfig, Material material, Transform parent)
