@@ -25,6 +25,8 @@ claude.ai 대화(2026-10-27 ~ 11-02)에서 정리한 내용을 Claude Code 세�
 
 ## 현재 상태
 
+- 2026-11-19 아트 기준 확정: `docs/images/Drift30_2p5D_DarkTerrainAtlas.png`를 신규 에셋의 공통 색감·질감 레퍼런스로 지정했다. `AGENTS.md`에 규칙을 기록했고, `Unity/Assets/Art/Tiles/DarkTerrain/`에 바닥 재질 6종을 개별 Sprite로 추가했다.
+
 - 표류 선원 1번의 모자·망토 없는 버전을 `Unity/Assets/Art/Sprites/Player/Deckhand/`에 준비했다. `PlayerWalkVisual`의 방향별 배열에 순서대로 연결할 수 있는 정면·후면·오른쪽 각 4장(0번 대기), 256 PPU와 기존 기준점으로 맞춘 투명 스프라이트다. 비교용 원본은 `docs/images/Drift30_Deckhand_WalkSheet.png`.
 - 2026-11-19 결정: 앞으로 ChatGPT로 제작하는 시각 게임 에셋은 `docs/images/Drift30_Castaway_Concepts.png`를 기본 아트 레퍼런스로 사용한다. 제작 규칙은 `AGENTS.md`의 "ChatGPT 게임 에셋 아트 기준"에 기록했다.
 - 문서 준비 완료: `CLAUDE.md`, `docs/GAME_SPEC.md`, `docs/AI_STRATEGY.md`, `docs/ASSET_RESEARCH.md`, `.gitignore`
@@ -148,6 +150,8 @@ claude.ai 대화(2026-10-27 ~ 11-02)에서 정리한 내용을 Claude Code 세�
   - 작업 폴더에 내가 만들지 않은 새 그림이 있다(`Art/Sprites/Player/Castaway_Idle_ThreeQuarter.png`, `docs/images/Drift30_*`). 건드리지 않고 커밋에서 뺐다
 
 ## 다음 할 일 (순서대로)
+
+신규 지형 제작 시 확정 시트와 DarkTerrain 에셋을 사용한다. 2.5D 씬 적용 시 반복 경계와 지형 전환을 확인한다.
 
 1. ~~환경 세팅~~ 완료
 2. ~~헌법 생성~~ 완료 (v1.0.0)
