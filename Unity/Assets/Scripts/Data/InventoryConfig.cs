@@ -16,6 +16,12 @@ public class InventoryConfig : ScriptableObject
     [Tooltip("줍기 시작 뒤 아이템이 인벤토리에 들어가는 시각 (초). 가장 낮게 숙인 5번째 프레임: 0.3")]
     [SerializeField] private float pickupGrabSeconds = 0.3f;
 
+    [Tooltip("서서 뜯는 동작 전체 길이 (초). 뜯기 8프레임: 0.6 (GAT-02)")]
+    [SerializeField] private float gatherSeconds = 0.6f;
+
+    [Tooltip("뜯기 시작 뒤 아이템이 인벤토리에 들어가는 시각 (초). 손을 쥐는 4번째 프레임: 0.25")]
+    [SerializeField] private float gatherGrabSeconds = 0.25f;
+
     [Header("화면 (1920×1080 기준 픽셀)")]
     [Tooltip("칸 한 변 크기. INV-01: 72")]
     [SerializeField] private float slotSize = 72f;
@@ -39,6 +45,8 @@ public class InventoryConfig : ScriptableObject
     public float PickupReach => pickupReach;
     public float PickupSeconds => pickupSeconds;
     public float PickupGrabSeconds => pickupGrabSeconds;
+    public float GatherSeconds => gatherSeconds;
+    public float GatherGrabSeconds => gatherGrabSeconds;
     public float SlotSize => slotSize;
     public float SlotSpacing => slotSpacing;
     public float BottomMargin => bottomMargin;
@@ -52,6 +60,8 @@ public class InventoryConfig : ScriptableObject
         pickupReach = Mathf.Max(0.1f, pickupReach);
         pickupSeconds = Mathf.Max(0.05f, pickupSeconds);
         pickupGrabSeconds = Mathf.Clamp(pickupGrabSeconds, 0f, pickupSeconds);
+        gatherSeconds = Mathf.Max(0.05f, gatherSeconds);
+        gatherGrabSeconds = Mathf.Clamp(gatherGrabSeconds, 0f, gatherSeconds);
         slotSize = Mathf.Max(16f, slotSize);
         slotSpacing = Mathf.Max(0f, slotSpacing);
         flashSeconds = Mathf.Max(0f, flashSeconds);

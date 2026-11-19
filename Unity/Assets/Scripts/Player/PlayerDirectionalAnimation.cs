@@ -52,6 +52,17 @@ public sealed class PlayerDirectionalAnimation : MonoBehaviour
         animator.Play(ByFacing(front, back, side), 0, 0f);
     }
 
+    // 왼쪽·오른쪽 그림이 따로 있는 동작(뜯기, GAT-02). 옆이면 뒤집지 않고 방향에 맞는 상태를 고른다
+    public void PlayOverride(int front, int back, int left, int right)
+    {
+        bool faceLeft = facing == Facing.Side && spriteRenderer.flipX;
+        int side = faceLeft ? left : right;
+        spriteRenderer.flipX = false;
+        overriding = true;
+        animator.speed = 1f;
+        animator.Play(ByFacing(front, back, side), 0, 0f);
+    }
+
     // 휘두르기처럼 진행도를 로직이 정하는 동작은 재생하지 않고 그 시점 자세로 멈춰 보여 준다 (ACT-01)
     public void HoldOverride(int front, int back, int side, float normalizedTime)
     {
