@@ -25,7 +25,7 @@ claude.ai 대화(2026-10-27 ~ 11-02)에서 정리한 내용을 Claude Code 세�
 
 ## 현재 상태
 
-- Island의 붉은 리본 플레이어에 돌도끼·곡괭이 휴대 대기와 걷기를 연결했다. Play 모드에서 Ribbon Visual의 Player Tool Carry → Equipped Tool로 선택한다. 양쪽 도구의 방향별 프레임, 장착 전환, 1920×1080·1279×719 렌더와 콘솔 오류 0건을 확인했다.
+- Island의 붉은 리본 플레이어에 돌도끼·곡괭이 휴대 대기와 걷기를 연결했다. Play 모드에서 Ribbon Visual의 Player Tool Carry → Equipped Tool로 선택한다. 양쪽 도구의 방향별 프레임, 장착 전환, 1920×1080·1279×719 렌더와 콘솔 오류 0건을 확인했다. 플레이 피드백으로 손잡이 피벗을 기준으로 두 도구의 장착 크기를 약 42% 키웠다.
 
 - 표류 정비공의 걷기 8프레임을 교체했다. 두 손과 두 부츠의 실루엣을 벌리고 소매·부츠 명암을 달리했다. 수정 시트와 반복 미리보기는 `docs/images/Drift30_Mechanic_WalkSheet_v2.png`, `docs/images/Drift30_Mechanic_WalkPreview_v2.png`다. Island에서 1920×1080과 1279×719 렌더링을 확인했다.
 
