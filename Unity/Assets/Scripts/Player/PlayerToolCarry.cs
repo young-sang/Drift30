@@ -4,7 +4,7 @@ using UnityEngine;
 [DisallowMultipleComponent]
 public sealed class PlayerToolCarry : MonoBehaviour
 {
-    private enum Tool
+    public enum Tool
     {
         EmptyHand,
         StoneAxe,
@@ -20,6 +20,12 @@ public sealed class PlayerToolCarry : MonoBehaviour
     [SerializeField] private Sprite pickaxe;
 
     private readonly Dictionary<Sprite, ToolCarryPoses.Frame> frames = new();
+
+    // 휘두르기(ACT-01)가 읽는 지금 든 도구
+    public Tool EquippedTool => equippedTool;
+
+    // 휘두르기가 손에 든 각도에 더하는 값 (도). ART-03 애니메이션이 오기 전 임시 휘두르기용
+    public float SwingAngle { get; set; }
 
     private void Awake()
     {
@@ -54,7 +60,7 @@ public sealed class PlayerToolCarry : MonoBehaviour
         toolRenderer.flipX = frame.FlipTool ^ mirrored;
         toolRenderer.transform.SetLocalPositionAndRotation(
             new Vector3(frame.Grip.x * side, frame.Grip.y, 0f),
-            Quaternion.Euler(0f, 0f, frame.Angle * side));
+            Quaternion.Euler(0f, 0f, (frame.Angle + SwingAngle) * side));
 
         animatedBody.forceRenderingOff = true;
         carryBody.enabled = true;

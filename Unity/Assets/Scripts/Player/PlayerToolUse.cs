@@ -1,0 +1,126 @@
+using System;
+using System.Collections;
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+// 스페이스 바(Player/Use)로 든 도구를 휘두른다 (세부 기획서 ACT-01).
+// 맞는 도구 + 가까운 대상이 있을 때만 휘두르고, 아니면 아무 일도 하지 않는다.
+// 휘두르는 동안은 이동을 끈다. 맞았을 때의 반응(흔들림·자원)은 Hit을 구독해 나중에 붙인다.
+public class PlayerToolUse : MonoBehaviour
+{
+    [SerializeField] private ToolUseConfig config;
+    [SerializeField] private InputActionAsset actions;
+    [SerializeField] private PlayerToolCarry toolCarry;
+    [SerializeField] private PlayerMover mover;
+    [SerializeField] private PlayerDirectionalAnimation directionalAnimation;
+
+    private readonly Collider[] nearby = new Collider[16];
+    private InputAction useAction;
+
+    public event Action<Choppable> SwingStarted;
+    public event Action<Choppable> Hit;
+    public event Action SwingEnded;
+
+    public bool IsSwinging { get; private set; }
+
+    private void Awake()
+    {
+        useAction = actions.FindAction("Player/Use", throwIfNotFound: true);
+    }
+
+    private void OnEnable()
+    {
+        useAction.Enable();
+    }
+
+    private void OnDisable()
+    {
+        useAction.Disable();
+        if (IsSwinging)
+        {
+            StopAllCoroutines();
+            Finish();
+        }
+    }
+
+    private void Update()
+    {
+        // 누른 순간만 본다. 누르고 있어도 한 번, 휘두르는 중에 누른 것은 버린다
+        if (IsSwinging || !useAction.WasPressedThisFrame())
+        {
+            return;
+        }
+        Choppable target = FindTarget();
+        if (target != null)
+        {
+            StartCoroutine(Swing(target));
+        }
+    }
+
+    // 든 도구와 짝이 맞고 손이 닿는 대상 중 가장 가까운 것
+    private Choppable FindTarget()
+    {
+        PlayerToolCarry.Tool tool = toolCarry.EquippedTool;
+        if (tool == PlayerToolCarry.Tool.EmptyHand)
+        {
+            return null;
+        }
+        Vector3 origin = transform.position;
+        // 큰 충돌체도 놓치지 않게 넉넉히 모은 뒤 겉면 거리로 다시 거른다
+        int count = Physics.OverlapSphereNonAlloc(origin, config.Reach + 2f, nearby, ~0, QueryTriggerInteraction.Collide);
+        Choppable best = null;
+        float bestDistance = float.MaxValue;
+        for (int i = 0; i < count; i++)
+        {
+            Choppable candidate = nearby[i].GetComponentInParent<Choppable>();
+            if (candidate == null || candidate.RequiredTool != tool)
+            {
+                continue;
+            }
+            float distance = candidate.DistanceFrom(origin);
+            if (distance <= config.Reach && distance < bestDistance)
+            {
+                best = candidate;
+                bestDistance = distance;
+            }
+        }
+        return best;
+    }
+
+    private IEnumerator Swing(Choppable target)
+    {
+        IsSwinging = true;
+        mover.enabled = false;
+        directionalAnimation.Face(target.transform.position - transform.position);
+        SwingStarted?.Invoke(target);
+
+        // 들어 올림 → 내려침(끝 = 타격) → 들던 자세로 복귀
+        yield return Tween(0f, config.RaiseAngle, config.RaiseSeconds);
+        yield return Tween(config.RaiseAngle, config.StrikeAngle, config.StrikeSeconds);
+        if (target != null)
+        {
+            Hit?.Invoke(target);
+        }
+        yield return Tween(config.StrikeAngle, 0f, config.RecoverSeconds);
+
+        Finish();
+    }
+
+    private IEnumerator Tween(float from, float to, float seconds)
+    {
+        for (float t = 0f; t < seconds; t += Time.deltaTime)
+        {
+            toolCarry.SwingAngle = Mathf.Lerp(from, to, Mathf.SmoothStep(0f, 1f, t / seconds));
+            yield return null;
+        }
+        toolCarry.SwingAngle = to;
+    }
+
+    private void Finish()
+    {
+        toolCarry.SwingAngle = 0f;
+        mover.enabled = true;
+        IsSwinging = false;
+        SwingEnded?.Invoke();
+    }
+}

@@ -26,6 +26,19 @@ public sealed class PlayerDirectionalAnimation : MonoBehaviour
         Side
     }
 
+    // 멈춘 채로 어떤 방향을 보게 한다 (ACT-01 휘두르기). 이동 방향과 같은 규칙으로 앞·뒤·옆을 고른다
+    public void Face(Vector3 direction)
+    {
+        if (new Vector2(direction.x, direction.z).sqrMagnitude < 1e-6f)
+        {
+            return;
+        }
+        facing = Mathf.Abs(direction.x) >= Mathf.Abs(direction.z)
+            ? Facing.Side
+            : direction.z > 0f ? Facing.Back : Facing.Front;
+        spriteRenderer.flipX = facing == Facing.Side && direction.x < 0f;
+    }
+
     private void Update()
     {
         Vector3 velocity = mover.CurrentVelocity;
