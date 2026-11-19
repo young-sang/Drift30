@@ -26,6 +26,7 @@ claude.ai 대화(2026-10-27 ~ 11-02)에서 정리한 내용을 Claude Code 세�
 ## 현재 상태
 
 - 붉은 리본과 겹치마의 여자 캐릭터를 `Unity/Assets/Art/Sprites/Player/RibbonCastawayFront/`에 정면 심볼 시험 에셋으로 추가했다. 기존 선원 시험과 같은 6개 슬롯과 `Locomotion` 0·1·2로 대기·걷기·달리기를 재생한다. 격리된 Unity에서 세 클립의 심볼 교체를 확인했다. 움직이는 미리보기는 `docs/images/Drift30_RibbonCastaway_Front.png`.
+  - 플레이 피드백으로 정면 보행의 8자 발끝과 바깥으로 뻗는 팔을 보정했다. 발끝이 카메라를 향하는 정면 다리 4종과 몸 가까이 움직이는 팔 4종으로 교체하고 좌우 발 간격을 좁혔다. `Island`가 참조하는 프리팹과 클립을 같은 파일에서 갱신했다.
 - 정면 심볼 애니메이션 시험 에셋을 `Unity/Assets/Art/Sprites/Player/DeckhandSymbolsFront/`에 추가했다. 머리·몸통과 양팔·양다리 슬롯의 스프라이트를 키프레임마다 교체한다. 12개 심볼과 대기(눈 깜빡임)·걷기·달리기 루프가 들어 있고 기존과 같은 `Locomotion` 값 0·1·2를 쓴다. 격리된 에디터에서 세 클립의 심볼 교체를 확인했다. 미리보기는 `docs/images/Drift30_Deckhand_FrontSymbols.png`. 플레이어 적용 여부는 정면 시험 피드백 후 결정한다.
 - 표류 선원 1번의 짧은 비율과 분리 파츠를 `Unity/Assets/Art/Sprites/Player/DeckhandPuppet/`에 Unity 프리팹으로 준비했다. 정면 `Front`·오른쪽 측면 `Side`·후면 `Back`마다 14개 파츠, 대기·걷기·달리기 루프와 Controller가 있다. 세 방향 모두 같은 관절 경로를 쓰며, `Locomotion` 값 0·1·2로 동작을 선택한다. 왼쪽은 측면 프리팹 전체를 X축 반전한다. 루트 원점은 골반에 있고 256 PPU로 제작했다.
 - 격리된 Unity 6.6 에디터에서 9개 클립과 관절 경로를 확인했다. 조립 미리보기는 `docs/images/Drift30_Deckhand_PuppetPreview.png`(왼쪽부터 정면·측면·후면, 위부터 대기·걷기·달리기). 실제 Player 교체와 입력 연결은 게임 적용 작업에서 진행한다.
