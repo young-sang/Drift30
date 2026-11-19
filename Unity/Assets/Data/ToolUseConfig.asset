@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e3dbe8b95af05f44f97469e562dd5ce5, type: 3}
+  m_Name: ToolUseConfig
+  m_EditorClassIdentifier: Assembly-CSharp::ToolUseConfig
+  reach: 1.2
+  raiseSeconds: 0.2
+  strikeSeconds: 0.1
+  recoverSeconds: 0.15
+  raiseAngle: 70
+  strikeAngle: -45
+  clipRaiseEnd: 0.48
+  clipImpact: 0.78

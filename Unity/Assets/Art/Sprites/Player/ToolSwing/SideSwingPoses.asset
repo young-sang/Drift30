@@ -1,0 +1,55 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b7ab0689399bb644697826ccf7ae35d8, type: 3}
+  m_Name: SideSwingPoses
+  m_EditorClassIdentifier: Assembly-CSharp::ToolCarryPoses
+  frames:
+  - source: {fileID: 21300000, guid: 3222599dacf3417fad2b889c5e974629, type: 3}
+    pose: {fileID: 21300000, guid: 3222599dacf3417fad2b889c5e974629, type: 3}
+    grip: {x: -0.5063291, y: 1.0949367}
+    angle: 13
+    flipTool: 0
+  - source: {fileID: 21300000, guid: 544b2625585f4b52b5dd0216c4021183, type: 3}
+    pose: {fileID: 21300000, guid: 544b2625585f4b52b5dd0216c4021183, type: 3}
+    grip: {x: -0.5886076, y: 1.7468355}
+    angle: 28
+    flipTool: 0
+  - source: {fileID: 21300000, guid: 0a837e6bc7d5407299ffd11effd41f46, type: 3}
+    pose: {fileID: 21300000, guid: 0a837e6bc7d5407299ffd11effd41f46, type: 3}
+    grip: {x: -0.32911393, y: 2.4683545}
+    angle: 42
+    flipTool: 0
+  - source: {fileID: 21300000, guid: e20150918c854cbf85f1b6bd7ba104e9, type: 3}
+    pose: {fileID: 21300000, guid: e20150918c854cbf85f1b6bd7ba104e9, type: 3}
+    grip: {x: 1.1012658, y: 2.550633}
+    angle: -23
+    flipTool: 1
+  - source: {fileID: 21300000, guid: 6a9a94ddfb3e41fa9e79d21723ab614b, type: 3}
+    pose: {fileID: 21300000, guid: 6a9a94ddfb3e41fa9e79d21723ab614b, type: 3}
+    grip: {x: 1.7594937, y: 1.4620253}
+    angle: -63
+    flipTool: 1
+  - source: {fileID: 21300000, guid: cc828ba4b1c94d2685a40ebb148b496e, type: 3}
+    pose: {fileID: 21300000, guid: cc828ba4b1c94d2685a40ebb148b496e, type: 3}
+    grip: {x: 1.4556962, y: 1.0696203}
+    angle: -86
+    flipTool: 1
+  - source: {fileID: 21300000, guid: 18d4ed0fbc6e4ee58a371b8e77aa08ad, type: 3}
+    pose: {fileID: 21300000, guid: 18d4ed0fbc6e4ee58a371b8e77aa08ad, type: 3}
+    grip: {x: 1.0822785, y: 0.74050635}
+    angle: -129
+    flipTool: 1
+  - source: {fileID: 21300000, guid: 8c216011c9a64fa6839a0635311043f4, type: 3}
+    pose: {fileID: 21300000, guid: 8c216011c9a64fa6839a0635311043f4, type: 3}
+    grip: {x: 0.1392405, y: 1.006329}
+    angle: -105
+    flipTool: 1

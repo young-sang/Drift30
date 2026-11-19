@@ -25,7 +25,17 @@ claude.ai 대화(2026-10-27 ~ 11-02)에서 정리한 내용을 Claude Code 세�
 
 ## 현재 상태
 
+- ART-03의 8프레임 측면 휘두르기를 Island의 ACT-01 스페이스 바 동작에 연결했다. 돌도끼와 곡괭이는 같은 몸 동작을 사용하고 손에 표시하는 도구만 바뀐다. 정면·후면은 기존 회전 모션을 사용한다.
+
+- Island의 붉은 리본 플레이어에 돌도끼·곡괭이 휴대 대기와 걷기를 연결했다. Play 모드에서 Ribbon Visual의 Player Tool Carry → Equipped Tool로 선택한다. 양쪽 도구의 방향별 프레임, 장착 전환, 1920×1080·1279×719 렌더와 콘솔 오류 0건을 확인했다. 플레이 피드백으로 손잡이 피벗을 기준으로 두 도구의 장착 크기를 약 42% 키웠다.
+
+- 표류 정비공의 걷기 8프레임을 교체했다. 두 손과 두 부츠의 실루엣을 벌리고 소매·부츠 명암을 달리했다. 수정 시트와 반복 미리보기는 `docs/images/Drift30_Mechanic_WalkSheet_v2.png`, `docs/images/Drift30_Mechanic_WalkPreview_v2.png`다. Island에서 1920×1080과 1279×719 렌더링을 확인했다.
+
+- 새 표류 정비공의 오른쪽 측면 걷기 시험본을 만들었다. 투명 8프레임 시트는 `docs/images/Drift30_Mechanic_WalkSheet.png`, 10 FPS 반복 미리보기는 `docs/images/Drift30_Mechanic_WalkPreview.png`다. 두 반주기의 팔·다리 자세가 비슷해 좌우 교대가 약하다. Island의 Player에 Mechanic 프리팹을 시험 연결했다. 10 FPS 걷기, 왼쪽 반전, 위아래 이동 시 마지막 좌우 방향 유지, 정지 시 걷기 두 번째 프레임을 사용한다. Unity에서 8개 프레임과 0.8초 반복, 1920×1080·1279×719 렌더링을 확인했다.
+
 - 붉은 리본과 겹치마의 여자 캐릭터를 `Unity/Assets/Art/Sprites/Player/RibbonCastawayFront/`에 정면 심볼 시험 에셋으로 추가했다. 기존 선원 시험과 같은 6개 슬롯과 `Locomotion` 0·1·2로 대기·걷기·달리기를 재생한다. 격리된 Unity에서 세 클립의 심볼 교체를 확인했다. 움직이는 미리보기는 `docs/images/Drift30_RibbonCastaway_Front.png`.
+  - 플레이 피드백으로 정면 보행의 8자 발끝과 바깥으로 뻗는 팔을 보정했다. 발끝이 카메라를 향하는 정면 다리 4종과 몸 가까이 움직이는 팔 4종으로 교체하고 좌우 발 간격을 좁혔다. `Island`가 참조하는 프리팹과 클립을 같은 파일에서 갱신했다.
+  - 후속 피드백으로 머리를 키우고 몸통과 팔다리를 줄였으며, 굵은 먹선과 단순한 색면으로 정면 그림 12개를 다시 그렸다. 걷기·달리기에 착지 시 몸통 압축, 반동, 머리의 지연과 기울기를 추가했다. 지지발 높이는 유지하고, 들린 무릎과 팔은 자세별 그림으로 교체한다. 격리된 Unity에서 세 클립과 1920×1080·1279×719 조립 미리보기를 검증했다.
 - 정면 심볼 애니메이션 시험 에셋을 `Unity/Assets/Art/Sprites/Player/DeckhandSymbolsFront/`에 추가했다. 머리·몸통과 양팔·양다리 슬롯의 스프라이트를 키프레임마다 교체한다. 12개 심볼과 대기(눈 깜빡임)·걷기·달리기 루프가 들어 있고 기존과 같은 `Locomotion` 값 0·1·2를 쓴다. 격리된 에디터에서 세 클립의 심볼 교체를 확인했다. 미리보기는 `docs/images/Drift30_Deckhand_FrontSymbols.png`. 플레이어 적용 여부는 정면 시험 피드백 후 결정한다.
 - 표류 선원 1번의 짧은 비율과 분리 파츠를 `Unity/Assets/Art/Sprites/Player/DeckhandPuppet/`에 Unity 프리팹으로 준비했다. 정면 `Front`·오른쪽 측면 `Side`·후면 `Back`마다 14개 파츠, 대기·걷기·달리기 루프와 Controller가 있다. 세 방향 모두 같은 관절 경로를 쓰며, `Locomotion` 값 0·1·2로 동작을 선택한다. 왼쪽은 측면 프리팹 전체를 X축 반전한다. 루트 원점은 골반에 있고 256 PPU로 제작했다.
 - 격리된 Unity 6.6 에디터에서 9개 클립과 관절 경로를 확인했다. 조립 미리보기는 `docs/images/Drift30_Deckhand_PuppetPreview.png`(왼쪽부터 정면·측면·후면, 위부터 대기·걷기·달리기). 실제 Player 교체와 입력 연결은 게임 적용 작업에서 진행한다.
@@ -164,7 +174,19 @@ claude.ai 대화(2026-10-27 ~ 11-02)에서 정리한 내용을 Claude Code 세�
   - ⚠️ 퍼펫 얼굴·머리 모양이 다른 게임의 유명 캐릭터와 매우 닮았다. 공개 과제라면 독창적인 모습으로 다시 그리는 것을 권함
   - 측정: A로 왼쪽 해안에서 막힘·옆모습 뒤집기, W 후면·S 정면, 멈추면 대기(`Locomotion` 0), 카메라 추적, 콘솔 0건, Missing Script 0. 캡처 `Unity/Temp/McpShots/sys03_*.png`(1920×1080·1279×719 렌더)
 
+- 2026-11-19 CHAR-01 주인공을 `RibbonCastawayFront`(붉은 리본·겹치마 표류자, 정면 전용)로 교체 (브랜치 `char-01-ribbon-castaway`, 플레이 테스트 대기)
+  - `PlayerPuppetVisual`: 옆·뒷모습 퍼펫 칸이 비어 있으면 정면으로 대신한다. 옆·뒷모습이 생기면 `side`·`back`에 연결만 하면 된다
+  - 새 퍼펫 실제 키 0.83칸 → `PlayerMovementConfig.puppetScale` 1.44(키 약 1.2칸), `puppetFootOffset` 0.249
+  - 예전 `DeckhandPuppet`·`DeckhandSymbolsFront`는 씬에서 연결을 끊었고 파일은 남아 있다(다른 게임 캐릭터와 닮아 쓰지 않기로 함)
+  - 측정: D·W 걷기(`Locomotion` 1, Walk), 멈추면 Idle, 콘솔 0건. 캡처 `Unity/Temp/McpShots/char01_*.png`
+
 ## 다음 할 일 (순서대로)
+
+- ART-03의 정면과 후면에 공용 휘두르기 클립을 추가한다.
+
+- ART-02 플레이 테스트에서 돌도끼·곡괭이의 몸 옆 휴대 자세와 좌우 전환을 검토한다.
+
+Island에서 수정한 정비공의 팔·다리 교대가 게임 크기에서도 읽히는지, 정지 전환이 자연스러운지 플레이 테스트한다.
 
 신규 지형 제작 시 확정 시트와 DarkTerrain 에셋을 사용한다. 2.5D 씬 적용 시 반복 경계와 지형 전환을 확인한다.
 

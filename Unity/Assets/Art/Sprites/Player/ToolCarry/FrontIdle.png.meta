@@ -1,0 +1,439 @@
+fileFormatVersion: 2
+guid: 6cee6927798e431d8446f502ec148f56
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -6242300848859761578
+    second: FrontIdle_0
+  - first:
+      213: -475674302275136307
+    second: FrontIdle_1
+  - first:
+      213: -6158697801134414687
+    second: FrontIdle_2
+  - first:
+      213: -26532566573273041
+    second: FrontIdle_3
+  - first:
+      213: -6842654128903627543
+    second: FrontIdle_4
+  - first:
+      213: -2096204818605826453
+    second: FrontIdle_5
+  - first:
+      213: 6266512264566999360
+    second: FrontIdle_6
+  - first:
+      213: -1731143248528682416
+    second: FrontIdle_7
+  - first:
+      213: 5427066804287453553
+    second: FrontIdle_8
+  - first:
+      213: 534668531830395913
+    second: FrontIdle_9
+  - first:
+      213: 8720881134858209016
+    second: FrontIdle_10
+  - first:
+      213: 7890133861814138921
+    second: FrontIdle_11
+  - first:
+      213: 5887178621637724504
+    second: FrontIdle_12
+  - first:
+      213: -5456586688933239931
+    second: FrontIdle_13
+  - first:
+      213: -2457709786366656401
+    second: FrontIdle_14
+  - first:
+      213: 7088248667818564688
+    second: FrontIdle_15
+  - first:
+      213: -3135093360683552888
+    second: FrontIdle_16
+  - first:
+      213: -5519245753484467381
+    second: FrontIdle_17
+  - first:
+      213: 4704891846713340760
+    second: FrontIdle_18
+  - first:
+      213: 939314113478017260
+    second: FrontIdle_19
+  - first:
+      213: -3096036456311425894
+    second: FrontIdle_20
+  - first:
+      213: 2085884049156111157
+    second: FrontIdle_21
+  - first:
+      213: -6408982796360507496
+    second: FrontIdle_22
+  - first:
+      213: -6353882793064334697
+    second: FrontIdle_23
+  - first:
+      213: 3635871800568327407
+    second: FrontIdle_24
+  - first:
+      213: -8566102249977126447
+    second: FrontIdle_25
+  - first:
+      213: 3316970011173340311
+    second: FrontIdle_26
+  - first:
+      213: 652554046731523741
+    second: FrontIdle_27
+  - first:
+      213: -4639565891383625950
+    second: FrontIdle_28
+  - first:
+      213: -2755202586898427965
+    second: FrontIdle_29
+  - first:
+      213: -2003124835665466250
+    second: FrontIdle_30
+  - first:
+      213: -3864550027390934217
+    second: FrontIdle_31
+  - first:
+      213: 8321176851467147047
+    second: FrontIdle_32
+  - first:
+      213: -2693635485518768558
+    second: FrontIdle_33
+  - first:
+      213: 33559956730135116
+    second: FrontIdle_34
+  - first:
+      213: -4749907008430267535
+    second: FrontIdle_35
+  - first:
+      213: -4253354248333282807
+    second: FrontIdle_36
+  - first:
+      213: 7493753829562880438
+    second: FrontIdle_37
+  - first:
+      213: -3691110830788076002
+    second: FrontIdle_38
+  - first:
+      213: -2370467238137956039
+    second: FrontIdle_39
+  - first:
+      213: -9096664231739298684
+    second: FrontIdle_40
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 125
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: FrontIdle_01
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 82
+        width: 295
+        height: 578
+      alignment: 9
+      pivot: {x: 0.5694915, y: 0.025951557}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 167125525bc0b664d90ddfe486e71d2a
+      internalID: 799353289
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FrontIdle_02
+      rect:
+        serializedVersion: 2
+        x: 295
+        y: 82
+        width: 267
+        height: 578
+      alignment: 9
+      pivot: {x: 0.54307115, y: 0.025951557}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6e5f6adad0dc54e41a34bbba1ee5a812
+      internalID: -256968753
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FrontIdle_03
+      rect:
+        serializedVersion: 2
+        x: 562
+        y: 82
+        width: 270
+        height: 578
+      alignment: 9
+      pivot: {x: 0.54814816, y: 0.025951557}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3e04b73d4696e954ea4a62b17099ed1b
+      internalID: -1775716206
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FrontIdle_04
+      rect:
+        serializedVersion: 2
+        x: 832
+        y: 82
+        width: 268
+        height: 578
+      alignment: 9
+      pivot: {x: 0.54477614, y: 0.025951557}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c261ccaf444815d45aa667d352128e32
+      internalID: -1077797316
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FrontIdle_05
+      rect:
+        serializedVersion: 2
+        x: 1100
+        y: 82
+        width: 270
+        height: 578
+      alignment: 9
+      pivot: {x: 0.54444444, y: 0.025951557}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 33759a5ad562f1745bd3a0655a5f7fb0
+      internalID: -1456518610
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FrontIdle_06
+      rect:
+        serializedVersion: 2
+        x: 1370
+        y: 82
+        width: 270
+        height: 578
+      alignment: 9
+      pivot: {x: 0.537037, y: 0.025951557}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b5acb208a57935b4fbd2f3cc09ca375c
+      internalID: -370462666
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FrontIdle_07
+      rect:
+        serializedVersion: 2
+        x: 1640
+        y: 82
+        width: 269
+        height: 578
+      alignment: 9
+      pivot: {x: 0.54275095, y: 0.025951557}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2112e0eacf90c22438bd723cd30c3536
+      internalID: 225990468
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FrontIdle_08
+      rect:
+        serializedVersion: 2
+        x: 1909
+        y: 82
+        width: 263
+        height: 578
+      alignment: 9
+      pivot: {x: 0.55893534, y: 0.025951557}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e1fc9c3bf7859934897aea2af542ec00
+      internalID: 109343046
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    outline: []
+    customData:
+    physicsShape: []
+    bones: []
+    spriteID: 340d3524d342e6f46af46fc07ba1d1d1
+    internalID: 0
+    vertices: []
+    indices:
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      FrontIdle_01: 799353289
+      FrontIdle_02: -256968753
+      FrontIdle_03: -1775716206
+      FrontIdle_04: -1077797316
+      FrontIdle_05: -1456518610
+      FrontIdle_06: -370462666
+      FrontIdle_07: 225990468
+      FrontIdle_08: 109343046
+  mipmapLimitGroupName:
+  pSDRemoveMatte: 0
+  userData:
+  assetBundleName:
+  assetBundleVariant:

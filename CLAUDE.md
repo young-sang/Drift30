@@ -30,7 +30,7 @@
 - 구현이 끝나면 사용자가 확인할 플레이 테스트 절차를 3~5개 제시한다.
 - 진행 상황이 바뀌면 `docs/HANDOFF.md`의 "현재 상태"와 "다음 할 일"을 갱신한다.
 - 화면·렌더링은 목표 해상도(1920×1080)와 홀수 크기 창 두 가지로 렌더링해 확인한다. MCP 스크린샷은 `output_folder`를 `Temp/McpShots`로 지정한다 (001 회고).
-- 새 시각 에셋은 `AGENTS.md`의 아트 기준(`docs/images/Drift30_2p5D_DarkTerrainAtlas.png`, `Drift30_Castaway_Concepts.png`)을 따른다 (SYS-03).
+- 새 시각 에셋은 `AGENTS.md`의 아트 기준(`docs/images/Drift30_2p5D_DarkTerrainAtlas.png`)을 따른다 (SYS-03).
 
 ## AI 역할과 승인 지점 (자세한 표는 `docs/AI_STRATEGY.md` 4-1)
 - 기획은 두 층이다. 큰 틀 `docs/GAME_SPEC.md`(사용자만 수정) + 단계별 세부 기획서 `docs/design/NNN-*.md`(AI가 초안, 사용자가 확정).

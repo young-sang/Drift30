@@ -14,5 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovementConfig
   moveSpeed: 4
   colliderRadius: 0.3
-  puppetFootOffset: 0.26171875
   idleSpeed: 0.1
+  sideWalkPlaybackRate: 1.33
