@@ -14,8 +14,17 @@ public class PlayerToolUse : MonoBehaviour
     [SerializeField] private PlayerMover mover;
     [SerializeField] private PlayerDirectionalAnimation directionalAnimation;
 
+    [Tooltip("스페이스는 줍기가 먼저다 (INV-01). 비우면 휘두르기만 한다")]
+    [SerializeField] private PlayerPickup pickup;
+
     private readonly Collider[] nearby = new Collider[16];
     private InputAction useAction;
+
+    private static readonly int FrontSwingState = Animator.StringToHash("Base Layer.FrontToolSwing");
+    private static readonly int BackSwingState = Animator.StringToHash("Base Layer.BackToolSwing");
+
+    // 옆이면 도구를 따로 그리는 측면 클립(PlayerToolCarry), 앞·뒤면 도끼가 그려진 몸 클립을 쓴다
+    private bool bodySwing;
 
     public event Action<Choppable> SwingStarted;
     public event Action<Choppable> Hit;
@@ -47,6 +56,11 @@ public class PlayerToolUse : MonoBehaviour
     {
         // 누른 순간만 본다. 누르고 있어도 한 번, 휘두르는 중에 누른 것은 버린다
         if (IsSwinging || !useAction.WasPressedThisFrame())
+        {
+            return;
+        }
+        // 손 닿는 거리에 떨어진 아이템이 있으면 줍고 끝낸다 (INV-01 Q1-1)
+        if (pickup != null && pickup.TryPickupNearest())
         {
             return;
         }
@@ -93,7 +107,8 @@ public class PlayerToolUse : MonoBehaviour
         IsSwinging = true;
         mover.enabled = false;
         directionalAnimation.Face(target.transform.position - transform.position);
-        toolCarry.BeginSwing(directionalAnimation.IsFacingSide);
+        bodySwing = !directionalAnimation.IsFacingSide;
+        toolCarry.BeginSwing(!bodySwing);
         SwingStarted?.Invoke(target);
 
         // 들어 올림 → 내려침(끝 = 타격) → 들던 자세로 복귀.
@@ -115,15 +130,31 @@ public class PlayerToolUse : MonoBehaviour
         for (float t = 0f; t < seconds; t += Time.deltaTime)
         {
             float progress = t / seconds;
-            toolCarry.SetSwingPose(Mathf.Lerp(clipFrom, clipTo, progress), Mathf.Lerp(from, to, Mathf.SmoothStep(0f, 1f, progress)));
+            ShowPose(Mathf.Lerp(clipFrom, clipTo, progress), Mathf.Lerp(from, to, Mathf.SmoothStep(0f, 1f, progress)));
             yield return null;
         }
-        toolCarry.SetSwingPose(clipTo, to);
+        ShowPose(clipTo, to);
+    }
+
+    private void ShowPose(float clipTime, float angle)
+    {
+        if (bodySwing)
+        {
+            // 앞·뒤 휘두르기 그림에는 도끼가 그려져 있다. 몸 프레임이 도구 자세 목록에 없어 손의 도구 그림은 저절로 숨는다
+            directionalAnimation.HoldOverride(FrontSwingState, BackSwingState, FrontSwingState, clipTime);
+            return;
+        }
+        toolCarry.SetSwingPose(clipTime, angle);
     }
 
     private void Finish()
     {
         toolCarry.EndSwing();
+        if (bodySwing)
+        {
+            directionalAnimation.EndOverride();
+            bodySwing = false;
+        }
         mover.enabled = true;
         IsSwinging = false;
         SwingEnded?.Invoke();

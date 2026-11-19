@@ -14,5 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   id: stone
   displayName: "\uB3CC"
-  worldSprite: {fileID: 21300000, guid: 22a84334da7641a6867a0bb9ba05c4b5, type: 3}
+  worldSprite: {fileID: 21300000, guid: a9cfde2813c1485c9ac73d3a39392178, type: 3}
   worldWidth: 0.4
+  icon: {fileID: 0}
+  maxStack: 20

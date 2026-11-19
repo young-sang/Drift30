@@ -1,0 +1,59 @@
+using UnityEngine;
+using UnityEngine.UI;
+
+// 플레이어 머리 위에 짧은 안내를 띄운다 (세부 기획서 INV-01 "인벤토리가 가득 찼다").
+// 줍기 로직의 Full 신호만 구독한다. 같은 안내가 연달아 오면 시간을 다시 잰다.
+public class FloatingMessageUI : MonoBehaviour
+{
+    [SerializeField] private PlayerPickup pickup;
+    [SerializeField] private InventoryConfig config;
+    [SerializeField] private Camera worldCamera;
+
+    [Tooltip("안내를 띄울 기준(플레이어). 이 위치 위쪽에 띄운다")]
+    [SerializeField] private Transform anchor;
+
+    [Tooltip("기준점에서 위로 띄우는 높이 (칸). 머리 위")]
+    [SerializeField] private float heightAbove = 1.6f;
+
+    [SerializeField] private Text label;
+
+    private float hideAt;
+
+    private void OnEnable()
+    {
+        pickup.Full += ShowFull;
+        label.enabled = false;
+    }
+
+    private void OnDisable()
+    {
+        pickup.Full -= ShowFull;
+    }
+
+    private void ShowFull()
+    {
+        label.text = config.FullMessage;
+        label.enabled = true;
+        hideAt = Time.unscaledTime + config.MessageSeconds;
+    }
+
+    private void LateUpdate()
+    {
+        if (!label.enabled)
+        {
+            return;
+        }
+        float left = hideAt - Time.unscaledTime;
+        if (left <= 0f)
+        {
+            label.enabled = false;
+            return;
+        }
+        // 마지막 0.3초는 흐려지며 사라진다
+        Color color = label.color;
+        color.a = Mathf.Clamp01(left / 0.3f);
+        label.color = color;
+        Vector3 screen = worldCamera.WorldToScreenPoint(anchor.position + Vector3.up * heightAbove);
+        label.rectTransform.position = screen;
+    }
+}

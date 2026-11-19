@@ -1,7 +1,6 @@
 using UnityEngine;
 
-// 아이템 한 종류 (세부 기획서 GAT-01). 지금은 땅에 놓였을 때의 모습만 가진다.
-// 가방·제작이 다시 쌓이면 아이콘·최대 개수 같은 값을 여기에 더한다.
+// 아이템 한 종류 (세부 기획서 GAT-01·INV-01). 땅에 놓였을 때 모습, 인벤토리 아이콘, 한 칸 최대 개수를 가진다.
 [CreateAssetMenu(fileName = "Item", menuName = "Drift30/Item Data")]
 public class ItemData : ScriptableObject
 {
@@ -17,13 +16,22 @@ public class ItemData : ScriptableObject
     [Tooltip("땅에 놓인 그림의 가로 폭 (칸). 그림 해상도와 상관없이 이 폭으로 맞춘다")]
     [SerializeField] private float worldWidth = 0.45f;
 
+    [Tooltip("인벤토리 칸 아이콘. 비우면 땅 그림을 쓴다")]
+    [SerializeField] private Sprite icon;
+
+    [Tooltip("한 칸에 쌓이는 최대 개수. INV-01 통나무·돌: 20")]
+    [SerializeField] private int maxStack = 20;
+
     public string Id => id;
     public string DisplayName => displayName;
     public Sprite WorldSprite => worldSprite;
     public float WorldWidth => worldWidth;
+    public Sprite Icon => icon != null ? icon : worldSprite;
+    public int MaxStack => maxStack;
 
     private void OnValidate()
     {
         worldWidth = Mathf.Max(0.05f, worldWidth);
+        maxStack = Mathf.Max(1, maxStack);
     }
 }
