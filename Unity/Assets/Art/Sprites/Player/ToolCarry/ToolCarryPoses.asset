@@ -1,0 +1,255 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b7ab0689399bb644697826ccf7ae35d8, type: 3}
+  m_Name: ToolCarryPoses
+  m_EditorClassIdentifier: Assembly-CSharp::ToolCarryPoses
+  frames:
+  - source: {fileID: 799353289, guid: a111b85c9c0c3d246bdd362187e4c649, type: 3}
+    pose: {fileID: 799353289, guid: 6cee6927798e431d8446f502ec148f56, type: 3}
+    grip: {x: -0.5, y: 1.18}
+    angle: 13
+    flipTool: 0
+  - source: {fileID: -256968753, guid: a111b85c9c0c3d246bdd362187e4c649, type: 3}
+    pose: {fileID: -256968753, guid: 6cee6927798e431d8446f502ec148f56, type: 3}
+    grip: {x: -0.5, y: 1.19}
+    angle: 14.4142
+    flipTool: 0
+  - source: {fileID: -1775716206, guid: a111b85c9c0c3d246bdd362187e4c649, type: 3}
+    pose: {fileID: -1775716206, guid: 6cee6927798e431d8446f502ec148f56, type: 3}
+    grip: {x: -0.52, y: 1.2}
+    angle: 15
+    flipTool: 0
+  - source: {fileID: -1077797316, guid: a111b85c9c0c3d246bdd362187e4c649, type: 3}
+    pose: {fileID: -1077797316, guid: 6cee6927798e431d8446f502ec148f56, type: 3}
+    grip: {x: -0.52, y: 1.2}
+    angle: 14.4142
+    flipTool: 0
+  - source: {fileID: -1456518610, guid: a111b85c9c0c3d246bdd362187e4c649, type: 3}
+    pose: {fileID: -1456518610, guid: 6cee6927798e431d8446f502ec148f56, type: 3}
+    grip: {x: -0.51, y: 1.18}
+    angle: 13
+    flipTool: 0
+  - source: {fileID: -370462666, guid: a111b85c9c0c3d246bdd362187e4c649, type: 3}
+    pose: {fileID: -370462666, guid: 6cee6927798e431d8446f502ec148f56, type: 3}
+    grip: {x: -0.51, y: 1.18}
+    angle: 11.5858
+    flipTool: 0
+  - source: {fileID: 225990468, guid: a111b85c9c0c3d246bdd362187e4c649, type: 3}
+    pose: {fileID: 225990468, guid: 6cee6927798e431d8446f502ec148f56, type: 3}
+    grip: {x: -0.51, y: 1.19}
+    angle: 11
+    flipTool: 0
+  - source: {fileID: 109343046, guid: a111b85c9c0c3d246bdd362187e4c649, type: 3}
+    pose: {fileID: 109343046, guid: 6cee6927798e431d8446f502ec148f56, type: 3}
+    grip: {x: -0.5, y: 1.18}
+    angle: 11.5858
+    flipTool: 0
+  - source: {fileID: -682925622, guid: 528dc166683a62546aec7dc0d4fb2c91, type: 3}
+    pose: {fileID: -682925622, guid: 271d34901f8f4dbeba1ceefe62e3f2c9, type: 3}
+    grip: {x: -0.61, y: 1.31}
+    angle: 13
+    flipTool: 0
+  - source: {fileID: -545237290, guid: 528dc166683a62546aec7dc0d4fb2c91, type: 3}
+    pose: {fileID: -545237290, guid: 271d34901f8f4dbeba1ceefe62e3f2c9, type: 3}
+    grip: {x: -0.621213, y: 1.255858}
+    angle: 17.2426
+    flipTool: 0
+  - source: {fileID: 1964555813, guid: 528dc166683a62546aec7dc0d4fb2c91, type: 3}
+    pose: {fileID: 1964555813, guid: 271d34901f8f4dbeba1ceefe62e3f2c9, type: 3}
+    grip: {x: -0.61, y: 1.25}
+    angle: 19
+    flipTool: 0
+  - source: {fileID: 1183712823, guid: 528dc166683a62546aec7dc0d4fb2c91, type: 3}
+    pose: {fileID: 1183712823, guid: 271d34901f8f4dbeba1ceefe62e3f2c9, type: 3}
+    grip: {x: -0.631213, y: 1.325858}
+    angle: 17.2426
+    flipTool: 0
+  - source: {fileID: 167486421, guid: 528dc166683a62546aec7dc0d4fb2c91, type: 3}
+    pose: {fileID: 167486421, guid: 271d34901f8f4dbeba1ceefe62e3f2c9, type: 3}
+    grip: {x: -0.59, y: 1.32}
+    angle: 13
+    flipTool: 0
+  - source: {fileID: 26349166, guid: 528dc166683a62546aec7dc0d4fb2c91, type: 3}
+    pose: {fileID: 26349166, guid: 271d34901f8f4dbeba1ceefe62e3f2c9, type: 3}
+    grip: {x: -0.578787, y: 1.284142}
+    angle: 8.7574
+    flipTool: 0
+  - source: {fileID: 48172934, guid: 528dc166683a62546aec7dc0d4fb2c91, type: 3}
+    pose: {fileID: 48172934, guid: 271d34901f8f4dbeba1ceefe62e3f2c9, type: 3}
+    grip: {x: -0.57, y: 1.27}
+    angle: 7
+    flipTool: 0
+  - source: {fileID: -73359631, guid: 528dc166683a62546aec7dc0d4fb2c91, type: 3}
+    pose: {fileID: -73359631, guid: 271d34901f8f4dbeba1ceefe62e3f2c9, type: 3}
+    grip: {x: -0.588787, y: 1.324142}
+    angle: 8.7574
+    flipTool: 0
+  - source: {fileID: -1222272761, guid: 6e20a3188fa812242a5d62e1e6d91a77, type: 3}
+    pose: {fileID: -1222272761, guid: fb3800b11669446188d7e96996b45b04, type: 3}
+    grip: {x: 0.57, y: 1.37}
+    angle: -13
+    flipTool: 1
+  - source: {fileID: -77342719, guid: 6e20a3188fa812242a5d62e1e6d91a77, type: 3}
+    pose: {fileID: -77342719, guid: fb3800b11669446188d7e96996b45b04, type: 3}
+    grip: {x: 0.58, y: 1.38}
+    angle: -14.4142
+    flipTool: 1
+  - source: {fileID: 1437408664, guid: 6e20a3188fa812242a5d62e1e6d91a77, type: 3}
+    pose: {fileID: 1437408664, guid: fb3800b11669446188d7e96996b45b04, type: 3}
+    grip: {x: 0.55, y: 1.42}
+    angle: -15
+    flipTool: 1
+  - source: {fileID: 872653169, guid: 6e20a3188fa812242a5d62e1e6d91a77, type: 3}
+    pose: {fileID: 872653169, guid: fb3800b11669446188d7e96996b45b04, type: 3}
+    grip: {x: 0.56, y: 1.44}
+    angle: -14.4142
+    flipTool: 1
+  - source: {fileID: 1622367285, guid: 6e20a3188fa812242a5d62e1e6d91a77, type: 3}
+    pose: {fileID: 1622367285, guid: fb3800b11669446188d7e96996b45b04, type: 3}
+    grip: {x: 0.56, y: 1.37}
+    angle: -13
+    flipTool: 1
+  - source: {fileID: -1446523440, guid: 6e20a3188fa812242a5d62e1e6d91a77, type: 3}
+    pose: {fileID: -1446523440, guid: fb3800b11669446188d7e96996b45b04, type: 3}
+    grip: {x: 0.6, y: 1.33}
+    angle: -11.5858
+    flipTool: 1
+  - source: {fileID: -635526325, guid: 6e20a3188fa812242a5d62e1e6d91a77, type: 3}
+    pose: {fileID: -635526325, guid: fb3800b11669446188d7e96996b45b04, type: 3}
+    grip: {x: 0.59, y: 1.35}
+    angle: -11
+    flipTool: 1
+  - source: {fileID: 908462593, guid: 6e20a3188fa812242a5d62e1e6d91a77, type: 3}
+    pose: {fileID: 908462593, guid: fb3800b11669446188d7e96996b45b04, type: 3}
+    grip: {x: 0.57, y: 1.36}
+    angle: -11.5858
+    flipTool: 1
+  - source: {fileID: 1849137627, guid: faf194c636660614886c0b802d6cfad8, type: 3}
+    pose: {fileID: 1849137627, guid: cae68a23acd045cdbac4eca95a50f03d, type: 3}
+    grip: {x: 0.57, y: 1.35}
+    angle: -13
+    flipTool: 1
+  - source: {fileID: -2014003633, guid: faf194c636660614886c0b802d6cfad8, type: 3}
+    pose: {fileID: -2014003633, guid: cae68a23acd045cdbac4eca95a50f03d, type: 3}
+    grip: {x: 0.561213, y: 1.405858}
+    angle: -17.2426
+    flipTool: 1
+  - source: {fileID: -1231879442, guid: faf194c636660614886c0b802d6cfad8, type: 3}
+    pose: {fileID: -1231879442, guid: cae68a23acd045cdbac4eca95a50f03d, type: 3}
+    grip: {x: 0.6, y: 1.3}
+    angle: -19
+    flipTool: 1
+  - source: {fileID: -2470585, guid: faf194c636660614886c0b802d6cfad8, type: 3}
+    pose: {fileID: -2470585, guid: cae68a23acd045cdbac4eca95a50f03d, type: 3}
+    grip: {x: 0.571213, y: 1.315858}
+    angle: -17.2426
+    flipTool: 1
+  - source: {fileID: 260909886, guid: faf194c636660614886c0b802d6cfad8, type: 3}
+    pose: {fileID: 260909886, guid: cae68a23acd045cdbac4eca95a50f03d, type: 3}
+    grip: {x: 0.58, y: 1.31}
+    angle: -13
+    flipTool: 1
+  - source: {fileID: -735199984, guid: faf194c636660614886c0b802d6cfad8, type: 3}
+    pose: {fileID: -735199984, guid: cae68a23acd045cdbac4eca95a50f03d, type: 3}
+    grip: {x: 0.578787, y: 1.284142}
+    angle: -8.7574
+    flipTool: 1
+  - source: {fileID: -1486272413, guid: faf194c636660614886c0b802d6cfad8, type: 3}
+    pose: {fileID: -1486272413, guid: cae68a23acd045cdbac4eca95a50f03d, type: 3}
+    grip: {x: 0.55, y: 1.33}
+    angle: -7
+    flipTool: 1
+  - source: {fileID: -500591419, guid: faf194c636660614886c0b802d6cfad8, type: 3}
+    pose: {fileID: -500591419, guid: cae68a23acd045cdbac4eca95a50f03d, type: 3}
+    grip: {x: 0.528787, y: 1.414142}
+    angle: -8.7574
+    flipTool: 1
+  - source: {fileID: -2083863718, guid: 48b00e470c61e674ba9abb6d1d0e496d, type: 3}
+    pose: {fileID: -2083863718, guid: 2d8c216caddf4520a5c1591f9c44c802, type: 3}
+    grip: {x: -0.42, y: 1.1}
+    angle: 13
+    flipTool: 0
+  - source: {fileID: -1038695050, guid: 48b00e470c61e674ba9abb6d1d0e496d, type: 3}
+    pose: {fileID: -1038695050, guid: 2d8c216caddf4520a5c1591f9c44c802, type: 3}
+    grip: {x: -0.46, y: 1.1}
+    angle: 14.4142
+    flipTool: 0
+  - source: {fileID: -529876394, guid: 48b00e470c61e674ba9abb6d1d0e496d, type: 3}
+    pose: {fileID: -529876394, guid: 2d8c216caddf4520a5c1591f9c44c802, type: 3}
+    grip: {x: -0.45, y: 1.1}
+    angle: 15
+    flipTool: 0
+  - source: {fileID: 1392286150, guid: 48b00e470c61e674ba9abb6d1d0e496d, type: 3}
+    pose: {fileID: 1392286150, guid: 2d8c216caddf4520a5c1591f9c44c802, type: 3}
+    grip: {x: -0.45, y: 1.12}
+    angle: 14.4142
+    flipTool: 0
+  - source: {fileID: -1059462082, guid: 48b00e470c61e674ba9abb6d1d0e496d, type: 3}
+    pose: {fileID: -1059462082, guid: 2d8c216caddf4520a5c1591f9c44c802, type: 3}
+    grip: {x: -0.45, y: 1.11}
+    angle: 13
+    flipTool: 0
+  - source: {fileID: 838851832, guid: 48b00e470c61e674ba9abb6d1d0e496d, type: 3}
+    pose: {fileID: 838851832, guid: 2d8c216caddf4520a5c1591f9c44c802, type: 3}
+    grip: {x: -0.45, y: 1.09}
+    angle: 11.5858
+    flipTool: 0
+  - source: {fileID: -1503375325, guid: 48b00e470c61e674ba9abb6d1d0e496d, type: 3}
+    pose: {fileID: -1503375325, guid: 2d8c216caddf4520a5c1591f9c44c802, type: 3}
+    grip: {x: -0.45, y: 1.1}
+    angle: 11
+    flipTool: 0
+  - source: {fileID: 779637468, guid: 48b00e470c61e674ba9abb6d1d0e496d, type: 3}
+    pose: {fileID: 779637468, guid: 2d8c216caddf4520a5c1591f9c44c802, type: 3}
+    grip: {x: -0.44, y: 1.11}
+    angle: 11.5858
+    flipTool: 0
+  - source: {fileID: -1665441526, guid: 27d6a680c6059574097ee912364d4688, type: 3}
+    pose: {fileID: -1665441526, guid: f04523bdf9c64ac4a5223af9e8ee8ca0, type: 3}
+    grip: {x: -0.36, y: 1.12}
+    angle: 13
+    flipTool: 0
+  - source: {fileID: -22037889, guid: 27d6a680c6059574097ee912364d4688, type: 3}
+    pose: {fileID: -22037889, guid: f04523bdf9c64ac4a5223af9e8ee8ca0, type: 3}
+    grip: {x: -0.441213, y: 1.075858}
+    angle: 17.2426
+    flipTool: 0
+  - source: {fileID: 1104919557, guid: 27d6a680c6059574097ee912364d4688, type: 3}
+    pose: {fileID: 1104919557, guid: f04523bdf9c64ac4a5223af9e8ee8ca0, type: 3}
+    grip: {x: -0.54, y: 1.04}
+    angle: 19
+    flipTool: 0
+  - source: {fileID: 136704561, guid: 27d6a680c6059574097ee912364d4688, type: 3}
+    pose: {fileID: 136704561, guid: f04523bdf9c64ac4a5223af9e8ee8ca0, type: 3}
+    grip: {x: -0.401213, y: 1.075858}
+    angle: 17.2426
+    flipTool: 0
+  - source: {fileID: -1795187094, guid: 27d6a680c6059574097ee912364d4688, type: 3}
+    pose: {fileID: -1795187094, guid: f04523bdf9c64ac4a5223af9e8ee8ca0, type: 3}
+    grip: {x: -0.35, y: 1.12}
+    angle: 13
+    flipTool: 0
+  - source: {fileID: -1093428052, guid: 27d6a680c6059574097ee912364d4688, type: 3}
+    pose: {fileID: -1093428052, guid: f04523bdf9c64ac4a5223af9e8ee8ca0, type: 3}
+    grip: {x: -0.388787, y: 1.104142}
+    angle: 8.7574
+    flipTool: 0
+  - source: {fileID: 1795231788, guid: 27d6a680c6059574097ee912364d4688, type: 3}
+    pose: {fileID: 1795231788, guid: f04523bdf9c64ac4a5223af9e8ee8ca0, type: 3}
+    grip: {x: -0.43, y: 1.08}
+    angle: 7
+    flipTool: 0
+  - source: {fileID: 593795464, guid: 27d6a680c6059574097ee912364d4688, type: 3}
+    pose: {fileID: 593795464, guid: f04523bdf9c64ac4a5223af9e8ee8ca0, type: 3}
+    grip: {x: -0.348787, y: 1.124142}
+    angle: 8.7574
+    flipTool: 0

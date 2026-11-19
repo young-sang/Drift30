@@ -25,6 +25,8 @@ claude.ai 대화(2026-10-27 ~ 11-02)에서 정리한 내용을 Claude Code 세�
 
 ## 현재 상태
 
+- Island의 붉은 리본 플레이어에 돌도끼·곡괭이 휴대 대기와 걷기를 연결했다. Play 모드에서 Ribbon Visual의 Player Tool Carry → Equipped Tool로 선택한다. 양쪽 도구의 방향별 프레임, 장착 전환, 1920×1080·1279×719 렌더와 콘솔 오류 0건을 확인했다.
+
 - 표류 정비공의 걷기 8프레임을 교체했다. 두 손과 두 부츠의 실루엣을 벌리고 소매·부츠 명암을 달리했다. 수정 시트와 반복 미리보기는 `docs/images/Drift30_Mechanic_WalkSheet_v2.png`, `docs/images/Drift30_Mechanic_WalkPreview_v2.png`다. Island에서 1920×1080과 1279×719 렌더링을 확인했다.
 
 - 새 표류 정비공의 오른쪽 측면 걷기 시험본을 만들었다. 투명 8프레임 시트는 `docs/images/Drift30_Mechanic_WalkSheet.png`, 10 FPS 반복 미리보기는 `docs/images/Drift30_Mechanic_WalkPreview.png`다. 두 반주기의 팔·다리 자세가 비슷해 좌우 교대가 약하다. Island의 Player에 Mechanic 프리팹을 시험 연결했다. 10 FPS 걷기, 왼쪽 반전, 위아래 이동 시 마지막 좌우 방향 유지, 정지 시 걷기 두 번째 프레임을 사용한다. Unity에서 8개 프레임과 0.8초 반복, 1920×1080·1279×719 렌더링을 확인했다.
@@ -177,6 +179,8 @@ claude.ai 대화(2026-10-27 ~ 11-02)에서 정리한 내용을 Claude Code 세�
   - 측정: D·W 걷기(`Locomotion` 1, Walk), 멈추면 Idle, 콘솔 0건. 캡처 `Unity/Temp/McpShots/char01_*.png`
 
 ## 다음 할 일 (순서대로)
+
+- ART-02 플레이 테스트에서 돌도끼·곡괭이의 몸 옆 휴대 자세와 좌우 전환을 검토한다.
 
 Island에서 수정한 정비공의 팔·다리 교대가 게임 크기에서도 읽히는지, 정지 전환이 자연스러운지 플레이 테스트한다.
 
