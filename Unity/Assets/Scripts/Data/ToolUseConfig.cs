@@ -22,7 +22,16 @@ public class ToolUseConfig : ScriptableObject
     [Tooltip("임시 휘두르기: 내려쳤을 때 도구를 앞으로 숙이는 각도 (도)")]
     [SerializeField] private float strikeAngle = -45f;
 
+    [Header("측면 휘두르기 클립 (ART-03, 0~1 = 클립 처음~끝)")]
+    [Tooltip("들어 올림이 끝나는 클립 위치. SideSwing_03(가장 높이 든 자세)까지: 0.48")]
+    [SerializeField] private float clipRaiseEnd = 0.48f;
+
+    [Tooltip("타격 순간의 클립 위치. 도끼날이 대상에 닿는 SideSwing_06: 0.78")]
+    [SerializeField] private float clipImpact = 0.78f;
+
     public float Reach => reach;
+    public float ClipRaiseEnd => clipRaiseEnd;
+    public float ClipImpact => clipImpact;
     public float RaiseSeconds => raiseSeconds;
     public float StrikeSeconds => strikeSeconds;
     public float RecoverSeconds => recoverSeconds;
@@ -35,5 +44,7 @@ public class ToolUseConfig : ScriptableObject
         raiseSeconds = Mathf.Max(0.01f, raiseSeconds);
         strikeSeconds = Mathf.Max(0.01f, strikeSeconds);
         recoverSeconds = Mathf.Max(0.01f, recoverSeconds);
+        clipRaiseEnd = Mathf.Clamp(clipRaiseEnd, 0.05f, 0.9f);
+        clipImpact = Mathf.Clamp(clipImpact, clipRaiseEnd + 0.01f, 0.99f);
     }
 }

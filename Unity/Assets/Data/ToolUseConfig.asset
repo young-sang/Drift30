@@ -18,3 +18,5 @@ MonoBehaviour:
   recoverSeconds: 0.15
   raiseAngle: 70
   strikeAngle: -45
+  clipRaiseEnd: 0.48
+  clipImpact: 0.78

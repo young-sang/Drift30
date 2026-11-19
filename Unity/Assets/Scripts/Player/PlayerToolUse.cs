@@ -95,27 +95,28 @@ public class PlayerToolUse : MonoBehaviour
         toolCarry.BeginSwing(directionalAnimation.IsFacingSide);
         SwingStarted?.Invoke(target);
 
-        // 들어 올림 → 내려침(끝 = 타격) → 들던 자세로 복귀
-        yield return Tween(0f, config.RaiseAngle, 0, config.RaiseSeconds);
-        yield return Tween(config.RaiseAngle, config.StrikeAngle, 1, config.StrikeSeconds);
+        // 들어 올림 → 내려침(끝 = 타격) → 들던 자세로 복귀.
+        // 클립 구간은 그림에서 도끼날이 대상에 닿는 프레임에 타격 시각이 오도록 설정에서 나눈다
+        yield return Tween(0f, config.RaiseAngle, 0f, config.ClipRaiseEnd, config.RaiseSeconds);
+        yield return Tween(config.RaiseAngle, config.StrikeAngle, config.ClipRaiseEnd, config.ClipImpact, config.StrikeSeconds);
         if (target != null)
         {
             Hit?.Invoke(target);
         }
-        yield return Tween(config.StrikeAngle, 0f, 2, config.RecoverSeconds);
+        yield return Tween(config.StrikeAngle, 0f, config.ClipImpact, 1f, config.RecoverSeconds);
 
         Finish();
     }
 
-    private IEnumerator Tween(float from, float to, int phase, float seconds)
+    private IEnumerator Tween(float from, float to, float clipFrom, float clipTo, float seconds)
     {
         for (float t = 0f; t < seconds; t += Time.deltaTime)
         {
             float progress = t / seconds;
-            toolCarry.SetSwingPose((phase + progress) / 3f, Mathf.Lerp(from, to, Mathf.SmoothStep(0f, 1f, progress)));
+            toolCarry.SetSwingPose(Mathf.Lerp(clipFrom, clipTo, progress), Mathf.Lerp(from, to, Mathf.SmoothStep(0f, 1f, progress)));
             yield return null;
         }
-        toolCarry.SetSwingPose((phase + 1) / 3f, to);
+        toolCarry.SetSwingPose(clipTo, to);
     }
 
     private void Finish()
