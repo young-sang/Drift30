@@ -223,6 +223,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CameraFacingSprite
   cameraConfig: {fileID: 11400000, guid: fde2d0cc95f721647b9005ccfc3c5a72, type: 2}
+--- !u!212 &305282806 stripped
+SpriteRenderer:
+  m_CorrespondingSourceObject: {fileID: 1559199589385296435, guid: 1d22d80f64231c24584de9ed4064a7b0, type: 3}
+  m_PrefabInstance: {fileID: 305282801}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &461946504
 GameObject:
   m_ObjectHideFlags: 0
@@ -563,6 +568,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CameraFacingSprite
   cameraConfig: {fileID: 11400000, guid: fde2d0cc95f721647b9005ccfc3c5a72, type: 2}
+--- !u!212 &585468219 stripped
+SpriteRenderer:
+  m_CorrespondingSourceObject: {fileID: 914146395270732402, guid: 36593776ab4d3f74dab65f33b3f6cebf, type: 3}
+  m_PrefabInstance: {fileID: 585468214}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &620415206
 GameObject:
   m_ObjectHideFlags: 0
@@ -899,6 +909,7 @@ GameObject:
   - component: {fileID: 1127099699}
   - component: {fileID: 1127099698}
   - component: {fileID: 1127099700}
+  - component: {fileID: 1127099701}
   m_Layer: 0
   m_Name: TreeBody
   m_TagString: Untagged
@@ -972,6 +983,26 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ChopHitAnimation
   choppable: {fileID: 1127099698}
   animator: {fileID: 585468215}
+--- !u!114 &1127099701
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1127099696}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a929d1a176a18c548aa325a7990d8e07, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ResourceNode
+  data: {fileID: 11400000, guid: d5a81309d2a16dc4f8ab4f74d6a38161, type: 2}
+  choppable: {fileID: 1127099698}
+  body: {fileID: 1127099699}
+  visualRoot: {fileID: 585468216}
+  visual: {fileID: 585468219}
+  cameraConfig: {fileID: 11400000, guid: fde2d0cc95f721647b9005ccfc3c5a72, type: 2}
+  itemMaterial: {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
+  dropParent: {fileID: 620415207}
 --- !u!1 &1450825910
 GameObject:
   m_ObjectHideFlags: 0
@@ -984,6 +1015,7 @@ GameObject:
   - component: {fileID: 1450825913}
   - component: {fileID: 1450825912}
   - component: {fileID: 1450825914}
+  - component: {fileID: 1450825915}
   m_Layer: 0
   m_Name: StonePileBody
   m_TagString: Untagged
@@ -1057,6 +1089,26 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ChopHitAnimation
   choppable: {fileID: 1450825912}
   animator: {fileID: 305282802}
+--- !u!114 &1450825915
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1450825910}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a929d1a176a18c548aa325a7990d8e07, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ResourceNode
+  data: {fileID: 11400000, guid: 9a35d7e9c47a7544a83c7afc7a26a101, type: 2}
+  choppable: {fileID: 1450825912}
+  body: {fileID: 1450825913}
+  visualRoot: {fileID: 305282803}
+  visual: {fileID: 305282806}
+  cameraConfig: {fileID: 11400000, guid: fde2d0cc95f721647b9005ccfc3c5a72, type: 2}
+  itemMaterial: {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
+  dropParent: {fileID: 620415207}
 --- !u!1 &1938075210
 GameObject:
   m_ObjectHideFlags: 0

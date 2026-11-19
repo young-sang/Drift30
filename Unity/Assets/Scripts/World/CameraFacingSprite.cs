@@ -8,6 +8,13 @@ public class CameraFacingSprite : MonoBehaviour
 {
     [SerializeField] private CameraConfig cameraConfig;
 
+    // 런타임에 만든 그림(떨어진 아이템 등)에 설정을 넘길 때 쓴다
+    public void SetConfig(CameraConfig config)
+    {
+        cameraConfig = config;
+        Apply();
+    }
+
     private void OnEnable()
     {
         Apply();

@@ -73,7 +73,8 @@ public class PlayerToolUse : MonoBehaviour
         for (int i = 0; i < count; i++)
         {
             Choppable candidate = nearby[i].GetComponentInParent<Choppable>();
-            if (candidate == null || candidate.RequiredTool != tool)
+            // 다 캔 대상(그루터기)은 Choppable이 꺼져 있어 고르지 않는다 (GAT-01)
+            if (candidate == null || !candidate.isActiveAndEnabled || candidate.RequiredTool != tool)
             {
                 continue;
             }
