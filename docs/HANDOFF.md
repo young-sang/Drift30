@@ -151,6 +151,17 @@ claude.ai 대화(2026-10-27 ~ 11-02)에서 정리한 내용을 Claude Code 세�
   - 측정: 바다 쪽으로 걸으면 해안에서 멈춤, 옛 연못 자리를 지나감, E·Tab·F4 무반응, 콘솔 0건. 캡처 `Unity/Temp/McpShots/sys02_1920x1080.png`·`sys02_1279x719.png`·`sys02_shore.png`(타일 줄 없음)
   - 작업 폴더에 내가 만들지 않은 새 그림이 있다(`Art/Sprites/Player/Castaway_Idle_ThreeQuarter.png`, `docs/images/Drift30_*`). 건드리지 않고 커밋에서 뺐다
 
+- 2026-11-19 SYS-03 2.5D 맵 전환 (2026-11-19 플레이 테스트 통과, main 병합)
+  - 사용자 결정: 3D 땅 위에 2D 그림을 올리는 2.5D. 평평한 땅 + 텍스처, 카메라 각도 고정, 테스트 섬 땅 50칸, 바닥 풀·흙·마른 풀, 캐릭터 `DeckhandPuppet`, 해안선은 칸 모양, 발밑 흐린 그림자. GAME_SPEC 1·3장과 CLAUDE.md를 2.5D로 고침(사용자 지시)
+  - 렌더러: `Settings/UniversalRP_Renderer.asset`(3D Universal Renderer)이 기본. `Renderer2D` 삭제. 땅·그림은 모두 Unlit, 조명 오브젝트 없음
+  - 섬: `Data/TestIslandMap.asset`(`IslandMap`, 글자 격자 `~ g d y`) → `Island`의 `IslandGround`(ExecuteAlways)가 켜질 때 땅 메시·가중치 텍스처·바다 면·해안 BoxCollider 38개를 만든다(씬에 저장 안 함, 우클릭 **Rebuild**). 셰이더 `Shaders/IslandGround.shader`(월드 4칸 반복, 칸당 1픽셀 쌍선형 섞기)
+  - 선원: `Player`(Rigidbody·Capsule, Y·회전 고정) + `PlayerMover`(X·Z 4칸/초) + `PlayerPuppetVisual`(정면·측면·후면, 왼쪽은 측면 뒤집기, `Locomotion` 0/1, `Puppet` 묶음을 카메라 기울기 50°만큼 기울임, 배율 1.32 = 키 약 1.2칸, 발 높이 0.26) + `Shadow`(코드로 만든 타원 PNG, 0.8×0.4칸, 40%)
+  - 카메라: `CameraConfig`(기울기 50·화각 30·가로 12칸), `CameraFollow`가 화면 비율로 거리를 구해 바로 따라감. `CameraSizer` 삭제
+  - ⚠️ `DarkTerrain` 텍스처가 이음새 없는 그림이 아니라 4칸마다 이음선이 보였다 → 쓰는 3장(`DarkGrass`·`SandySoil`·`DryGrass`)을 거울 반복(Mirror)으로 임시 처리. 대칭 무늬가 남으니 이음새 없는 텍스처로 다시 만들 것
+  - ⚠️ 2D 그림 재질은 `Sprites-Default`(내장)를 써야 3D 렌더러에서 그려진다. URP 2D `Sprite-Unlit-Default`는 안 보였다
+  - ⚠️ 퍼펫 얼굴·머리 모양이 다른 게임의 유명 캐릭터와 매우 닮았다. 공개 과제라면 독창적인 모습으로 다시 그리는 것을 권함
+  - 측정: A로 왼쪽 해안에서 막힘·옆모습 뒤집기, W 후면·S 정면, 멈추면 대기(`Locomotion` 0), 카메라 추적, 콘솔 0건, Missing Script 0. 캡처 `Unity/Temp/McpShots/sys03_*.png`(1920×1080·1279×719 렌더)
+
 ## 다음 할 일 (순서대로)
 
 신규 지형 제작 시 확정 시트와 DarkTerrain 에셋을 사용한다. 2.5D 씬 적용 시 반복 경계와 지형 전환을 확인한다.
@@ -170,8 +181,9 @@ claude.ai 대화(2026-10-27 ~ 11-02)에서 정리한 내용을 Claude Code 세�
 13. ~~ART-01 아트 교체~~ 완료 (2026-11-10 main 병합, 회고 `specs/ART-01-art-redesign/retro.md`). 쓰지 않게 된 Kenney 에셋(`Art/Kenney`, `Art/Tiles/TinyBattle`·`TinyTown`, 바닥 데이터 타일맵이 아직 참조)은 남아 있음 — 삭제는 사용자에게 먼저 묻기
 14. ~~SYS-01 끝없는 생존 전환~~ 완료 (2026-11-19 main 병합, 회고 `specs/SYS-01-endless-survival/retro.md`)
 15. ~~SYS-02 맵과 이동만 남기기~~ 완료 (2026-11-19 main 병합, 회고 `specs/SYS-02-core-reset/retro.md`)
-16. **다음 단계 기획** (다음) — 맵과 이동 위에 기능을 하나씩 다시 기획해 쌓는다(예전 코드는 태그 `archive/full-v1`)
-17. 뒤로 미룸: 010 난이도 · 011 재난 · 012 사운드·밸런스·빌드 (근거 GAME_SPEC 6~7장, 백로그 AI_STRATEGY 6장)
+16. ~~SYS-03 2.5D 맵 전환~~ 완료 (2026-11-19 main 병합, 회고 `specs/SYS-03-2p5d-map/retro.md`)
+17. **다음 단계 기획** (다음) — 실제 섬 설계, 이음새 없는 바닥 텍스처, 기능 다시 쌓기(예전 코드는 태그 `archive/full-v1`)
+18. 뒤로 미룸: 010 난이도 · 011 재난 · 012 사운드·밸런스·빌드 (근거 GAME_SPEC 6~7장, 백로그 AI_STRATEGY 6장)
 
 ## 새 세션 첫 메시지 예시
 
