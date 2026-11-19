@@ -25,6 +25,7 @@ claude.ai 대화(2026-10-27 ~ 11-02)에서 정리한 내용을 Claude Code 세�
 
 ## 현재 상태
 
+- 2026-11-19 결정: 앞으로 ChatGPT로 제작하는 시각 게임 에셋은 `docs/images/Drift30_Castaway_Concepts.png`를 기본 아트 레퍼런스로 사용한다. 제작 규칙은 `AGENTS.md`의 "ChatGPT 게임 에셋 아트 기준"에 기록했다.
 - 문서 준비 완료: `CLAUDE.md`, `docs/GAME_SPEC.md`, `docs/AI_STRATEGY.md`, `docs/ASSET_RESEARCH.md`, `.gitignore`
 - 2026-11-02 완료: `git init -b main`(커밋 전), Python 3.12.10·uv 0.12.19 확인, Spec Kit CLI 1.2.6 설치 후 `specify init --here --integration claude --script ps` 실행 (`.claude/skills/speckit-*`, `.specify/` 생성)
   - Spec Kit 최신 버전은 `--ai` 대신 `--integration`을 쓰고, 명령 이름이 `/speckit.constitution`이 아니라 `/speckit-constitution`(하이픈)이다.
