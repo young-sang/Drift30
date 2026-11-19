@@ -11,9 +11,6 @@ public class SurvivalConfig : ScriptableObject
     [Tooltip("하루 길이 (초). GAME_SPEC 5-1: 480")]
     [SerializeField] private float dayLengthSeconds = 480f;
 
-    [Tooltip("버틸 날 수. 이 날의 밤이 끝나면 결말이 난다. GAME_SPEC 5-1: 30")]
-    [SerializeField] private int survivalDays = 30;
-
     [Tooltip("새벽이 끝나는 시각 (하루 안 초). GAME_SPEC 5-5: 40")]
     [SerializeField] private float dawnEndSeconds = 40f;
 
@@ -96,7 +93,6 @@ public class SurvivalConfig : ScriptableObject
     [SerializeField] private float[] debugTimeScales = { 1f, 5f, 20f };
 
     public float DayLengthSeconds => dayLengthSeconds;
-    public int SurvivalDays => survivalDays;
     public float DawnEndSeconds => dawnEndSeconds;
     public float DayEndSeconds => dayEndSeconds;
     public float DuskEndSeconds => duskEndSeconds;
@@ -127,7 +123,6 @@ public class SurvivalConfig : ScriptableObject
     private void OnValidate()
     {
         dayLengthSeconds = Mathf.Max(1f, dayLengthSeconds);
-        survivalDays = Mathf.Max(1, survivalDays);
         // 경계는 새벽 끝 ≤ 낮 끝 ≤ 해질녘 끝 ≤ 하루 순서여야 시간대가 꼬이지 않는다
         dawnEndSeconds = Mathf.Clamp(dawnEndSeconds, 0f, dayLengthSeconds);
         dayEndSeconds = Mathf.Clamp(dayEndSeconds, dawnEndSeconds, dayLengthSeconds);

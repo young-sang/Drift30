@@ -46,7 +46,7 @@ public class ItemData : ScriptableObject
     [Tooltip("차지하는 칸 (가로, 세로)")]
     [SerializeField] private Vector2Int footprint = Vector2Int.one;
 
-    [Tooltip("켜면 차지하는 칸이 모두 해변(모래)일 때만 놓인다. 구조 봉화 (GAME_SPEC 5-3)")]
+    [Tooltip("켜면 차지하는 칸이 모두 해변(모래)일 때만 놓인다. 지금은 쓰는 아이템이 없다 (봉화는 SYS-01에서 뺌)")]
     [SerializeField] private bool requiresBeach;
 
     [Header("들고 다니는 빛 (횃불, GAME_SPEC 5-3). 0이면 빛을 내지 않는다")]

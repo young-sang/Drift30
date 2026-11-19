@@ -3,7 +3,7 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
-// 섬 화면 위 시작 화면: "표류 30일", [새로 시작] [이어하기] (세부 기획서 009 Q2).
+// 섬 화면 위 시작 화면: "표류", [새로 시작] [이어하기] (세부 기획서 009 Q2).
 // 떠 있는 동안 시간을 멈추고 조작을 끈다. 저장이 없으면 [이어하기]는 흐리고 눌리지 않는다.
 // 게임 오버 창에서 고른 시작 방식(StartRequest)이 있으면 화면 없이 바로 시작한다.
 public class TitleScreen : MonoBehaviour

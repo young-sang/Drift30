@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 // 새벽마다 게임 상태를 모아 파일로 저장하고, 이어하기 때 각 컴포넌트에 되돌린다 (GAME_SPEC 3장·5-5, 세부 기획서 009 Q3).
-// 1일째 새벽(시작 직후)은 저장하지 않는다. 결말이 나면 EndingController가 DeleteSave를 부른다.
+// 1일째 새벽(시작 직후)은 저장하지 않는다. 결말이 없으므로 저장은 지우지 않고 새벽마다 덮어쓴다 (세부 기획서 SYS-01).
 public class GameSaver : MonoBehaviour
 {
     [SerializeField] private SaveConfig config;
@@ -53,11 +53,6 @@ public class GameSaver : MonoBehaviour
     {
         SaveFile.Write(config.FileName, Capture());
         Saved?.Invoke();
-    }
-
-    public void DeleteSave()
-    {
-        SaveFile.Delete(config.FileName);
     }
 
     public bool Load()

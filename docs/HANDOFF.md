@@ -129,7 +129,12 @@ claude.ai 대화(2026-10-27 ~ 11-02)에서 정리한 내용을 Claude Code 세�
 - 2026-11-19 목표를 '끝없이 오래 버티기'로 바꿈 (사용자 결정, GAME_SPEC은 사용자 지시로 AI가 반영)
   - 30일 결말(구조·표류)과 구조 봉화를 뺌, 기록(최고 날수 등)은 두지 않음, 게임 오버 화면의 '버틴 일수'도 뺌, 제목 「표류」
   - 다시 생기지 않는 큰 나무·돌무더기 문제는 맵 생성 단계에서 다시 정함
-  - 코드는 아직 그대로(`EndingController`·`RescueCutscene`·`EndingUI`·`RescueBeacon`·`TimeManager` 30일 판정·`TitleScreen`·`GameSaver`, `Item_RescueBeacon` 에셋)
+  - 코드 반영은 SYS-01(아래)
+- 2026-11-19 SYS-01 끝없는 생존 전환 (2026-11-19 플레이 테스트 통과, main 병합)
+  - 세부 기획서 `docs/design/SYS-01-endless-survival.md` 확정(Q1 봉화·결말 파일 삭제, Q2 `survivalDays` 삭제, Q3 게임 오버는 제목·버튼만). 구현 중 시작 화면 부제도 없앰
+  - `TimeManager`는 날짜 한도 없음(`FinalNightEnded`·`IsFinished` 제거). 삭제: `EndingController`·`RescueCutscene`·`EndingUI`·`RescueBeacon` 스크립트, 봉화 아이템·제작법·프리팹·그림 4장, 씬의 `HUD/Ending`·`RescueShip`·게임 오버 날수 글자·시작 부제. `GameSaver.DeleteSave`·`GameOverController.ReturnToTitle`도 쓰는 곳이 없어 지움. `Crafter.recipes` 10개
+  - `ItemData.requiresBeach`·`Beach` 타일맵은 남겨 둠(쓰는 아이템 없음). 제작 횟수는 저장 형식 때문에 남겨 둠
+  - 측정: 32일째까지 흘려 결말 없음·새벽 저장 31회, 게임 오버 창(제목·버튼 2개) → [마지막 새벽부터]로 32일째 새벽 복귀, 봉화가 든 예전 저장은 봉화만 빠지고 불러옴, 콘솔 0건. 캡처 `Unity/Temp/McpShots/sys01_title.png`·`sys01_gameover.png`. 측정용 저장 파일은 지웠다(⚠️ 에디터 저장 파일을 덮어썼으므로 이전 플레이 저장은 남아 있지 않음)
 - MCP for Unity Git URL: `https://github.com/CoplayDev/unity-mcp.git?path=/MCPForUnity#main` (버전 고정 시 `#v태그`). 설정은 Window → MCP for Unity → Configure All Detected Clients
 
 ## 다음 할 일 (순서대로)
@@ -147,8 +152,8 @@ claude.ai 대화(2026-10-27 ~ 11-02)에서 정리한 내용을 Claude Code 세�
 11. ~~008 낮/밤·체온·쉬기~~ 완료 (2026-11-08 main 병합, 회고 `specs/008-day-night/retro.md`)
 12. ~~009 구조 봉화·엔딩·저장~~ 완료 (2026-11-09 main 병합, 회고 `specs/009-ending-save/retro.md`). 이것으로 기본 게임(001~009) 완성
 13. ~~ART-01 아트 교체~~ 완료 (2026-11-10 main 병합, 회고 `specs/ART-01-art-redesign/retro.md`). 쓰지 않게 된 Kenney 에셋(`Art/Kenney`, `Art/Tiles/TinyBattle`·`TinyTown`, 바닥 데이터 타일맵이 아직 참조)은 남아 있음 — 삭제는 사용자에게 먼저 묻기
-14. **끝없는 생존 전환** (다음) — 30일 결말·구조 봉화를 코드에서 빼는 세부 기획서 초안부터
-15. 그다음 기본 다듬기(한 판 통째로 플레이해 보고 밸런스·손맛·알기 쉬움). 맵 생성·콘텐츠 확장은 그 뒤에 작게
+14. ~~SYS-01 끝없는 생존 전환~~ 완료 (2026-11-19 main 병합, 회고 `specs/SYS-01-endless-survival/retro.md`)
+15. **기본 다듬기** (다음)(한 판 통째로 플레이해 보고 밸런스·손맛·알기 쉬움). 맵 생성·콘텐츠 확장은 그 뒤에 작게
 16. 뒤로 미룸: 010 난이도 · 011 재난 · 012 사운드·밸런스·빌드 (근거 GAME_SPEC 6~7장, 백로그 AI_STRATEGY 6장)
 
 ## 새 세션 첫 메시지 예시

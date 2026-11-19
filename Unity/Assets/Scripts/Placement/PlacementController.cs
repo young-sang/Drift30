@@ -122,7 +122,7 @@ public class PlacementController : MonoBehaviour
         return CanPlace(origin, footprint, false);
     }
 
-    // 구조 봉화처럼 해변에만 놓는 설치물은 모든 칸이 모래여야 한다 (GAME_SPEC 5-3)
+    // 해변에만 놓는 설치물(requiresBeach)은 모든 칸이 모래여야 한다. 지금은 쓰는 아이템이 없다
     public bool CanPlace(Vector2Int origin, Vector2Int footprint, bool requiresBeach)
     {
         for (int x = 0; x < footprint.x; x++)

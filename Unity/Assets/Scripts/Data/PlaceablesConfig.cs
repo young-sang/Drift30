@@ -33,12 +33,6 @@ public class PlaceablesConfig : ScriptableObject
 
     [SerializeField] private int rainMaxCharges = 2;
 
-    [Header("구조 봉화 (세부 기획서 009)")]
-    [Tooltip("빛이 닿는 반경 (칸). 세부 기획서 009: 5 — 모닥불·횃불보다 크게")]
-    [SerializeField] private float beaconLightRadius = 5f;
-
-    [SerializeField] private string beaconText = "구조 봉화";
-
     [Header("문구")]
     [SerializeField] private string fuelAddedFormat = "+{0}초";
     [SerializeField] private string fuelFullText = "더 넣을 수 없다";
@@ -65,8 +59,6 @@ public class PlaceablesConfig : ScriptableObject
     public string CampfireTimeFormat => campfireTimeFormat;
     public string CampfireOutText => campfireOutText;
     public string RainAmountFormat => rainAmountFormat;
-    public float BeaconLightRadius => beaconLightRadius;
-    public string BeaconText => beaconText;
 
     private void OnValidate()
     {
@@ -77,6 +69,5 @@ public class PlaceablesConfig : ScriptableObject
         campfireRadius = Mathf.Max(0.5f, campfireRadius);
         rainSecondsPerCharge = Mathf.Max(1f, rainSecondsPerCharge);
         rainMaxCharges = Mathf.Max(1, rainMaxCharges);
-        beaconLightRadius = Mathf.Max(0.5f, beaconLightRadius);
     }
 }
