@@ -6,13 +6,13 @@
 
 ## Phase 1: 스크립트
 
-- [ ] T001 `TimeManager` 마지막 날 분기·`FinalNightEnded`·`IsFinished` 제거, `SurvivalConfig.survivalDays` 제거
-- [ ] T002 `TimeScaleIndicatorUI` 결말 구독 제거, `GameOverUI` 날수 줄 제거, `PlaceablesConfig` 봉화 값 제거, 주석 정리
-- [ ] T003 스크립트 삭제: `EndingController`, `RescueCutscene`, `EndingUI`, `RescueBeacon`
+- [x] T001 `TimeManager` 마지막 날 분기·`FinalNightEnded`·`IsFinished` 제거, `SurvivalConfig.survivalDays` 제거
+- [x] T002 `TimeScaleIndicatorUI` 결말 구독 제거, `GameOverUI` 날수 줄 제거, `PlaceablesConfig` 봉화 값 제거, 주석 정리
+- [x] T003 스크립트 삭제: `EndingController`, `RescueCutscene`, `EndingUI`, `RescueBeacon`
 
 ## Phase 2: 에셋
 
-- [ ] T004 `SaveConfig.items`에서 봉화 빼기, 에셋 삭제: `Item_RescueBeacon`, `Recipe_11_RescueBeacon`, `Prefabs/Placeables/RescueBeacon`, 그림 `RescueBeacon_A/B`·`RescueShip`·`Icon_RescueBeacon`
+- [x] T004 `SaveConfig.items`에서 봉화 빼기, 에셋 삭제: `Item_RescueBeacon`, `Recipe_11_RescueBeacon`, `Prefabs/Placeables/RescueBeacon`, 그림 `RescueBeacon_A/B`·`RescueShip`·`Icon_RescueBeacon`
 
 ## Phase 3: Unity (MCP 연결 필요)
 

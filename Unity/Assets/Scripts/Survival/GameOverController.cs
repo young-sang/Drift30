@@ -57,12 +57,6 @@ public class GameOverController : MonoBehaviour
         Reload(StartMode.NewGame);
     }
 
-    // 결말 화면의 [처음으로]처럼 시작 화면부터 다시 보일 때
-    public void ReturnToTitle()
-    {
-        Reload(StartMode.ShowTitle);
-    }
-
     private static void Reload(StartMode mode)
     {
         // 씬을 다시 불러와도 timeScale은 남으므로 먼저 되돌린다. 디버그 배속도 1x로 돌아간다.
