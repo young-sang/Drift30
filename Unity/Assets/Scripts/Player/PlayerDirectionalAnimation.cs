@@ -43,19 +43,38 @@ public sealed class PlayerDirectionalAnimation : MonoBehaviour
     }
 
     // 줍기처럼 한 번만 재생하는 동작을 이동 애니메이션 대신 보여 준다 (INV-01 줍기).
-    // 정면 동작만 있어 정면을 보게 한다. 끝나면 EndOverride로 이동 애니메이션으로 돌아온다
-    public void PlayOverride(int stateHash)
+    // 지금 보는 방향(정면·후면·옆)의 상태를 고른다. 옆은 지금 뒤집힘(왼쪽)을 그대로 쓴다.
+    // 끝나면 EndOverride로 이동 애니메이션으로 돌아온다
+    public void PlayOverride(int front, int back, int side)
     {
         overriding = true;
-        facing = Facing.Front;
-        spriteRenderer.flipX = false;
         animator.speed = 1f;
-        animator.Play(stateHash, 0, 0f);
+        animator.Play(ByFacing(front, back, side), 0, 0f);
+    }
+
+    // 휘두르기처럼 진행도를 로직이 정하는 동작은 재생하지 않고 그 시점 자세로 멈춰 보여 준다 (ACT-01)
+    public void HoldOverride(int front, int back, int side, float normalizedTime)
+    {
+        overriding = true;
+        animator.speed = 0f;
+        animator.Play(ByFacing(front, back, side), 0, Mathf.Clamp01(normalizedTime));
+        animator.Update(0f);
+    }
+
+    private int ByFacing(int front, int back, int side)
+    {
+        return facing switch
+        {
+            Facing.Back => back,
+            Facing.Side => side,
+            _ => front
+        };
     }
 
     public void EndOverride()
     {
         overriding = false;
+        animator.speed = 1f;
         // 다음 Update에서 지금 상태(대기·걷기)를 처음부터 다시 틀게 한다
         activeState = 0;
     }

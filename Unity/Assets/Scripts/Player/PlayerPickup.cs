@@ -4,10 +4,12 @@ using UnityEngine;
 
 // 손이 닿는 거리의 떨어진 아이템 중 가장 가까운 것 하나를 주워 인벤토리에 넣는다 (세부 기획서 INV-01).
 // 입력은 PlayerToolUse가 받는다: 스페이스는 줍기가 먼저이고, 주울 것이 없을 때만 휘두른다.
-// 줍는 동작(정면 8프레임)을 틀고, 가장 낮게 숙인 순간 아이템이 들어간다. 줍는 동안은 움직이지 않는다.
+// 보고 있는 방향의 줍는 동작(정면·후면·옆 각 8프레임)을 틀고, 가장 낮게 숙인 순간 아이템이 들어간다. 줍는 동안은 움직이지 않는다.
 public class PlayerPickup : MonoBehaviour
 {
     private static readonly int FrontPickupState = Animator.StringToHash("Base Layer.FrontPickup");
+    private static readonly int BackPickupState = Animator.StringToHash("Base Layer.BackPickup");
+    private static readonly int SidePickupState = Animator.StringToHash("Base Layer.SidePickup");
 
     [SerializeField] private InventoryConfig config;
     [SerializeField] private Inventory inventory;
@@ -47,7 +49,7 @@ public class PlayerPickup : MonoBehaviour
     {
         IsPicking = true;
         mover.enabled = false;
-        directionalAnimation.PlayOverride(FrontPickupState);
+        directionalAnimation.PlayOverride(FrontPickupState, BackPickupState, SidePickupState);
 
         yield return new WaitForSeconds(config.PickupGrabSeconds);
         // 그사이 다른 경로로 사라졌을 수 있다
