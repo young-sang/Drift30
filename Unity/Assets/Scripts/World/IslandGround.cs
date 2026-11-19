@@ -52,12 +52,14 @@ public class IslandGround : MonoBehaviour
 
     private void Clear()
     {
-        Transform old = transform.Find(GeneratedName);
-        while (old != null)
+        // 끄는 도중에는 부모를 바꿀 수 없으므로 떼지 않고 그 자리에서 지운다
+        for (int i = transform.childCount - 1; i >= 0; i--)
         {
-            old.SetParent(null);
-            DestroySafe(old.gameObject);
-            old = transform.Find(GeneratedName);
+            Transform child = transform.GetChild(i);
+            if (child.name == GeneratedName)
+            {
+                DestroySafe(child.gameObject);
+            }
         }
     }
 

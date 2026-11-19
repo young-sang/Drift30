@@ -6,19 +6,19 @@
 
 ## Phase 1: 렌더러·지도
 
-- [ ] T001 Universal Renderer 에셋 만들고 URP 에셋 기본 렌더러로 지정
-- [ ] T002 `IslandMap` SO, `IslandGround`, 셰이더 `Drift30/IslandGround`, 에셋 `Data/TestIslandMap`
+- [x] T001 Universal Renderer 에셋 만들고 URP 에셋 기본 렌더러로 지정
+- [x] T002 `IslandMap` SO, `IslandGround`, 셰이더 `Drift30/IslandGround`, 에셋 `Data/TestIslandMap`
 
 ## Phase 2: 플레이어·카메라
 
-- [ ] T003 `PlayerMover` 3D, `PlayerPuppetVisual`, 그림자 그림, `CameraConfig`·`CameraFollow` 원근
+- [x] T003 `PlayerMover` 3D, `PlayerPuppetVisual`, 그림자 그림, `CameraConfig`·`CameraFollow` 원근
 
 ## Phase 3: 씬·정리
 
-- [ ] T004 씬 재구성(`Island`, `Player`, 카메라), 예전 오브젝트 삭제
-- [ ] T005 예전 파일 삭제(Q1), `CameraSizer`·`PlayerWalkVisual` 삭제
+- [x] T004 씬 재구성(`Island`, `Player`, 카메라), 예전 오브젝트 삭제
+- [x] T005 예전 파일 삭제(Q1), `CameraSizer`·`PlayerWalkVisual` 삭제
 
 ## Phase 4: 확인
 
-- [ ] T006 컴파일·콘솔 0건, 이동·방향·충돌·카메라 측정, 1920×1080·홀수 창 캡처
-- [ ] T007 HANDOFF 갱신, 플레이 테스트 절차, 커밋
+- [x] T006 컴파일·콘솔 0건, 이동·방향·충돌·카메라 측정, 1920×1080·홀수 창 캡처
+- [x] T007 HANDOFF 갱신, 플레이 테스트 절차, 커밋
