@@ -659,6 +659,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerToolCarry
   equippedTool: 0
   poses: {fileID: 11400000, guid: 24b3ec3edccd3684e9f089ac0bcf30b3, type: 2}
+  swingPoses: {fileID: 11400000, guid: 81523f58ff0285d4c8b8332ebba0d481, type: 2}
+  swingAnimator: {fileID: 2132008612}
   animatedBody: {fileID: 817477674}
   carryBody: {fileID: 2132008611}
   toolRenderer: {fileID: 461946506}
@@ -1087,6 +1089,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2132008610}
   - component: {fileID: 2132008611}
+  - component: {fileID: 2132008612}
   m_Layer: 0
   m_Name: Carrying Body
   m_TagString: Untagged
@@ -1169,6 +1172,28 @@ SpriteRenderer:
   m_WasSpriteAssigned: 0
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!95 &2132008612
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2132008609}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 35945572800954b4684b134ea7352a03, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage:
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

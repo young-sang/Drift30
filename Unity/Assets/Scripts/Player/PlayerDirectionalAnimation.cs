@@ -19,6 +19,8 @@ public sealed class PlayerDirectionalAnimation : MonoBehaviour
     private int activeState;
     private bool wasMoving;
 
+    public bool IsFacingSide => facing == Facing.Side;
+
     private enum Facing
     {
         Front,

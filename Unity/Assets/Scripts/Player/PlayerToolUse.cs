@@ -92,33 +92,35 @@ public class PlayerToolUse : MonoBehaviour
         IsSwinging = true;
         mover.enabled = false;
         directionalAnimation.Face(target.transform.position - transform.position);
+        toolCarry.BeginSwing(directionalAnimation.IsFacingSide);
         SwingStarted?.Invoke(target);
 
         // 들어 올림 → 내려침(끝 = 타격) → 들던 자세로 복귀
-        yield return Tween(0f, config.RaiseAngle, config.RaiseSeconds);
-        yield return Tween(config.RaiseAngle, config.StrikeAngle, config.StrikeSeconds);
+        yield return Tween(0f, config.RaiseAngle, 0, config.RaiseSeconds);
+        yield return Tween(config.RaiseAngle, config.StrikeAngle, 1, config.StrikeSeconds);
         if (target != null)
         {
             Hit?.Invoke(target);
         }
-        yield return Tween(config.StrikeAngle, 0f, config.RecoverSeconds);
+        yield return Tween(config.StrikeAngle, 0f, 2, config.RecoverSeconds);
 
         Finish();
     }
 
-    private IEnumerator Tween(float from, float to, float seconds)
+    private IEnumerator Tween(float from, float to, int phase, float seconds)
     {
         for (float t = 0f; t < seconds; t += Time.deltaTime)
         {
-            toolCarry.SwingAngle = Mathf.Lerp(from, to, Mathf.SmoothStep(0f, 1f, t / seconds));
+            float progress = t / seconds;
+            toolCarry.SetSwingPose((phase + progress) / 3f, Mathf.Lerp(from, to, Mathf.SmoothStep(0f, 1f, progress)));
             yield return null;
         }
-        toolCarry.SwingAngle = to;
+        toolCarry.SetSwingPose((phase + 1) / 3f, to);
     }
 
     private void Finish()
     {
-        toolCarry.SwingAngle = 0f;
+        toolCarry.EndSwing();
         mover.enabled = true;
         IsSwinging = false;
         SwingEnded?.Invoke();
