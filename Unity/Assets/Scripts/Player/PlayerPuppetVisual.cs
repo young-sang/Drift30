@@ -1,7 +1,7 @@
 using UnityEngine;
 
 // 이동 속도를 보고 선원 퍼펫(정면·측면·후면) 중 하나를 켜고 대기·걷기를 고른다 (세부 기획서 SYS-03).
-// 왼쪽은 측면 퍼펫을 X축으로 뒤집는다. 옆·뒷모습 퍼펫이 없으면 정면으로 대신한다(정면만 먼저 만든 캐릭터용).
+// 왼쪽은 측면 퍼펫을 X축으로 뒤집는다. 해당 방향의 퍼펫이 없으면 정면이나 측면으로 대신한다.
 // 2D 그림이 납작해 보이지 않게 카메라 기울기만큼 기울여 세운다.
 public class PlayerPuppetVisual : MonoBehaviour
 {
@@ -39,11 +39,15 @@ public class PlayerPuppetVisual : MonoBehaviour
         bool moving = new Vector2(velocity.x, velocity.z).magnitude > config.IdleSpeed;
         if (moving)
         {
+            if (velocity.x != 0f)
+            {
+                faceLeft = velocity.x < 0f;
+            }
+
             // 대각선은 가로·세로 중 큰 쪽으로 정한다. 같으면 옆모습이 걷는 방향을 더 잘 보여 준다
             if (Mathf.Abs(velocity.x) >= Mathf.Abs(velocity.z))
             {
                 facing = Facing.Side;
-                faceLeft = velocity.x < 0f;
             }
             else
             {
@@ -51,7 +55,7 @@ public class PlayerPuppetVisual : MonoBehaviour
             }
         }
 
-        Animator shown = front;
+        Animator shown = front != null ? front : side;
         if (facing == Facing.Side && side != null)
         {
             shown = side;
