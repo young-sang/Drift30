@@ -143,13 +143,14 @@ public class DayClockUI : MonoBehaviour
     private void HighlightPhase(TimeManager.Phase phase)
     {
         TimeConfig config = timeManager.Config;
-        var (label, color) = phase switch
+        // 글자는 다른 안내 문구처럼 TimeConfig에 둔다
+        string label = config.PhaseLabel(phase);
+        Color color = phase switch
         {
-            TimeManager.Phase.Dawn => ("새벽", config.DawnColor),
-            TimeManager.Phase.Day => ("아침", config.DayColor),
-            TimeManager.Phase.Dusk => ("저녁", config.DuskColor),
-            TimeManager.Phase.Night => ("밤", config.NightSegmentColor),
-            _ => (string.Empty, Ivory)
+            TimeManager.Phase.Dawn => config.DawnColor,
+            TimeManager.Phase.Day => config.DayColor,
+            TimeManager.Phase.Dusk => config.DuskColor,
+            _ => config.NightSegmentColor
         };
         Color highlight = Color.Lerp(color, Ivory, 0.4f);
         if (phaseLabel != null)

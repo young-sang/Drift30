@@ -37,6 +37,12 @@ public class TimeConfig : ScriptableObject
     [SerializeField] private Color duskColor = new Color(0.9f, 0.45f, 0.25f);
     [SerializeField] private Color nightSegmentColor = new Color(0.2f, 0.25f, 0.5f);
 
+    [Header("시계 아래 시간대 글자")]
+    [SerializeField] private string dawnLabel = "새벽";
+    [SerializeField] private string dayLabel = "아침";
+    [SerializeField] private string duskLabel = "저녁";
+    [SerializeField] private string nightLabel = "밤";
+
     [Header("알림")]
     [Tooltip("{0}: 날짜")]
     [SerializeField] private string dayFormat = "{0}일째";
@@ -60,6 +66,22 @@ public class TimeConfig : ScriptableObject
     public Color DuskColor => duskColor;
     public Color NightSegmentColor => nightSegmentColor;
     public string DayFormat => dayFormat;
+
+    public string PhaseLabel(TimeManager.Phase phase)
+    {
+        switch (phase)
+        {
+            case TimeManager.Phase.Dawn:
+                return dawnLabel;
+            case TimeManager.Phase.Day:
+                return dayLabel;
+            case TimeManager.Phase.Dusk:
+                return duskLabel;
+            default:
+                return nightLabel;
+        }
+    }
+
     public string DuskMessage => duskMessage;
     public string FellFormat => fellFormat;
     public float BannerSeconds => bannerSeconds;
