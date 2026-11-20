@@ -3742,6 +3742,7 @@ MonoBehaviour:
   font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
   frameSprite: {fileID: 21300000, guid: b0e6a915b924479a8ac936437565f2ee, type: 3}
   handSprite: {fileID: 21300000, guid: 4d4cd5b25a0b40219fee35936232e66c, type: 3}
+  phaseInlaySprite: {fileID: 21300000, guid: 0727ca84c4334448923b7504895bef1e, type: 3}
   dawnSprite: {fileID: 21300000, guid: cfcf57ebcb3b4209b68465be658457e7, type: 3}
   daySprite: {fileID: 21300000, guid: f14204f4f4ea48ddb2c1a4162108457f, type: 3}
   duskSprite: {fileID: 21300000, guid: 69e5bcf07a1c4faaac16900ed47a920b, type: 3}
