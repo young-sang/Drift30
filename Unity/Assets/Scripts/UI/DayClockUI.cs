@@ -23,6 +23,7 @@ public class DayClockUI : MonoBehaviour
     private Image[] phaseMarks;
     private RectTransform hand;
     private Text dayLabel;
+    private Text phaseLabel;
     private int shownDay = -1;
 
     private void Awake()
@@ -75,6 +76,20 @@ public class DayClockUI : MonoBehaviour
         dayLabel.color = Ivory;
         dayLabel.raycastTarget = false;
         labelRect.gameObject.AddComponent<Outline>().effectColor = new Color(0f, 0f, 0f, 0.9f);
+
+        RectTransform phaseRect = NewRect("PhaseLabel", root);
+        phaseRect.anchorMin = phaseRect.anchorMax = new Vector2(0.5f, 0f);
+        phaseRect.pivot = new Vector2(0.5f, 1f);
+        phaseRect.anchoredPosition = Vector2.down * (d * 0.025f);
+        phaseRect.sizeDelta = new Vector2(d, d * 0.28f);
+        phaseLabel = phaseRect.gameObject.AddComponent<Text>();
+        phaseLabel.font = font;
+        phaseLabel.fontSize = Mathf.RoundToInt(d * 0.19f);
+        phaseLabel.fontStyle = FontStyle.Bold;
+        phaseLabel.alignment = TextAnchor.MiddleCenter;
+        phaseLabel.color = Ivory;
+        phaseLabel.raycastTarget = false;
+        phaseRect.gameObject.AddComponent<Outline>().effectColor = new Color(0f, 0f, 0f, 0.9f);
     }
 
     private void OnEnable()
@@ -115,6 +130,17 @@ public class DayClockUI : MonoBehaviour
 
     private void HighlightPhase(TimeManager.Phase phase)
     {
+        if (phaseLabel != null)
+        {
+            phaseLabel.text = phase switch
+            {
+                TimeManager.Phase.Dawn => "새벽",
+                TimeManager.Phase.Day => "아침",
+                TimeManager.Phase.Dusk => "저녁",
+                TimeManager.Phase.Night => "밤",
+                _ => string.Empty
+            };
+        }
         // Play 중 스크립트가 다시 로드되면 이전 시계에는 기호가 없을 수 있다.
         if (phaseMarks == null)
         {
