@@ -50,7 +50,7 @@ public class HandHarvestable : MonoBehaviour
 
     private void Update()
     {
-        if (!IsReady && Time.time >= regrowAt)
+        if (!IsReady && data.Regrows && Time.time >= regrowAt)
         {
             IsReady = true;
             ShowGrown(true);

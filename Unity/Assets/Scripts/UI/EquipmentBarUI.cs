@@ -12,6 +12,9 @@ public class EquipmentBarUI : MonoBehaviour
     [SerializeField] private PlayerEquipment equipment;
     [SerializeField] private InventoryConfig config;
 
+    [Tooltip("커서에 든 동안 우클릭은 되돌리기 (FOD-01)")]
+    [SerializeField] private HeldItem held;
+
     [Tooltip("칸들을 담을 줄. 인벤토리 줄과 같은 캔버스에 둔다")]
     [SerializeField] private RectTransform bar;
 
@@ -98,7 +101,17 @@ public class EquipmentBarUI : MonoBehaviour
             frame.sprite = slotFrame;
             frame.type = slotFrame != null ? Image.Type.Sliced : Image.Type.Simple;
             frame.color = frameColor;
-            slot.gameObject.AddComponent<SlotClick>().Clicked = () => equipment.TryUnequip(kind);
+            slot.gameObject.AddComponent<SlotClick>().Clicked = () =>
+            {
+                if (held != null && held.HasItem)
+                {
+                    held.ReturnToOrigin();
+                }
+                else
+                {
+                    equipment.TryUnequip(kind);
+                }
+            };
 
             // 빈 칸 이름: 칸 그림이 오기 전 임시 표시
             RectTransform labelRect = NewRect("Label", slot);

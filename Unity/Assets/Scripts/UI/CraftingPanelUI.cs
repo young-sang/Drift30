@@ -14,6 +14,9 @@ public class CraftingPanelUI : MonoBehaviour
     [SerializeField] private Inventory inventory;
     [SerializeField] private RectTransform panel;
 
+    [Tooltip("커서에 든 재료가 바뀌어도 다시 그린다 (FOD-01)")]
+    [SerializeField] private HeldItem held;
+
     [Tooltip("제작 줄과 단추에 사용하는 9-slice 바탕 그림")]
     [SerializeField] private Sprite rowSprite;
     [SerializeField] private Font font;
@@ -63,12 +66,20 @@ public class CraftingPanelUI : MonoBehaviour
     private void OnEnable()
     {
         inventory.Changed += HandleInventoryChanged;
+        if (held != null)
+        {
+            held.Changed += Refresh;
+        }
         Refresh();
     }
 
     private void OnDisable()
     {
         inventory.Changed -= HandleInventoryChanged;
+        if (held != null)
+        {
+            held.Changed -= Refresh;
+        }
     }
 
     private void HandleInventoryChanged(int slot)
@@ -193,7 +204,7 @@ public class CraftingPanelUI : MonoBehaviour
             RecipeData.Ingredient[] ingredients = row.Recipe.Ingredients;
             for (int i = 0; i < ingredients.Length; i++)
             {
-                int have = inventory.CountOf(ingredients[i].Item);
+                int have = crafter.CountOf(ingredients[i].Item);
                 row.Counts[i].text = have + "/" + ingredients[i].Count;
                 row.Counts[i].color = have >= ingredients[i].Count ? enoughColor : lackColor;
             }

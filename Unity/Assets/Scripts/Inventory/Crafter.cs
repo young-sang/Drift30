@@ -10,6 +10,9 @@ public class Crafter : MonoBehaviour
     [Tooltip("땅에 놓는 제작법(제작대 등)을 넘길 곳 (CRF-02)")]
     [SerializeField] private PlayerPlacer placer;
 
+    [Tooltip("커서에 든 재료도 센다 (FOD-01)")]
+    [SerializeField] private HeldItem held;
+
     public event Action<RecipeData> Crafted;
 
     // 재료는 있는데 결과를 넣을 자리가 없을 때
@@ -19,7 +22,7 @@ public class Crafter : MonoBehaviour
     {
         foreach (RecipeData.Ingredient ingredient in recipe.Ingredients)
         {
-            if (inventory.CountOf(ingredient.Item) < ingredient.Count)
+            if (CountOf(ingredient.Item) < ingredient.Count)
             {
                 return false;
             }
@@ -37,6 +40,10 @@ public class Crafter : MonoBehaviour
         if (recipe.IsPlaceable)
         {
             return placer != null && placer.Begin(recipe);
+        }
+        if (!ReturnHeldIngredient(recipe))
+        {
+            return false;
         }
         // 재료를 빼면 칸이 비어 결과가 들어갈 수 있으므로, 먼저 빼 보고 안 들어가면 되돌린다
         foreach (RecipeData.Ingredient ingredient in recipe.Ingredients)
@@ -59,7 +66,7 @@ public class Crafter : MonoBehaviour
     // 놓는 순간 재료를 뺀다. 그사이 재료가 없어졌으면 놓지 않는다
     public bool TryConsume(RecipeData recipe)
     {
-        if (recipe == null || !HasIngredients(recipe))
+        if (recipe == null || !HasIngredients(recipe) || !ReturnHeldIngredient(recipe))
         {
             return false;
         }
@@ -68,6 +75,29 @@ public class Crafter : MonoBehaviour
             inventory.TryRemove(ingredient.Item, ingredient.Count);
         }
         Crafted?.Invoke(recipe);
+        return true;
+    }
+
+    // 재료 개수 = 인벤토리 + 커서에 든 몫
+    public int CountOf(ItemData item)
+    {
+        return inventory.CountOf(item) + (held != null ? held.CountOf(item) : 0);
+    }
+
+    // 커서에 든 것이 재료면 먼저 인벤토리로 되돌려, 빼는 일은 인벤토리에서만 하게 한다
+    private bool ReturnHeldIngredient(RecipeData recipe)
+    {
+        if (held == null || !held.HasItem)
+        {
+            return true;
+        }
+        foreach (RecipeData.Ingredient ingredient in recipe.Ingredients)
+        {
+            if (ingredient.Item == held.Item)
+            {
+                return held.ReturnToOrigin();
+            }
+        }
         return true;
     }
 }

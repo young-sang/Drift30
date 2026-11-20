@@ -27,9 +27,19 @@ public class ItemDropper : MonoBehaviour
         {
             return false;
         }
-        WorldItem.Spawn(slot.Item, FindDropPosition(), cameraConfig, itemMaterial, dropParent, slot.Count);
-        Dropped?.Invoke(slot.Item, slot.Count);
+        Drop(slot.Item, slot.Count);
         return true;
+    }
+
+    // 인벤토리 밖(커서에 든 것, FOD-01)에 있던 아이템을 발밑에 한 더미로 떨어뜨린다
+    public void Drop(ItemData item, int count)
+    {
+        if (item == null || count <= 0)
+        {
+            return;
+        }
+        WorldItem.Spawn(item, FindDropPosition(), cameraConfig, itemMaterial, dropParent, count);
+        Dropped?.Invoke(item, count);
     }
 
     // 발밑 둘레에서 비어 있는 땅을 고른다. 해안 상자·나무 위에 떨어지면 줍지 못하기 때문이다
