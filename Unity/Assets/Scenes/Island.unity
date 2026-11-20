@@ -1357,6 +1357,7 @@ GameObject:
   - component: {fileID: 702315552}
   - component: {fileID: 702315553}
   - component: {fileID: 702315554}
+  - component: {fileID: 702315555}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -1522,6 +1523,7 @@ MonoBehaviour:
   inventory: {fileID: 702315551}
   toolUse: {fileID: 702315549}
   pickup: {fileID: 702315550}
+  placer: {fileID: 702315554}
 --- !u!114 &702315554
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1540,6 +1542,23 @@ MonoBehaviour:
   map: {fileID: 11400000, guid: 9afa204fd16e90345b2fdb3ba35c20bb, type: 2}
   worldCamera: {fileID: 550893129}
   placedParent: {fileID: 1449201117}
+--- !u!114 &702315555
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 702315544}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 167554ebbfc6c524f9abe3cfd27c5d3c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ItemDropper
+  inventory: {fileID: 702315551}
+  config: {fileID: 11400000, guid: db3df9a63c716b34f85b53cd93b20a8d, type: 2}
+  cameraConfig: {fileID: 11400000, guid: fde2d0cc95f721647b9005ccfc3c5a72, type: 2}
+  itemMaterial: {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
+  dropParent: {fileID: 844716383}
 --- !u!1 &806035182
 GameObject:
   m_ObjectHideFlags: 0
@@ -1992,6 +2011,7 @@ MonoBehaviour:
   worldCamera: {fileID: 550893129}
   equipment: {fileID: 702315553}
   placer: {fileID: 702315554}
+  toolUse: {fileID: 702315549}
   anchor: {fileID: 702315545}
   heightAbove: 1.6
   label: {fileID: 917334501}
@@ -4143,6 +4163,7 @@ MonoBehaviour:
   inventory: {fileID: 702315551}
   config: {fileID: 11400000, guid: db3df9a63c716b34f85b53cd93b20a8d, type: 2}
   equipment: {fileID: 702315553}
+  dropper: {fileID: 702315555}
   bar: {fileID: 2081053253}
   slotFrame: {fileID: 10905, guid: 0000000000000000f000000000000000, type: 0}
   frameColor: {r: 0.16, g: 0.12, b: 0.09, a: 0.85}

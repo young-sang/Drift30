@@ -98,6 +98,7 @@ public sealed class PlayerToolCarry : MonoBehaviour
         carryBody.flipX = mirrored;
         toolRenderer.sprite = tool;
         toolRenderer.flipX = frame.FlipTool ^ mirrored;
+        toolRenderer.sortingOrder = carryBody.sortingOrder + (frame.ToolInFront ? 1 : -1);
         toolRenderer.transform.SetLocalPositionAndRotation(
             new Vector3(frame.Grip.x * side, frame.Grip.y, 0f),
             Quaternion.Euler(0f, 0f, (frame.Angle + (useSideSwing ? 0f : swingAngle)) * side));

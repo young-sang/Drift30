@@ -36,7 +36,8 @@ public class WorldItem : MonoBehaviour
     }
 
     // 런타임에 떨어뜨릴 때 쓴다. 씬에 미리 놓을 때는 인스펙터 값으로 같은 모습을 만든다
-    public static WorldItem Spawn(ItemData data, Vector3 groundPosition, CameraConfig cameraConfig, Material material, Transform parent)
+    // count: 한 더미에 든 개수. 인벤토리에서 한 칸을 통째로 버릴 때(FIX-01) 1보다 크다
+    public static WorldItem Spawn(ItemData data, Vector3 groundPosition, CameraConfig cameraConfig, Material material, Transform parent, int count = 1)
     {
         GameObject root = new GameObject("Item_" + data.Id);
         root.transform.SetParent(parent, true);
@@ -55,6 +56,7 @@ public class WorldItem : MonoBehaviour
 
         WorldItem worldItem = root.AddComponent<WorldItem>();
         worldItem.item = data;
+        worldItem.count = Mathf.Max(1, count);
         worldItem.spriteRenderer = renderer;
         worldItem.Apply();
         return worldItem;
