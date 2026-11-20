@@ -72,6 +72,43 @@ public class Inventory : MonoBehaviour
         return true;
     }
 
+    // 모든 칸을 합친 개수 (제작 재료 확인, CRF-01)
+    public int CountOf(ItemData item)
+    {
+        int total = 0;
+        foreach (Slot slot in Slots)
+        {
+            if (!slot.IsEmpty && slot.Item == item)
+            {
+                total += slot.Count;
+            }
+        }
+        return total;
+    }
+
+    // 다 있을 때만 뺀다. 뒤 칸부터 빼서 앞쪽에 모인 칸이 덜 흐트러지게 한다
+    public bool TryRemove(ItemData item, int count)
+    {
+        if (item == null || count <= 0 || CountOf(item) < count)
+        {
+            return false;
+        }
+        int left = count;
+        for (int i = Slots.Length - 1; i >= 0 && left > 0; i--)
+        {
+            if (Slots[i].IsEmpty || Slots[i].Item != item)
+            {
+                continue;
+            }
+            int taken = Mathf.Min(left, Slots[i].Count);
+            int remain = Slots[i].Count - taken;
+            Slots[i] = remain > 0 ? new Slot { Item = item, Count = remain } : new Slot();
+            left -= taken;
+            Changed?.Invoke(i);
+        }
+        return true;
+    }
+
     // 이 아이템을 더 넣을 수 있는 개수
     private int Room(ItemData item)
     {

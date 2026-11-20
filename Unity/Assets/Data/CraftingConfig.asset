@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6ee025420470c1f44ac5803f5448b254, type: 3}
+  m_Name: CraftingConfig
+  m_EditorClassIdentifier: Assembly-CSharp::CraftingConfig
+  handRecipes:
+  - {fileID: 11400000, guid: 96ef4d340655ddf4f8f82f791c2c5aa9, type: 2}
+  - {fileID: 11400000, guid: c03c33ff2b8cc7e4bb860dc22cd2f904, type: 2}
+  panelWidth: 320
+  rowHeight: 72
+  rowSpacing: 6
+  leftMargin: 24
+  craftButtonText: "\uB9CC\uB4E4\uAE30"
+  craftedFormat: +{0} {1}

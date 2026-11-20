@@ -2,11 +2,15 @@ using UnityEngine;
 using UnityEngine.UI;
 
 // 플레이어 머리 위에 짧은 안내를 띄운다 (세부 기획서 INV-01 "인벤토리가 가득 찼다").
-// 줍기 로직의 Full 신호만 구독한다. 같은 안내가 연달아 오면 시간을 다시 잰다.
+// 줍기·제작 로직의 신호만 구독한다(가득 참, "+1 돌도끼"). 같은 안내가 연달아 오면 시간을 다시 잰다.
 public class FloatingMessageUI : MonoBehaviour
 {
     [SerializeField] private PlayerPickup pickup;
     [SerializeField] private InventoryConfig config;
+
+    [Tooltip("제작 안내(CRF-01). 비우면 받지 않는다")]
+    [SerializeField] private Crafter crafter;
+    [SerializeField] private CraftingConfig craftingConfig;
     [SerializeField] private Camera worldCamera;
 
     [Tooltip("안내를 띄울 기준(플레이어). 이 위치 위쪽에 띄운다")]
@@ -22,17 +26,37 @@ public class FloatingMessageUI : MonoBehaviour
     private void OnEnable()
     {
         pickup.Full += ShowFull;
+        if (crafter != null)
+        {
+            crafter.Full += ShowFull;
+            crafter.Crafted += ShowCrafted;
+        }
         label.enabled = false;
     }
 
     private void OnDisable()
     {
         pickup.Full -= ShowFull;
+        if (crafter != null)
+        {
+            crafter.Full -= ShowFull;
+            crafter.Crafted -= ShowCrafted;
+        }
+    }
+
+    private void ShowCrafted(RecipeData recipe)
+    {
+        Show(string.Format(craftingConfig.CraftedFormat, recipe.ResultCount, recipe.Result.DisplayName));
     }
 
     private void ShowFull()
     {
-        label.text = config.FullMessage;
+        Show(config.FullMessage);
+    }
+
+    private void Show(string text)
+    {
+        label.text = text;
         label.enabled = true;
         hideAt = Time.unscaledTime + config.MessageSeconds;
     }
