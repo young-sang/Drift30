@@ -1,13 +1,19 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 // 화면 아래 가운데에 인벤토리 칸 줄을 항상 보여 준다 (세부 기획서 INV-01).
 // 칸은 시작할 때 설정 칸 수만큼 만든다. 인벤토리의 Changed만 구독해 바뀐 칸을 다시 그린다.
+// 오른쪽 전용 칸 묶음과 합쳐 가운데에 오도록 왼쪽으로 민다. 칸을 우클릭하면 손에 들기를 맡긴다 (INV-02).
 public class InventoryBarUI : MonoBehaviour
 {
     [SerializeField] private Inventory inventory;
     [SerializeField] private InventoryConfig config;
+
+    [Tooltip("우클릭한 칸을 전용 칸으로 옮긴다 (INV-02)")]
+    [SerializeField] private PlayerEquipment equipment;
 
     [Tooltip("칸들을 담을 줄. 아래 가운데에 붙여 둔다")]
     [SerializeField] private RectTransform bar;
@@ -27,6 +33,20 @@ public class InventoryBarUI : MonoBehaviour
         public Image Icon;
         public Text Count;
         public float FlashUntil;
+    }
+
+    // 칸 우클릭만 알려 준다. 칸 번호는 만들 때 정해 둔다
+    private sealed class SlotClick : MonoBehaviour, IPointerClickHandler
+    {
+        public Action Clicked;
+
+        public void OnPointerClick(PointerEventData eventData)
+        {
+            if (eventData.button == PointerEventData.InputButton.Right)
+            {
+                Clicked?.Invoke();
+            }
+        }
     }
 
     private void Awake()
@@ -65,9 +85,9 @@ public class InventoryBarUI : MonoBehaviour
         float spacing = config.SlotSpacing;
         int count = config.SlotCount;
         bar.anchorMin = bar.anchorMax = new Vector2(0.5f, 0f);
-        bar.pivot = new Vector2(0.5f, 0f);
-        bar.anchoredPosition = new Vector2(0f, config.BottomMargin);
-        bar.sizeDelta = new Vector2(count * size + (count - 1) * spacing, size);
+        bar.pivot = new Vector2(0f, 0f);
+        bar.anchoredPosition = new Vector2(config.InventoryLeft, config.BottomMargin);
+        bar.sizeDelta = new Vector2(config.RowWidth(count), size);
 
         for (int i = 0; i < count; i++)
         {
@@ -80,6 +100,8 @@ public class InventoryBarUI : MonoBehaviour
             frame.sprite = slotFrame;
             frame.type = slotFrame != null ? Image.Type.Sliced : Image.Type.Simple;
             frame.color = frameColor;
+            int index = i;
+            slot.gameObject.AddComponent<SlotClick>().Clicked = () => equipment.TryEquipFromInventory(index);
 
             RectTransform iconRect = NewRect("Icon", slot);
             iconRect.anchorMin = new Vector2(0.1f, 0.1f);

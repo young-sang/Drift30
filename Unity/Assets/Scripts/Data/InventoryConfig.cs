@@ -35,6 +35,13 @@ public class InventoryConfig : ScriptableObject
     [Tooltip("새로 들어온 칸이 밝게 깜빡이는 시간 (초). INV-01: 0.3")]
     [SerializeField] private float flashSeconds = 0.3f;
 
+    [Header("플레이어 전용 칸 (INV-02)")]
+    [Tooltip("인벤토리 줄과 전용 칸 묶음 사이 간격. INV-02: 24")]
+    [SerializeField] private float equipGap = 24f;
+
+    [Tooltip("빈 전용 칸에 흐리게 보일 이름. EquipSlot 순서(손·모자·옷·가방)와 같게")]
+    [SerializeField] private string[] equipLabels = { "손", "모자", "옷", "가방" };
+
     [Header("안내")]
     [SerializeField] private string fullMessage = "인벤토리가 가득 찼다";
 
@@ -52,6 +59,24 @@ public class InventoryConfig : ScriptableObject
     public float BottomMargin => bottomMargin;
     public float FlashSeconds => flashSeconds;
     public string FullMessage => fullMessage;
+    public float EquipGap => equipGap;
+    public int EquipSlotCount => equipLabels.Length;
+
+    public string EquipLabel(EquipSlot slot)
+    {
+        int i = (int)slot;
+        return i >= 0 && i < equipLabels.Length ? equipLabels[i] : string.Empty;
+    }
+
+    // 칸 n개를 이은 줄의 폭
+    public float RowWidth(int slots)
+    {
+        return slots * slotSize + Mathf.Max(0, slots - 1) * slotSpacing;
+    }
+
+    // 인벤토리 줄 + 간격 + 전용 칸 줄을 합친 묶음을 화면 가운데에 둘 때, 각 줄 왼쪽 끝의 x (가운데 기준)
+    public float InventoryLeft => -(RowWidth(slotCount) + equipGap + RowWidth(EquipSlotCount)) * 0.5f;
+    public float EquipLeft => InventoryLeft + RowWidth(slotCount) + equipGap;
     public float MessageSeconds => messageSeconds;
 
     private void OnValidate()
@@ -66,5 +91,6 @@ public class InventoryConfig : ScriptableObject
         slotSpacing = Mathf.Max(0f, slotSpacing);
         flashSeconds = Mathf.Max(0f, flashSeconds);
         messageSeconds = Mathf.Max(0.1f, messageSeconds);
+        equipGap = Mathf.Max(0f, equipGap);
     }
 }

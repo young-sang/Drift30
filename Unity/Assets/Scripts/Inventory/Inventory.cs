@@ -109,6 +109,31 @@ public class Inventory : MonoBehaviour
         return true;
     }
 
+    // 정한 칸에서 하나를 꺼낸다 (전용 칸으로 옮기기, INV-02). 빈 칸이면 null
+    public ItemData TakeOne(int index)
+    {
+        if (index < 0 || index >= Slots.Length || Slots[index].IsEmpty)
+        {
+            return null;
+        }
+        ItemData item = Slots[index].Item;
+        int remain = Slots[index].Count - 1;
+        Slots[index] = remain > 0 ? new Slot { Item = item, Count = remain } : new Slot();
+        Changed?.Invoke(index);
+        return item;
+    }
+
+    // 정한 칸이 비어 있을 때만 하나를 넣는다 (바꿔 든 도구를 방금 빈 칸에 돌려놓기, INV-02)
+    public bool TryPutAt(int index, ItemData item)
+    {
+        if (item == null || index < 0 || index >= Slots.Length || !Slots[index].IsEmpty)
+        {
+            return false;
+        }
+        Put(index, item, 1);
+        return true;
+    }
+
     // 이 아이템을 더 넣을 수 있는 개수
     private int Room(ItemData item)
     {

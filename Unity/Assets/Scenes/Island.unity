@@ -119,6 +119,62 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!1 &93350698
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 93350699}
+  - component: {fileID: 93350700}
+  m_Layer: 0
+  m_Name: EquipmentBar
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &93350699
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 93350698}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1614497891}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 100, y: 100}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &93350700
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 93350698}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 80d8dfdf554cb8a499591a9c897ccb14, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EquipmentBarUI
+  equipment: {fileID: 702315553}
+  config: {fileID: 11400000, guid: db3df9a63c716b34f85b53cd93b20a8d, type: 2}
+  bar: {fileID: 93350699}
+  slotFrame: {fileID: 10905, guid: 0000000000000000f000000000000000, type: 0}
+  frameColor: {r: 0.16, g: 0.12, b: 0.09, a: 0.85}
+  flashColor: {r: 0.95, g: 0.85, b: 0.55, a: 1}
+  labelColor: {r: 1, g: 1, b: 1, a: 0.35}
+  font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
 --- !u!1 &101080311
 GameObject:
   m_ObjectHideFlags: 0
@@ -1081,6 +1137,7 @@ GameObject:
   - component: {fileID: 702315551}
   - component: {fileID: 702315550}
   - component: {fileID: 702315552}
+  - component: {fileID: 702315553}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -1230,6 +1287,21 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Crafter
   inventory: {fileID: 702315551}
+--- !u!114 &702315553
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 702315544}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7f5f1fc5666cf1840b24a4e328736120, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerEquipment
+  inventory: {fileID: 702315551}
+  toolUse: {fileID: 702315549}
+  pickup: {fileID: 702315550}
 --- !u!1 &806035182
 GameObject:
   m_ObjectHideFlags: 0
@@ -1440,7 +1512,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 671ba4dab8cb00c488dc199a9b8ac89b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerToolCarry
-  equippedTool: 0
+  equipment: {fileID: 702315553}
   poses: {fileID: 11400000, guid: 24b3ec3edccd3684e9f089ac0bcf30b3, type: 2}
   swingPoses: {fileID: 11400000, guid: 81523f58ff0285d4c8b8332ebba0d481, type: 2}
   swingAnimator: {fileID: 2132008612}
@@ -1680,6 +1752,7 @@ MonoBehaviour:
   crafter: {fileID: 702315552}
   craftingConfig: {fileID: 11400000, guid: 72a71d2ebdc30bc469176249a8673858, type: 2}
   worldCamera: {fileID: 550893129}
+  equipment: {fileID: 702315553}
   anchor: {fileID: 702315545}
   heightAbove: 1.6
   label: {fileID: 917334501}
@@ -3263,6 +3336,7 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 2081053253}
+  - {fileID: 93350699}
   - {fileID: 917334498}
   - {fileID: 172126694}
   m_Father: {fileID: 0}
@@ -3798,6 +3872,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::InventoryBarUI
   inventory: {fileID: 702315551}
   config: {fileID: 11400000, guid: db3df9a63c716b34f85b53cd93b20a8d, type: 2}
+  equipment: {fileID: 702315553}
   bar: {fileID: 2081053253}
   slotFrame: {fileID: 10905, guid: 0000000000000000f000000000000000, type: 0}
   frameColor: {r: 0.16, g: 0.12, b: 0.09, a: 0.85}

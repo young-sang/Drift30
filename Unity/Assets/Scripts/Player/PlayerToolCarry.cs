@@ -13,7 +13,8 @@ public sealed class PlayerToolCarry : MonoBehaviour
         Pickaxe
     }
 
-    [SerializeField] private Tool equippedTool;
+    [Tooltip("손 칸이 든 도구를 정한다 (INV-02). 인스펙터로 바꾸던 테스트 칸은 없앴다")]
+    [SerializeField] private PlayerEquipment equipment;
     [SerializeField] private ToolCarryPoses poses;
     [SerializeField] private ToolCarryPoses swingPoses;
     [SerializeField] private Animator swingAnimator;
@@ -28,8 +29,8 @@ public sealed class PlayerToolCarry : MonoBehaviour
     private float swingProgress;
     private float swingAngle;
 
-    // 휘두르기(ACT-01)가 읽는 지금 든 도구
-    public Tool EquippedTool => equippedTool;
+    // 휘두르기(ACT-01)가 읽는 지금 든 도구. 손 칸(INV-02)을 따른다
+    public Tool EquippedTool => equipment != null ? equipment.HandTool : Tool.EmptyHand;
 
     public void BeginSwing(bool facingSide)
     {
@@ -69,7 +70,7 @@ public sealed class PlayerToolCarry : MonoBehaviour
 
     private void LateUpdate()
     {
-        Sprite tool = equippedTool switch
+        Sprite tool = EquippedTool switch
         {
             Tool.StoneAxe => stoneAxe,
             Tool.Pickaxe => pickaxe,

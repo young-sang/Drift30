@@ -13,6 +13,9 @@ public class FloatingMessageUI : MonoBehaviour
     [SerializeField] private CraftingConfig craftingConfig;
     [SerializeField] private Camera worldCamera;
 
+    [Tooltip("내려놓을 자리가 없을 때 안내(INV-02). 비우면 받지 않는다")]
+    [SerializeField] private PlayerEquipment equipment;
+
     [Tooltip("안내를 띄울 기준(플레이어). 이 위치 위쪽에 띄운다")]
     [SerializeField] private Transform anchor;
 
@@ -31,6 +34,10 @@ public class FloatingMessageUI : MonoBehaviour
             crafter.Full += ShowFull;
             crafter.Crafted += ShowCrafted;
         }
+        if (equipment != null)
+        {
+            equipment.Full += ShowFull;
+        }
         label.enabled = false;
     }
 
@@ -41,6 +48,10 @@ public class FloatingMessageUI : MonoBehaviour
         {
             crafter.Full -= ShowFull;
             crafter.Crafted -= ShowCrafted;
+        }
+        if (equipment != null)
+        {
+            equipment.Full -= ShowFull;
         }
     }
 
