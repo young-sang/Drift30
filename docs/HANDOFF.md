@@ -6,15 +6,15 @@ claude.ai 대화(2026-10-27 ~ 11-02)에서 정리한 내용을 Claude Code 세�
 
 | 항목 | 결정 | 근거 문서 |
 | --- | --- | --- |
-| 게임 | 「표류」 2D 탑다운 생존, 끝없이 오래 버티기(체력 0 = 게임 오버). 30일 결말·구조 봉화는 2026-11-19 뺌 | GAME_SPEC 1~4장 |
+| 게임 | 「표류」 2.5D(평평한 3D 땅 + 2D 그림, 고정 카메라) 생존, 끝없이 오래 버티기(체력 0 = 게임 오버). 30일 결말·구조 봉화는 2026-11-19 뺌 | GAME_SPEC 1~4장, SYS-01·SYS-03 |
 | 하루 길이 | 480초(8분), 굶지마와 동일. 플레이가 길어 새벽마다 자동 저장 | GAME_SPEC 5-1 |
 | 세부 수치 | 자원 6종+샘물, 제작 10종, 생존 수치 4종(체온 포함), 엔딩 3종 | GAME_SPEC 5장 |
 | 난이도·재난 | 기본 게임(001~009) 완성 후 추가. 단, 확장 지점 3가지는 처음부터 지킨다 | GAME_SPEC 6~7장 |
 | 개발 방식 | SDD(GitHub Spec Kit) + 하이퍼 애자일(기능 1개 = 2~4시간 반복) + Unity MCP | AI_STRATEGY 1~4장 |
 | Unity MCP | MCP for Unity (CoplayDev, 무료·MIT). 공식 Unity MCP는 구독 필요해서 제외 | AI_STRATEGY 2장 |
-| 백로그 | 001~012 기능 순서 확정 | AI_STRATEGY 6장 |
+| 백로그 | 2026-11-19 되감은 뒤로는 번호 대신 영역 ID(SYS·ACT·GAT·INV·CRF·FIX·SUR)로 한 단계씩 기획한다. 기본 먼저, 넓히기는 나중 | `docs/design/*.md` |
 | 입력 방식 | Input System 패키지만 사용 (템플릿 기본 포함, 2026-11-02 결정) | CLAUDE.md, 헌법 |
-| 아트 | Kenney Tiny 시리즈(Battle·Farm·Town·Dungeon), 16×16, CC0. PPU 16 (2026-11-02 결정) | ASSET_RESEARCH "최종 선택" |
+| 아트 | 손그림 2.5D(기준 `docs/images/Drift30_2p5D_DarkTerrainAtlas.png`). 그림은 다른 도구가 만들고 Claude가 Unity에 연결한다 | AGENTS.md, CLAUDE.md |
 | 폴더 구조 | `Drift30/` 루트에 문서·specs, Unity 프로젝트는 `Drift30/Unity/` | AI_STRATEGY 3장 |
 | AI 역할·피드백 | 단계마다 AI가 세부 기획서(`docs/design/`) 초안 → 피드백 ① → 확정 후 AI가 구현까지 → 플레이 테스트 피드백 ②. GAME_SPEC은 사용자만 수정, 맵·밸런스·커밋·병합은 AI. 기능마다 `retro.md` (2026-11-02 결정, 헌법 v2.0.0) | AI_STRATEGY 4-1·4-1-1·4-2, CLAUDE.md |
 | 과제 규정 | 수업의 AI 사용 제한·공개 의무 없음 (2026-11-02 확인) | AI_STRATEGY 7장 |
@@ -25,9 +25,92 @@ claude.ai 대화(2026-10-27 ~ 11-02)에서 정리한 내용을 Claude Code 세�
 
 ## 현재 상태
 
+### 단계 진행 (Claude, 2026-11-20 기준, main = `d779902`, 원격보다 6커밋 앞섬)
+
+| 단계 | 내용 | 상태 |
+| --- | --- | --- |
+| SYS-01·02·03 | 끝없는 생존으로 목표 변경, 기능 되감기, 2.5D 섬(50칸 시험 섬)·이동 | 병합 |
+| ACT-01 | 스페이스로 도구 휘두르기(도끼 → 나무, 곡괭이 → 돌무더기) | 병합 |
+| GAT-01·02 | 나무·돌무더기 캐면 통나무·돌 떨어짐, 건초 뜯기(마른 풀), 나뭇가지·조약돌 줍기 | 병합 |
+| INV-01 | 아래 12칸 인벤토리, 스페이스로 줍기 | 병합 |
+| CRF-01 | 왼쪽 제작 목록(아이콘 칸, 마우스 올리면 펼침): 돌도끼·곡괭이 | 병합 |
+| INV-02 | 우클릭으로 도구를 손 전용 칸에 들기·내려놓기, 손·모자·옷·가방 칸(손만 동작) | 병합 |
+| CRF-02 | 밧줄(마른 풀 3 → 2), 제작대(통나무 3·돌 2·밧줄 2)를 마우스로 고른 칸까지 걸어가 놓기. 제작대 제작법은 비어 있음 | 병합 |
+| FIX-01 | 앞·뒤 휘두르기에 든 도구 얹기, 끌어서 버리기, 놓기 중 우클릭 겹침, "도끼가 필요하다" | 병합 |
+| SUR-01 | 배고픔·체력, 게임 오버·다시 하기, F1~F3 빨리 감기, 오른쪽 위 둥근 게이지(그림 적용) | 병합 |
+
+- 단계마다 `docs/design/<ID>.md`(피드백 기록)와 `specs/<ID>/`(spec·plan·tasks·quickstart·retro)가 있다.
+- 회고에서 제안한 CLAUDE.md 규칙과 GAME_SPEC 변경 제안(CRF-02 밧줄·제작대 등)은 사용자 결정을 기다린다.
+
+### 아트 작업 기록 (다른 도구)
+
+- SUR-01 생존 HUD에 쓸 공용 원형 유목 테두리 `Drift30_SurvivalGaugeFrame.png`와 생명력·배고픔 아이콘 `Drift30_HealthIcon.png`, `Drift30_HungerIcon.png`를 `Unity/Assets/Art/Sprites/`에 추가했다. 테두리는 중앙이 투명하며 세 그림 모두 단일 Sprite로 준비했다. Island 적용 전이다.
+
+- 공용 도구 휘두르기용 정면·후면 빈손 프레임을 방향별 8장 제작했다. 기존 발 위치를 기준으로 640×672에 정렬해 `RibbonSwingFront`와 `RibbonSwingBack`에 `*ToolSwing_Empty_01~08.png`로 저장했다. `docs/images/Drift30_RibbonCastaway_*ToolSwing_Empty*.png`에 미리보기와 시트가 있다. 장착 도구 합성과 클립 연결은 다음 단계다.
+
+- 하단 인벤토리·장비 칸에 사용할 `Unity/Assets/Art/Sprites/Drift30_InventorySlot.png`를 제작했다. 제작 목록의 유목 테두리와 어두운 올리브색을 맞춘 144×144 투명 PNG이며, 9-slice 설정을 포함한다. Island 적용 전이다.
+
+- 마른 풀을 꼬아 만든 밧줄을 Unity/Assets/Art/Sprites/Drift30_Rope.png에 투명 단일 Sprite로 추가했다. 제작 UI 적용 전이다.
+
+- 밧줄로 묶은 통나무와 조약돌로 구성한 작업대 스프라이트를 `Unity/Assets/Art/Sprites/Drift30_Workbench.png`에 추가했다. Island 배치 전이다.
+
+- CRF-01의 Island 왼쪽 제작 목록에 어두운 올리브색 종이와 유목 테두리의 9-slice 그림 `Drift30_CraftingBoard.png`를 적용했다. 제작 줄과 단추에 같은 그림을 쓰며, 재료가 부족해도 수량과 이름을 읽을 수 있도록 줄의 투명도를 조정했다. 1920×1080·1279×719 화면, 두 도구 제작 후 버튼 비활성화, 콘솔 오류 0건을 확인했다.
+
+- Island 장착용 곡괭이 스프라이트를 돌 머리의 좌우 폭을 늘린 줄 없는 v4 이미지로 교체했다.
+
+- 채집 뒤 남는 마른 풀 밑동을 `Unity/Assets/Art/Sprites/Drift30_DryFiberGrassCut.png`에 추가했다. Island 적용 전이다.
+
+- 붉은 리본 캐릭터의 맨손 채집 아트 시험본을 좌·우·정면·후면으로 각각 제작했다. `docs/images/Drift30_RibbonCastaway_{Left,Right,Front,Back}Gather*.png`에 방향별 핵심 자세 4개와 중간 자세 4개의 투명 4×2 시트(칸당 480×640) 및 준비 자세로 복귀하는 0.85초 APNG를 저장했다. Unity 적용 전이다.
+
+- 섬유 아이템의 황토빛과 갈라진 잎끝을 반영하고 중앙 줄기를 위로 길게 뻗은 채집 전 풀숲 스프라이트를 `Unity/Assets/Art/Sprites/Drift30_DryFiberGrass.png`에 추가했다. Island 적용 전이다.
+
+- 섬유 채집용 거친 풀숲 스프라이트를 `Unity/Assets/Art/Sprites/Drift30_FiberGrass.png`에 추가했다. Island 채집 노드 적용 전이다.
+
+- 낮고 넓은 풀 포기 변형을 `Unity/Assets/Art/Sprites/Drift30_GrassTuftCompact.png`에 추가했다. Island 배치 전이다.
+
+- 기존 측면 돌도끼를 기준으로 붉은 리본 캐릭터의 정면·후면 내려치기 아트 시험본을 추가했다. `docs/images/Drift30_RibbonCastaway_FrontSwing*.png`와 `docs/images/Drift30_RibbonCastaway_BackSwing*.png`에 방향별 핵심 자세 4개와 중간 자세 4개의 투명 시트 및 대기 복귀를 포함한 0.85초 APNG를 저장했다. Unity 적용 전이다.
+
+- 정면 줍기와 같은 순서와 재생 시간으로 오른쪽 측면·후면 줍기 아트 시험본을 추가했다. 방향별 핵심 자세 4개와 중간 자세 4개이며, `docs/images/Drift30_RibbonCastaway_SidePickup*.png`와 `docs/images/Drift30_RibbonCastaway_BackPickup*.png`에 0.85초 APNG와 투명 4×2 시트를 저장했다. Unity 적용 전이다.
+
+- 채집용 통나무와 채광 드롭 돌 조각을 `Unity/Assets/Art/Sprites/`의 Drift30_Log.png와 Drift30_StoneChunk.png에 개별 투명 Sprite로 추가했다.
+
+- 해안 나무와 짝을 이루는 그루터기 스프라이트를 `Unity/Assets/Art/Sprites/Drift30_CoastalStump.png`에 추가했다. Island 벌목 연결 전이다.
+
+- 붉은 리본 캐릭터의 정면 줍기 아트 시험본을 만들었다. 핵심 자세 4개와 중간 자세 4개를 정렬해 `docs/images/Drift30_RibbonCastaway_FrontPickupSheet.png`(4×2, 칸당 400×640)와 `docs/images/Drift30_RibbonCastaway_FrontPickup.png`(0.85초, 1회 재생)로 저장했다. Unity 적용 전이다.
+
+- 돌무더기 곡괭이 타격 반응을 `Unity/Assets/Art/Sprites/StonePileHit.prefab`에 추가했다. `Hit` 트리거로 약 0.22초간 좌우로 떨리고 높이가 복귀한다. Island 채집 이벤트 연결 전이다.
+
+- 해안 나무의 도끼 타격 반응을 `Unity/Assets/Art/Sprites/CoastalTreeHit.prefab`에 추가했다. `Hit` 트리거로 약 0.32초 동안 뿌리 기준점을 중심으로 흔들린다. Unity 키프레임 샘플링과 1920×1080·1279×719 격리 렌더를 확인했다. Island 채집 이벤트 연결 전이다.
+
 - ART-03의 8프레임 측면 휘두르기를 Island의 ACT-01 스페이스 바 동작에 연결했다. 돌도끼와 곡괭이는 같은 몸 동작을 사용하고 손에 표시하는 도구만 바뀐다. 정면·후면은 기존 회전 모션을 사용한다.
 
+- 조약돌·나뭇가지·마른 풀 아이템 3종을 `Unity/Assets/Art/Sprites/`에 개별 투명 PNG와 단일 Sprite 설정으로 추가했다. 마른 풀은 Drift30_CutGrass.png이며, 서 있는 풀 포기 시안은 별도 파일로 보관한다. Island 적용 전이다.
+
+- ART-03 돌도끼질의 오른쪽 측면 핵심 자세 4개를 docs/images/Drift30_AxeSwing_KeyPoses.png에 저장했다. 준비, 들어 올림, 타격, 팔로스루 순서다. 중간 자세 4개를 추가하고 오른쪽 측면 8프레임 반복 미리보기 docs/images/Drift30_AxeSwing_SidePreview.png를 만들었다.
+
 - Island의 붉은 리본 플레이어에 돌도끼·곡괭이 휴대 대기와 걷기를 연결했다. Play 모드에서 Ribbon Visual의 Player Tool Carry → Equipped Tool로 선택한다. 양쪽 도구의 방향별 프레임, 장착 전환, 1920×1080·1279×719 렌더와 콘솔 오류 0건을 확인했다. 플레이 피드백으로 손잡이 피벗을 기준으로 두 도구의 장착 크기를 약 42% 키웠다.
+
+- Island에 붉은 리본 플레이어를 복구했다. 기존 Player/Move 입력과 해안 충돌을 사용하며, 앞·뒤·옆의 걷기와 대기 6종을 전환한다. 왼쪽은 옆 스프라이트를 반전하고 정지하면 마지막 방향을 유지한다. 측면 걷기는 실제 이동 속도에 비례하며, 기본 속도에서 1.33배로 재생한다.
+
+- 독립 돌무더기 스프라이트를 `Unity/Assets/Art/Sprites/Drift30_StonePile.png`에 추가했다. Unity 단일 Sprite 설정을 준비했으며 Island 적용 전이다.
+
+- 수관이 양쪽으로 퍼지고 줄기가 완만하게 굽은 독립 해안 나무 스프라이트를 `Unity/Assets/Art/Sprites/Drift30_CoastalTree.png`에 추가했다. 1024×1536 투명 PNG이며 Island 적용 전이다.
+
+- 붉은 리본의 후면 걷기·후면 대기·오른쪽 ¾ 대기를 `Unity/Assets/Art/Sprites/Player/RibbonBackSidePreview/` 시험 씬에 추가했다. 각각 8프레임이며 걷기는 0.8초, 대기는 2.4초 반복이다. Unity Play 모드에서 프레임 순서와 반복, 1920×1080·1279×719 렌더, 콘솔 오류 0건을 확인했다.
+
+- 붉은 리본 정면 걷기와 대기 스프라이트를 `Unity/Assets/Art/Sprites/Player/RibbonFrontPreview/`에 추가했다. 독립 시험 씬에서 왼쪽은 대기(눈 깜빡임 포함 2.4초), 오른쪽은 걷기(0.8초)다. Unity Play 모드에서 두 클립의 8개 프레임 순서와 루프, 두 해상도 렌더, 콘솔 오류 0건을 확인했다.
+
+- 붉은 리본 캐릭터의 새 8프레임 걷기 시트를 `Unity/Assets/Art/Sprites/Player/RibbonWalkPreview/`에 독립 시험 씬으로 추가했다. 10 FPS, 0.8초 반복이며 Unity Play 모드에서 프레임 순서와 루프 복귀, 1920×1080·1279×719 렌더, 콘솔 오류 0건을 확인했다.
+
+- 정면 표류 정비공 시험 프리팹을 `Unity/Assets/Art/Sprites/Player/SalvageMechanicFront/`에 추가했다. 대기 2.4초, 걷기 0.8초이며 정면 아래 방향의 실제 이동 0.48유닛마다 양발이 한 주기를 돈다. 1920×1080·1279×719 조립 렌더와 대기→걷기→대기 전환을 확인했다. 반복 미리보기는 `docs/images/Drift30_SalvageMechanicFront.png`(왼쪽 대기, 오른쪽 걷기). Island에는 적용 전이다.
+
+- 첨부한 붉은 리본 캐릭터로 `RibbonCastawayRig` 프리팹을 추가했다. 기존 17개 관절을 복제하고 골반에 시트의 전신 스프라이트를 연결했다. 팔·다리 자세는 프레임에 포함된다. `Locomotion` 0 = 대기 8장(1초), 1 = 걷기 9장(0.8초). Unity에서 전체 프레임, 상태 전환, 1920×1080과 1279×719 렌더, 콘솔 오류 0건을 확인했다. Island 적용 전 독립 프리팹이다.
+
+- `Unity/Assets/Art/Sprites/Player/CastawayMotionRig/`에 17개 Transform으로 구성한 오른쪽 측면 리그 시험본을 추가했다. 캐릭터 에셋 정리 이후 870e977에서 관절과 독립 클립을 복원했으며 `Locomotion` 0은 대기(1초), 1은 걷기(0.8초)다. 스프라이트를 붙이기 전인 작업용 프리팹이며 Island의 Player에는 연결하지 않았다.
+
+- 등대지기 콘셉트로 정면·오른쪽 측면·후면 대기 및 걷기 루프를 제작했다. `docs/images/Drift30_LighthouseKeeper_*.png`에 반복 미리보기(APNG)와 투명 스프라이트 시트(`*Sheet.png`)를 저장했다. 대기는 1.8초, 걷기는 0.8초이며 Unity 플레이어 적용 전 아트 시험본이다.
+
+- 사용자 확정 표류 정비공 외형 기준은 `docs/images/Drift30_Mechanic_DesignReference.png`다. 각진 큰 머리, 굵고 불규칙한 먹선, 단순한 황토색 구명조끼와 허리 스패너를 따른다. Island에서 재생하는 걷기 시험본은 v2다.
 
 - 표류 정비공의 걷기 8프레임을 교체했다. 두 손과 두 부츠의 실루엣을 벌리고 소매·부츠 명암을 달리했다. 수정 시트와 반복 미리보기는 `docs/images/Drift30_Mechanic_WalkSheet_v2.png`, `docs/images/Drift30_Mechanic_WalkPreview_v2.png`다. Island에서 1920×1080과 1279×719 렌더링을 확인했다.
 
@@ -182,9 +265,68 @@ claude.ai 대화(2026-10-27 ~ 11-02)에서 정리한 내용을 Claude Code 세�
 
 ## 다음 할 일 (순서대로)
 
-- ART-03의 정면과 후면에 공용 휘두르기 클립을 추가한다.
+### 기획 (Claude, 우선순위)
 
-- ART-02 플레이 테스트에서 돌도끼·곡괭이의 몸 옆 휴대 자세와 좌우 전환을 검토한다.
+1. 음식: 열매 덤불 뜯기·먹기로 배고픔 회복 (SUR-01에서 미룸)
+2. 인벤토리·장비 칸에 `Drift30_InventorySlot.png`(9-slice) 적용 — 그림 준비됨
+3. 낮과 밤 + 체온
+4. 모닥불(제작대 제작법) — 이때 "제작대 곁에서 제작법 보는 방식"도 정함
+5. 갈증·샘물
+6. 실제 섬 설계와 나무·돌 재생성
+
+### 아트 확인 (다른 도구 기록, ✅ = 적용 끝)
+
+- ✅ 생존 HUD 그림을 적용할 때 원형 채움이 테두리에 가려지지 않는지, 아이콘과 숫자가 함께 읽히는지 확인한다.
+
+- 인벤토리 슬롯 그림을 적용할 때 일반 칸과 장비 칸의 아이콘·수량·빈 칸 이름이 잘 보이는지 확인한다.
+
+- ✅ 밧줄을 제작 UI에 적용할 때 아이콘 크기에서 꼬임과 고리가 읽히는지 확인한다.
+
+- ✅ 작업대를 채택하면 Island에서 지형 대비, 다리의 바닥 기준점, 실제 표시 크기를 확인한다.
+
+- ✅ Island에서 돌도끼·곡괭이 제작 UI의 가독성과 재료 충족 시 만들기 전환을 확인한다.
+
+- ✅ Island에서 새 곡괭이를 장착하고 대기·걷기·휘두르기 중 손잡이 위치와 돌 머리 가독성을 확인한다.
+
+- ✅ 마른 풀숲을 적용할 때 채집 전후 스프라이트의 밑동 위치와 크기를 확인한다.
+
+- ✅ 채집 전 마른 풀숲을 섬유 노드에 적용할 때 기존 섬유 아이템과 외형이 이어지는지 확인한다.
+
+- 거친 풀숲을 채택하면 기존 섬유 채집 노드에서 화면 크기와 지형 대비를 확인한다.
+
+- 낮은 풀 포기를 채택하면 Island 지형에서 크기와 색 대비를 확인한다.
+
+- ✅ 통나무와 돌 조각을 적용할 때 채집 표시 크기와 채광 드롭 연결을 확인한다.
+
+- ✅ 해안 나무와 그루터기를 채택하면 벌목 전후 뿌리 기준점과 표시 크기를 확인한다.
+
+- ✅ 돌무더기 타격 모션을 채택하면 곡괭이 채집 성공 이벤트에서 `Hit`를 재생하도록 연결한다.
+
+- ✅ 해안 나무 타격 모션을 채택하면 채집 성공 이벤트에서 `Hit`를 재생하도록 연결한다.
+
+- ✅ 자원 스프라이트 3종을 채택하면 지형 위에서 표시 크기와 마른 풀의 바닥 배치를 확인한다.
+
+- ✅ ART-03의 정면과 후면에도 공용 휘두르기 클립을 추가한다. `FIX-01`의 빈손 프레임에 프레임별 손잡이 위치·각도와 앞뒤 표시 순서를 맞추고, 측면과 같이 현재 장착한 도구 스프라이트를 표시한다.
+
+- ✅ ART-02 플레이 테스트에서 돌도끼·곡괭이의 몸 옆 휴대 자세와 좌우 전환을 검토한다.
+
+- ✅ 돌무더기를 채택하면 Island 지형 위에서 표시 크기와 바닥 기준점을 확인한다.
+
+- 해안 나무를 채택하면 Island 지형에서 크기와 뿌리 기준점을 확인한 뒤 배치한다.
+
+- 붉은 리본 후면 걷기·대기와 옆 대기 시험 씬에서 좌우 발 교대, 후면 대기의 머리 움직임, 옆 대기의 눈 깜빡임을 확인한다.
+
+- 붉은 리본 정면 시험 씬에서 좌우 발 교대와 대기 눈 깜빡임을 확인한다.
+
+- Island 플레이 테스트에서 실제 이동 중 발 미끄러짐과 방향 전환을 확인한다.
+
+- 새 정면 정비공을 채택할 경우 플레이어 복구 단계에서 연결하고, 나머지 이동 방향의 아트와 전환을 제작한다.
+
+- 붉은 리본 리그를 채택한다면 테스트 씬에서 발 높이와 반복 연결을 확인한 뒤 플레이어 적용 여부를 결정한다.
+
+- 측면 리그를 채택한다면 새 캐릭터의 파츠를 관절에 붙이고 대기·보행 전환과 착지를 확인한다.
+
+- 등대지기를 플레이어 후보로 채택한다면 세 방향 대기·걷기 루프를 비교한 뒤 Unity에서 별도로 적용하고 전환을 확인한다.
 
 Island에서 수정한 정비공의 팔·다리 교대가 게임 크기에서도 읽히는지, 정지 전환이 자연스러운지 플레이 테스트한다.
 
