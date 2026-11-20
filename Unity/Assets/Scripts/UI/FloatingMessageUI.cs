@@ -19,6 +19,9 @@ public class FloatingMessageUI : MonoBehaviour
     [Tooltip("놓기 실패 안내(CRF-02). 비우면 받지 않는다")]
     [SerializeField] private PlayerPlacer placer;
 
+    [Tooltip("도구가 필요하다 안내(FIX-01). 비우면 받지 않는다")]
+    [SerializeField] private PlayerToolUse toolUse;
+
     [Tooltip("안내를 띄울 기준(플레이어). 이 위치 위쪽에 띄운다")]
     [SerializeField] private Transform anchor;
 
@@ -45,6 +48,10 @@ public class FloatingMessageUI : MonoBehaviour
         {
             placer.Failed += Show;
         }
+        if (toolUse != null)
+        {
+            toolUse.ToolMissing += Show;
+        }
         label.enabled = false;
     }
 
@@ -63,6 +70,10 @@ public class FloatingMessageUI : MonoBehaviour
         if (placer != null)
         {
             placer.Failed -= Show;
+        }
+        if (toolUse != null)
+        {
+            toolUse.ToolMissing -= Show;
         }
     }
 

@@ -1,0 +1,496 @@
+fileFormatVersion: 2
+guid: 0384812532318824d8e6d03d94e39d18
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 5849609250520359032
+    second: FrontToolSwing_Empty_03_0
+  - first:
+      213: -6763795227565740696
+    second: FrontToolSwing_Empty_03_1
+  - first:
+      213: -3896915616873897136
+    second: FrontToolSwing_Empty_03_2
+  - first:
+      213: -4495657593602982554
+    second: FrontToolSwing_Empty_03_3
+  - first:
+      213: 525362044591165980
+    second: FrontToolSwing_Empty_03_4
+  - first:
+      213: 6061779393764331091
+    second: FrontToolSwing_Empty_03_5
+  - first:
+      213: -4857443024577640575
+    second: FrontToolSwing_Empty_03_6
+  - first:
+      213: -4588913747444334699
+    second: FrontToolSwing_Empty_03_7
+  - first:
+      213: 1053551995067988060
+    second: FrontToolSwing_Empty_03_8
+  - first:
+      213: 3123648536519782018
+    second: FrontToolSwing_Empty_03_9
+  - first:
+      213: 1591629307525969894
+    second: FrontToolSwing_Empty_03_10
+  - first:
+      213: -3563876912122400128
+    second: FrontToolSwing_Empty_03_11
+  - first:
+      213: -6673761316634101670
+    second: FrontToolSwing_Empty_03_12
+  - first:
+      213: -8831914302169331551
+    second: FrontToolSwing_Empty_03_13
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 9
+  spritePivot: {x: 0.50078124, y: 0.04464286}
+  spritePixelsToUnits: 136.8
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: FrontToolSwing_Empty_03_0
+      rect:
+        serializedVersion: 2
+        x: 3
+        y: 332
+        width: 52
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 870ea1cee9cfd2150800000000000000
+      internalID: 5849609250520359032
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FrontToolSwing_Empty_03_1
+      rect:
+        serializedVersion: 2
+        x: 28
+        y: 12
+        width: 608
+        height: 635
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 86d267f931c2222a0800000000000000
+      internalID: -6763795227565740696
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FrontToolSwing_Empty_03_2
+      rect:
+        serializedVersion: 2
+        x: 6
+        y: 73
+        width: 23
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0532f88a4ef5be9c0800000000000000
+      internalID: -3896915616873897136
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FrontToolSwing_Empty_03_3
+      rect:
+        serializedVersion: 2
+        x: 604
+        y: 55
+        width: 6
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 66db185dc373c91c0800000000000000
+      internalID: -4495657593602982554
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FrontToolSwing_Empty_03_4
+      rect:
+        serializedVersion: 2
+        x: 3
+        y: 30
+        width: 14
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c12545efef57a4700800000000000000
+      internalID: 525362044591165980
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FrontToolSwing_Empty_03_5
+      rect:
+        serializedVersion: 2
+        x: 18
+        y: 33
+        width: 17
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 35e0b10fd34cf1450800000000000000
+      internalID: 6061779393764331091
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FrontToolSwing_Empty_03_6
+      rect:
+        serializedVersion: 2
+        x: 604
+        y: 41
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 187c9531e45e69cb0800000000000000
+      internalID: -4857443024577640575
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FrontToolSwing_Empty_03_7
+      rect:
+        serializedVersion: 2
+        x: 15
+        y: 24
+        width: 11
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59f7ca28247e050c0800000000000000
+      internalID: -4588913747444334699
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FrontToolSwing_Empty_03_8
+      rect:
+        serializedVersion: 2
+        x: 53
+        y: 18
+        width: 20
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c587e6225f7fe9e00800000000000000
+      internalID: 1053551995067988060
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FrontToolSwing_Empty_03_9
+      rect:
+        serializedVersion: 2
+        x: 3
+        y: 1
+        width: 21
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28e2e6e4bcd695b20800000000000000
+      internalID: 3123648536519782018
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FrontToolSwing_Empty_03_10
+      rect:
+        serializedVersion: 2
+        x: 18
+        y: 0
+        width: 11
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e7bf212c6a961610800000000000000
+      internalID: 1591629307525969894
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FrontToolSwing_Empty_03_11
+      rect:
+        serializedVersion: 2
+        x: 28
+        y: 0
+        width: 10
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0827ab5a4d09a8ec0800000000000000
+      internalID: -3563876912122400128
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FrontToolSwing_Empty_03_12
+      rect:
+        serializedVersion: 2
+        x: 62
+        y: 5
+        width: 11
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a58f74e01790263a0800000000000000
+      internalID: -6673761316634101670
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FrontToolSwing_Empty_03_13
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 9
+        width: 10
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a841845cbcbe6580800000000000000
+      internalID: -8831914302169331551
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      FrontToolSwing_Empty_03_0: 5849609250520359032
+      FrontToolSwing_Empty_03_1: -6763795227565740696
+      FrontToolSwing_Empty_03_10: 1591629307525969894
+      FrontToolSwing_Empty_03_11: -3563876912122400128
+      FrontToolSwing_Empty_03_12: -6673761316634101670
+      FrontToolSwing_Empty_03_13: -8831914302169331551
+      FrontToolSwing_Empty_03_2: -3896915616873897136
+      FrontToolSwing_Empty_03_3: -4495657593602982554
+      FrontToolSwing_Empty_03_4: 525362044591165980
+      FrontToolSwing_Empty_03_5: 6061779393764331091
+      FrontToolSwing_Empty_03_6: -4857443024577640575
+      FrontToolSwing_Empty_03_7: -4588913747444334699
+      FrontToolSwing_Empty_03_8: 1053551995067988060
+      FrontToolSwing_Empty_03_9: 3123648536519782018
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

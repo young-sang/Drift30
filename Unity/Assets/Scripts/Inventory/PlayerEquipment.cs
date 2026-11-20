@@ -14,6 +14,9 @@ public class PlayerEquipment : MonoBehaviour
     [Tooltip("줍기·채집 동안에는 바꾸지 않는다")]
     [SerializeField] private PlayerPickup pickup;
 
+    [Tooltip("제작대 놓기 중의 우클릭은 놓기 취소에만 쓴다 (FIX-01)")]
+    [SerializeField] private PlayerPlacer placer;
+
     // EquipSlot 값을 번호로 쓴다 (손·모자·옷·가방)
     private readonly ItemData[] slots = new ItemData[4];
 
@@ -84,7 +87,8 @@ public class PlayerEquipment : MonoBehaviour
 
     private bool IsBusy()
     {
-        return (toolUse != null && toolUse.IsSwinging) || (pickup != null && pickup.IsPicking);
+        return (toolUse != null && toolUse.IsSwinging) || (pickup != null && pickup.IsPicking)
+            || (placer != null && placer.BlocksRightClick);
     }
 
     private bool IsValid(EquipSlot slot)

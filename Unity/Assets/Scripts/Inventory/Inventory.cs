@@ -123,6 +123,19 @@ public class Inventory : MonoBehaviour
         return item;
     }
 
+    // 정한 칸을 통째로 꺼낸다 (버리기, FIX-01). 빈 칸이면 빈 Slot
+    public Slot TakeAll(int index)
+    {
+        if (index < 0 || index >= Slots.Length || Slots[index].IsEmpty)
+        {
+            return new Slot();
+        }
+        Slot taken = Slots[index];
+        Slots[index] = new Slot();
+        Changed?.Invoke(index);
+        return taken;
+    }
+
     // 정한 칸이 비어 있을 때만 하나를 넣는다 (바꿔 든 도구를 방금 빈 칸에 돌려놓기, INV-02)
     public bool TryPutAt(int index, ItemData item)
     {

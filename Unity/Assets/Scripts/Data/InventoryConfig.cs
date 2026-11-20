@@ -42,6 +42,17 @@ public class InventoryConfig : ScriptableObject
     [Tooltip("빈 전용 칸에 흐리게 보일 이름. EquipSlot 순서(손·모자·옷·가방)와 같게")]
     [SerializeField] private string[] equipLabels = { "손", "모자", "옷", "가방" };
 
+    [Header("버리기 (FIX-01)")]
+    [Tooltip("버린 아이템이 플레이어에게서 떨어지는 최소 거리 (칸)")]
+    [SerializeField] private float dropDistanceMin = 0.3f;
+
+    [Tooltip("버린 아이템이 플레이어에게서 떨어지는 최대 거리 (칸)")]
+    [SerializeField] private float dropDistanceMax = 0.6f;
+
+    [Tooltip("끌고 가는 아이콘의 투명도와, 그동안 원래 칸 아이콘의 투명도")]
+    [SerializeField] private float dragIconAlpha = 0.85f;
+    [SerializeField] private float dragSourceAlpha = 0.35f;
+
     [Header("안내")]
     [SerializeField] private string fullMessage = "인벤토리가 가득 찼다";
 
@@ -60,6 +71,10 @@ public class InventoryConfig : ScriptableObject
     public float FlashSeconds => flashSeconds;
     public string FullMessage => fullMessage;
     public float EquipGap => equipGap;
+    public float DropDistanceMin => dropDistanceMin;
+    public float DropDistanceMax => dropDistanceMax;
+    public float DragIconAlpha => dragIconAlpha;
+    public float DragSourceAlpha => dragSourceAlpha;
     public int EquipSlotCount => equipLabels.Length;
 
     public string EquipLabel(EquipSlot slot)
@@ -92,5 +107,7 @@ public class InventoryConfig : ScriptableObject
         flashSeconds = Mathf.Max(0f, flashSeconds);
         messageSeconds = Mathf.Max(0.1f, messageSeconds);
         equipGap = Mathf.Max(0f, equipGap);
+        dropDistanceMin = Mathf.Max(0f, dropDistanceMin);
+        dropDistanceMax = Mathf.Max(dropDistanceMin, dropDistanceMax);
     }
 }

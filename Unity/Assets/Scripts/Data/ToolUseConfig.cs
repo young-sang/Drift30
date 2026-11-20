@@ -29,7 +29,27 @@ public class ToolUseConfig : ScriptableObject
     [Tooltip("타격 순간의 클립 위치. 도끼날이 대상에 닿는 SideSwing_06: 0.78")]
     [SerializeField] private float clipImpact = 0.78f;
 
+    [Header("안내 (GAME_SPEC 5-2, FIX-01)")]
+    [Tooltip("손 닿는 곳에 나무가 있는데 돌도끼가 없을 때")]
+    [SerializeField] private string needAxeMessage = "도끼가 필요하다";
+
+    [Tooltip("손 닿는 곳에 돌무더기가 있는데 곡괭이가 없을 때")]
+    [SerializeField] private string needPickaxeMessage = "곡괭이가 필요하다";
+
     public float Reach => reach;
+
+    public string NeedToolMessage(PlayerToolCarry.Tool tool)
+    {
+        switch (tool)
+        {
+            case PlayerToolCarry.Tool.StoneAxe:
+                return needAxeMessage;
+            case PlayerToolCarry.Tool.Pickaxe:
+                return needPickaxeMessage;
+            default:
+                return string.Empty;
+        }
+    }
     public float ClipRaiseEnd => clipRaiseEnd;
     public float ClipImpact => clipImpact;
     public float RaiseSeconds => raiseSeconds;

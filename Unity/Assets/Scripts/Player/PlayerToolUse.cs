@@ -23,12 +23,16 @@ public class PlayerToolUse : MonoBehaviour
     private static readonly int FrontSwingState = Animator.StringToHash("Base Layer.FrontToolSwing");
     private static readonly int BackSwingState = Animator.StringToHash("Base Layer.BackToolSwing");
 
-    // 옆이면 도구를 따로 그리는 측면 클립(PlayerToolCarry), 앞·뒤면 도끼가 그려진 몸 클립을 쓴다
+    // 옆이면 측면 휘두르기 클립(PlayerToolCarry), 앞·뒤면 몸 클립을 쓴다.
+    // 앞·뒤 몸 프레임은 PlayerToolCarry가 빈손 그림으로 바꾸고 든 도구를 얹는다 (FIX-01)
     private bool bodySwing;
 
     public event Action<Choppable> SwingStarted;
     public event Action<Choppable> Hit;
     public event Action SwingEnded;
+
+    // 손 닿는 곳에 대상은 있는데 든 도구가 맞지 않을 때 안내 문구 (GAME_SPEC 5-2, FIX-01)
+    public event Action<string> ToolMissing;
 
     public bool IsSwinging { get; private set; }
 
@@ -64,21 +68,24 @@ public class PlayerToolUse : MonoBehaviour
         {
             return;
         }
-        Choppable target = FindTarget();
+        PlayerToolCarry.Tool tool = toolCarry.EquippedTool;
+        Choppable target = tool == PlayerToolCarry.Tool.EmptyHand ? null : FindNearest(true, tool);
         if (target != null)
         {
             StartCoroutine(Swing(target));
+            return;
+        }
+        // 맞는 도구가 없어 아무 반응이 없으면 이유를 모르므로, 가장 가까운 대상이 원하는 도구를 알린다
+        Choppable other = FindNearest(false, tool);
+        if (other != null)
+        {
+            ToolMissing?.Invoke(config.NeedToolMessage(other.RequiredTool));
         }
     }
 
-    // 든 도구와 짝이 맞고 손이 닿는 대상 중 가장 가까운 것
-    private Choppable FindTarget()
+    // 손이 닿는 대상 중 가장 가까운 것. matchTool이면 든 도구와 짝이 맞는 것만
+    private Choppable FindNearest(bool matchTool, PlayerToolCarry.Tool tool)
     {
-        PlayerToolCarry.Tool tool = toolCarry.EquippedTool;
-        if (tool == PlayerToolCarry.Tool.EmptyHand)
-        {
-            return null;
-        }
         Vector3 origin = transform.position;
         // 큰 충돌체도 놓치지 않게 넉넉히 모은 뒤 겉면 거리로 다시 거른다
         int count = Physics.OverlapSphereNonAlloc(origin, config.Reach + 2f, nearby, ~0, QueryTriggerInteraction.Collide);
@@ -88,7 +95,7 @@ public class PlayerToolUse : MonoBehaviour
         {
             Choppable candidate = nearby[i].GetComponentInParent<Choppable>();
             // 다 캔 대상(그루터기)은 Choppable이 꺼져 있어 고르지 않는다 (GAT-01)
-            if (candidate == null || !candidate.isActiveAndEnabled || candidate.RequiredTool != tool)
+            if (candidate == null || !candidate.isActiveAndEnabled || (matchTool && candidate.RequiredTool != tool))
             {
                 continue;
             }
@@ -140,7 +147,7 @@ public class PlayerToolUse : MonoBehaviour
     {
         if (bodySwing)
         {
-            // 앞·뒤 휘두르기 그림에는 도끼가 그려져 있다. 몸 프레임이 도구 자세 목록에 없어 손의 도구 그림은 저절로 숨는다
+            // 몸 프레임만 고르면 도구 자세 목록(ToolCarryPoses)이 빈손 그림과 든 도구의 손잡이·각도를 맞춘다
             directionalAnimation.HoldOverride(FrontSwingState, BackSwingState, FrontSwingState, clipTime);
             return;
         }

@@ -34,6 +34,9 @@ public class PlayerPlacer : MonoBehaviour
     private float bestDistance;
     private float stuckTime;
 
+    // 놓기를 취소한 우클릭이 손을 뗄 때 칸의 우클릭(들기)으로 또 쓰이지 않게 막는다 (FIX-01)
+    private bool swallowRightClick;
+
     // 놓지 못하고 그만둘 때 안내 ("갈 수 없다" 등). UI가 구독한다
     public event Action<string> Failed;
 
@@ -41,6 +44,9 @@ public class PlayerPlacer : MonoBehaviour
     public event Action<GameObject> Placed;
 
     public bool IsPlacing => state != State.Idle;
+
+    // 지금의 우클릭을 다른 곳(인벤토리·전용 칸)이 쓰면 안 되는지. 놓는 중이거나, 놓기를 취소한 그 우클릭일 때
+    public bool BlocksRightClick => IsPlacing || swallowRightClick;
 
     // 놓는 제작법으로 자리 고르기를 시작한다. 이미 고르던 것이 있으면 바꾼다
     public bool Begin(RecipeData placeRecipe)
@@ -118,14 +124,20 @@ public class PlayerPlacer : MonoBehaviour
 
     private void Update()
     {
+        Mouse mouse = Mouse.current;
+        // 칸의 우클릭은 손을 뗄 때 일어나므로, 뗀 다음 프레임까지 막아 둔다
+        if (swallowRightClick && (mouse == null || (!mouse.rightButton.isPressed && !mouse.rightButton.wasReleasedThisFrame)))
+        {
+            swallowRightClick = false;
+        }
         if (state == State.Idle)
         {
             return;
         }
-        Mouse mouse = Mouse.current;
         if (mouse != null && mouse.rightButton.wasPressedThisFrame)
         {
             Cancel();
+            swallowRightClick = true;
             return;
         }
         if (state == State.Previewing)
