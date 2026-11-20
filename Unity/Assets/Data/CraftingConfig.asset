@@ -17,6 +17,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: c03c33ff2b8cc7e4bb860dc22cd2f904, type: 2}
   - {fileID: 11400000, guid: d1ae2300706d4ba4b936530b37b39b67, type: 2}
   - {fileID: 11400000, guid: 40193a04f3c1e8f4fa984fcac1a9300b, type: 2}
+  - {fileID: 11400000, guid: 1d3c7782548dc4740b490183d3e74b71, type: 2}
   panelWidth: 320
   rowHeight: 72
   rowSpacing: 6
