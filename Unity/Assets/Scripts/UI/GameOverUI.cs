@@ -11,10 +11,14 @@ public class GameOverUI : MonoBehaviour
     [SerializeField] private RectTransform panel;
     [SerializeField] private Font font;
 
+    [Tooltip("있으면 버틴 기간을 날짜로 보여 준다 (TIM-01)")]
+    [SerializeField] private TimeManager timeManager;
+
     [SerializeField] private Color dimColor = new Color(0f, 0f, 0f, 0.75f);
     [SerializeField] private Color buttonColor = new Color(0.55f, 0.42f, 0.28f, 1f);
 
     private Text survivedLabel;
+    private Text titleLabel;
 
     private void Awake()
     {
@@ -45,8 +49,17 @@ public class GameOverUI : MonoBehaviour
 
     private void Show(float survivedSeconds)
     {
-        int total = Mathf.FloorToInt(survivedSeconds);
-        survivedLabel.text = string.Format(config.SurvivedFormat, total / 60, total % 60);
+        if (timeManager != null)
+        {
+            // "N일째에 쓰러졌다" 한 줄로 보여 준다
+            titleLabel.text = string.Format(timeManager.Config.FellFormat, timeManager.Day);
+            survivedLabel.text = string.Empty;
+        }
+        else
+        {
+            int total = Mathf.FloorToInt(survivedSeconds);
+            survivedLabel.text = string.Format(config.SurvivedFormat, total / 60, total % 60);
+        }
         panel.gameObject.SetActive(true);
         panel.SetAsLastSibling();
     }
@@ -61,8 +74,8 @@ public class GameOverUI : MonoBehaviour
         // 아래 제작 목록·인벤토리를 누를 수 없게 화면 전체가 클릭을 받는다
         dim.raycastTarget = true;
 
-        Text title = NewText("Title", 64, new Vector2(0f, 90f), new Vector2(800f, 90f));
-        title.text = config.GameOverTitle;
+        titleLabel = NewText("Title", 64, new Vector2(0f, 90f), new Vector2(1000f, 90f));
+        titleLabel.text = config.GameOverTitle;
         survivedLabel = NewText("Survived", 32, new Vector2(0f, 10f), new Vector2(800f, 50f));
 
         RectTransform buttonRect = NewRect("Restart", panel);
