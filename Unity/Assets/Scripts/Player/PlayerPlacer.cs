@@ -64,6 +64,14 @@ public class PlayerPlacer : MonoBehaviour
         {
             part.enabled = false;
         }
+        // 미리보기는 모습만 보여 준다. 모닥불처럼 놓이면 움직이는 동작(불 붙기·빛)은 끈다 (CRF-03)
+        foreach (MonoBehaviour behaviour in ghost.GetComponentsInChildren<MonoBehaviour>())
+        {
+            if (!(behaviour is CameraFacingSprite))
+            {
+                behaviour.enabled = false;
+            }
+        }
         ghost.GetComponentsInChildren(ghostRenderers);
         state = State.Previewing;
         return true;
