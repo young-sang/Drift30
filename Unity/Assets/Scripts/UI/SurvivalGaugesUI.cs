@@ -3,7 +3,8 @@ using UnityEngine.UI;
 
 // 화면 오른쪽 위 둥근 게이지 2개(배고픔·체력)와 빨리 감기 표시 (세부 기획서 SUR-01 Q2·Q5).
 // 남은 양만큼 원이 시계 방향으로 차고 가운데에 숫자. 경고 기준 이하면 빨강과 원래 색을 오간다.
-// 게이지 그림이 오기 전에는 원 그림을 코드로 만든다.
+// 차오르는 원은 코드로 만들고, 그 위에 테두리 그림과 가운데 아이콘을 얹는다. 숫자는 게이지 아래에 둔다.
+// 테두리·아이콘 그림을 비우면 예전처럼 가운데 숫자와 아래 이름 글자로 대신한다.
 public class SurvivalGaugesUI : MonoBehaviour
 {
     private const int CircleSize = 256;
@@ -13,6 +14,15 @@ public class SurvivalGaugesUI : MonoBehaviour
     [SerializeField] private SurvivalConfig config;
     [SerializeField] private RectTransform root;
     [SerializeField] private Font font;
+
+    [Header("그림 (SUR-01)")]
+    [Tooltip("게이지 둥근 테두리")]
+    [SerializeField] private Sprite frameSprite;
+    [SerializeField] private Sprite hungerIcon;
+    [SerializeField] private Sprite healthIcon;
+
+    [Tooltip("가운데 아이콘 크기 (게이지 지름 대비)")]
+    [SerializeField] private float iconRatio = 0.5f;
 
     [SerializeField] private Color backColor = new Color(0.1f, 0.08f, 0.06f, 0.8f);
     [SerializeField] private Color innerColor = new Color(0.16f, 0.12f, 0.09f, 0.95f);
@@ -41,8 +51,8 @@ public class SurvivalGaugesUI : MonoBehaviour
         root.sizeDelta = new Vector2(d * 2f + config.GaugeSpacing, d + d * 0.6f);
 
         // 왼쪽부터 배고픔·체력
-        hunger = BuildGauge("Hunger", circle, 0f, config.HungerColor, config.HungerLabel);
-        health = BuildGauge("Health", circle, d + config.GaugeSpacing, config.HealthColor, config.HealthLabel);
+        hunger = BuildGauge("Hunger", circle, 0f, config.HungerColor, config.HungerLabel, hungerIcon);
+        health = BuildGauge("Health", circle, d + config.GaugeSpacing, config.HealthColor, config.HealthLabel, healthIcon);
 
         speedLabel = NewText("Speed", root, Mathf.RoundToInt(d * 0.26f), TextAnchor.UpperRight);
         RectTransform rect = speedLabel.rectTransform;
@@ -90,7 +100,7 @@ public class SurvivalGaugesUI : MonoBehaviour
         gauge.Value.text = Mathf.CeilToInt(value).ToString();
     }
 
-    private Gauge BuildGauge(string name, Sprite circle, float x, Color color, string label)
+    private Gauge BuildGauge(string name, Sprite circle, float x, Color color, string label, Sprite icon)
     {
         float d = config.GaugeDiameter;
         RectTransform rect = NewRect(name, root);
@@ -106,23 +116,42 @@ public class SurvivalGaugesUI : MonoBehaviour
         fill.fillOrigin = (int)Image.Origin360.Top;
         fill.fillClockwise = true;
         NewCircle("Inner", rect, circle, innerColor, innerRatio);
+        if (frameSprite != null)
+        {
+            NewCircle("Frame", rect, frameSprite, Color.white, 1f);
+        }
 
-        Text value = NewText("Value", rect, Mathf.RoundToInt(d * 0.3f), TextAnchor.MiddleCenter);
-        value.rectTransform.anchorMin = Vector2.zero;
-        value.rectTransform.anchorMax = Vector2.one;
-        value.rectTransform.offsetMin = value.rectTransform.offsetMax = Vector2.zero;
-
-        // 아이콘 그림이 오기 전에는 이름 글자를 게이지 아래에 둔다
-        Text caption = NewText("Label", rect, Mathf.RoundToInt(d * 0.2f), TextAnchor.UpperCenter);
-        RectTransform nameRect = caption.rectTransform;
-        nameRect.anchorMin = new Vector2(0f, 0f);
-        nameRect.anchorMax = new Vector2(1f, 0f);
-        nameRect.pivot = new Vector2(0.5f, 1f);
-        nameRect.anchoredPosition = new Vector2(0f, -2f);
-        nameRect.sizeDelta = new Vector2(0f, d * 0.28f);
-        caption.text = label;
-
+        Text value;
+        if (icon != null)
+        {
+            // 가운데에는 아이콘, 숫자는 게이지 아래
+            Image iconImage = NewCircle("Icon", rect, icon, Color.white, iconRatio);
+            iconImage.preserveAspect = true;
+            value = NewBelow(rect, "Value", Mathf.RoundToInt(d * 0.24f));
+        }
+        else
+        {
+            // 그림이 없으면 가운데 숫자, 아래에 이름 글자
+            value = NewText("Value", rect, Mathf.RoundToInt(d * 0.3f), TextAnchor.MiddleCenter);
+            value.rectTransform.anchorMin = Vector2.zero;
+            value.rectTransform.anchorMax = Vector2.one;
+            value.rectTransform.offsetMin = value.rectTransform.offsetMax = Vector2.zero;
+            NewBelow(rect, "Label", Mathf.RoundToInt(d * 0.2f)).text = label;
+        }
         return new Gauge { Fill = fill, Value = value, BaseColor = color };
+    }
+
+    private Text NewBelow(RectTransform gauge, string name, int size)
+    {
+        float d = config.GaugeDiameter;
+        Text text = NewText(name, gauge, size, TextAnchor.UpperCenter);
+        RectTransform rect = text.rectTransform;
+        rect.anchorMin = new Vector2(0f, 0f);
+        rect.anchorMax = new Vector2(1f, 0f);
+        rect.pivot = new Vector2(0.5f, 1f);
+        rect.anchoredPosition = new Vector2(0f, -2f);
+        rect.sizeDelta = new Vector2(0f, d * 0.3f);
+        return text;
     }
 
     private Image NewCircle(string name, RectTransform parent, Sprite circle, Color color, float scale)
