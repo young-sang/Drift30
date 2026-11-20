@@ -28,7 +28,12 @@ public class ItemData : ScriptableObject
     [Tooltip("플레이어 전용 칸 중 들어갈 칸 (INV-02). 돌도끼·곡괭이 = Hand. 재료는 None")]
     [SerializeField] private EquipSlot equipSlot = EquipSlot.None;
 
+    [Tooltip("먹으면 차는 배고픔 (FOD-01). 0이면 먹을 수 없다. GAME_SPEC 5-4 열매: 12")]
+    [SerializeField] private float hungerRestore;
+
     public string Id => id;
+    public float HungerRestore => hungerRestore;
+    public bool IsFood => hungerRestore > 0f;
     public EquipSlot EquipSlot => equipSlot;
     public PlayerToolCarry.Tool ToolKind => toolKind;
     public string DisplayName => displayName;

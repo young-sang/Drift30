@@ -22,6 +22,10 @@ public class FloatingMessageUI : MonoBehaviour
     [Tooltip("도구가 필요하다 안내(FIX-01). 비우면 받지 않는다")]
     [SerializeField] private PlayerToolUse toolUse;
 
+    [Tooltip("먹기 안내(FOD-01). 비우면 받지 않는다")]
+    [SerializeField] private HeldItem held;
+    [SerializeField] private SurvivalConfig survivalConfig;
+
     [Tooltip("안내를 띄울 기준(플레이어). 이 위치 위쪽에 띄운다")]
     [SerializeField] private Transform anchor;
 
@@ -52,6 +56,10 @@ public class FloatingMessageUI : MonoBehaviour
         {
             toolUse.ToolMissing += Show;
         }
+        if (held != null)
+        {
+            held.Ate += ShowAte;
+        }
         label.enabled = false;
     }
 
@@ -75,11 +83,20 @@ public class FloatingMessageUI : MonoBehaviour
         {
             toolUse.ToolMissing -= Show;
         }
+        if (held != null)
+        {
+            held.Ate -= ShowAte;
+        }
     }
 
     private void ShowCrafted(RecipeData recipe)
     {
         Show(string.Format(craftingConfig.CraftedFormat, recipe.ResultCount, recipe.Result.DisplayName));
+    }
+
+    private void ShowAte(ItemData food, float amount)
+    {
+        Show(string.Format(survivalConfig.AteFormat, Mathf.RoundToInt(amount)));
     }
 
     private void ShowFull()

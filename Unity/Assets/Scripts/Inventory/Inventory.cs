@@ -123,6 +123,17 @@ public class Inventory : MonoBehaviour
         return item;
     }
 
+    // 칸 내용을 그대로 바꾼다 (커서에 든 것 놓기·바꾸기, FOD-01). 개수는 최대 스택을 넘지 않게 부르는 쪽이 맞춘다
+    public void SetSlot(int index, Slot slot)
+    {
+        if (index < 0 || index >= Slots.Length)
+        {
+            return;
+        }
+        Slots[index] = slot.IsEmpty ? new Slot() : slot;
+        Changed?.Invoke(index);
+    }
+
     // 정한 칸을 통째로 꺼낸다 (버리기, FIX-01). 빈 칸이면 빈 Slot
     public Slot TakeAll(int index)
     {

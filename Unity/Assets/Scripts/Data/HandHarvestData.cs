@@ -14,6 +14,9 @@ public class HandHarvestData : ScriptableObject
     [Tooltip("다시 자라는 데 걸리는 시간 (초). GAME_SPEC 5-2 섬유: 120")]
     [SerializeField] private float regrowSeconds = 120f;
 
+    [Tooltip("끄면 한 번 뜯은 뒤 다시 자라지 않는다 (FOD-01 열매 덤불: 재생성은 맵 생성 단계에서)")]
+    [SerializeField] private bool regrows = true;
+
     [Tooltip("다 자란 모습")]
     [SerializeField] private Sprite grownSprite;
 
@@ -29,6 +32,7 @@ public class HandHarvestData : ScriptableObject
     public ItemData YieldItem => yieldItem;
     public int YieldCount => yieldCount;
     public float RegrowSeconds => regrowSeconds;
+    public bool Regrows => regrows;
     public Sprite GrownSprite => grownSprite;
     public float GrownScale => grownScale;
     public Sprite HarvestedSprite => harvestedSprite;

@@ -19,6 +19,9 @@ public class InventoryBarUI : MonoBehaviour
     [Tooltip("끌어서 칸 줄 밖에 놓은 칸을 버린다 (FIX-01)")]
     [SerializeField] private ItemDropper dropper;
 
+    [Tooltip("칸 클릭으로 커서에 들기·놓기 (FOD-01)")]
+    [SerializeField] private HeldItem held;
+
     [Tooltip("칸들을 담을 줄. 아래 가운데에 붙여 둔다")]
     [SerializeField] private RectTransform bar;
 
@@ -45,6 +48,7 @@ public class InventoryBarUI : MonoBehaviour
     private sealed class SlotInput : MonoBehaviour, IPointerClickHandler, IBeginDragHandler, IDragHandler, IEndDragHandler
     {
         public Action RightClicked;
+        public Action LeftClicked;
         public Action<PointerEventData> DragBegan;
         public Action<PointerEventData> Dragged;
         public Action<PointerEventData> DragEnded;
@@ -54,6 +58,10 @@ public class InventoryBarUI : MonoBehaviour
             if (eventData.button == PointerEventData.InputButton.Right)
             {
                 RightClicked?.Invoke();
+            }
+            else if (eventData.button == PointerEventData.InputButton.Left)
+            {
+                LeftClicked?.Invoke();
             }
         }
 
@@ -135,7 +143,8 @@ public class InventoryBarUI : MonoBehaviour
             frame.color = frameColor;
             int index = i;
             SlotInput input = slot.gameObject.AddComponent<SlotInput>();
-            input.RightClicked = () => equipment.TryEquipFromInventory(index);
+            input.RightClicked = () => RightClick(index);
+            input.LeftClicked = () => LeftClick(index);
             input.DragBegan = e => BeginDrag(index, e);
             input.Dragged = MoveDrag;
             input.DragEnded = EndDrag;
@@ -180,9 +189,36 @@ public class InventoryBarUI : MonoBehaviour
         dragIcon.enabled = false;
     }
 
+    // 커서가 비었으면 그 칸을 들고, 들고 있으면 그 칸에 놓는다(합치기·바꾸기 포함)
+    private void LeftClick(int index)
+    {
+        if (held.HasItem)
+        {
+            held.PlaceAt(index);
+        }
+        else
+        {
+            held.PickUp(index);
+        }
+    }
+
+    // 들고 있으면 원래 칸으로 되돌리고, 비었으면 도구 들기 (INV-02)
+    private void RightClick(int index)
+    {
+        if (held.HasItem)
+        {
+            held.ReturnToOrigin();
+        }
+        else
+        {
+            equipment.TryEquipFromInventory(index);
+        }
+    }
+
     private void BeginDrag(int index, PointerEventData eventData)
     {
-        if (inventory.GetSlot(index).IsEmpty)
+        // 커서에 든 동안에는 끌어서 버리기를 하지 않는다 (땅 클릭으로 버림)
+        if (held.HasItem || inventory.GetSlot(index).IsEmpty)
         {
             return;
         }
