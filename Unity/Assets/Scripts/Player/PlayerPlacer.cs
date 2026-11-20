@@ -1,0 +1,260 @@
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
+
+// 제작대처럼 땅에 놓는 것을 마우스로 고른 칸에 놓는다 (세부 기획서 CRF-02).
+// 반투명 미리보기가 마우스가 가리키는 칸을 따라다니고, 놓을 수 있으면 초록·없으면 빨강.
+// 왼쪽 클릭한 칸이 손 닿는 거리 밖이면 곧장 걸어가서 닿을 때 놓는다. 재료는 놓이는 순간에만 뺀다.
+// 우클릭·걷는 중 이동 키는 취소. 걸어가다 막혀 오래 다가가지 못해도 그만둔다(길 찾기는 하지 않음).
+public class PlayerPlacer : MonoBehaviour
+{
+    private enum State
+    {
+        Idle,
+        Previewing,
+        Walking
+    }
+
+    [SerializeField] private PlacementConfig config;
+    [SerializeField] private Crafter crafter;
+    [SerializeField] private PlayerMover mover;
+    [SerializeField] private IslandMap map;
+    [SerializeField] private Camera worldCamera;
+
+    [Tooltip("놓인 것을 담을 부모")]
+    [SerializeField] private Transform placedParent;
+
+    private readonly List<SpriteRenderer> ghostRenderers = new List<SpriteRenderer>();
+    private State state;
+    private RecipeData recipe;
+    private GameObject ghost;
+    private Vector2Int targetCell;
+    private float bestDistance;
+    private float stuckTime;
+
+    // 놓지 못하고 그만둘 때 안내 ("갈 수 없다" 등). UI가 구독한다
+    public event Action<string> Failed;
+
+    // 놓였을 때 (놓인 오브젝트)
+    public event Action<GameObject> Placed;
+
+    public bool IsPlacing => state != State.Idle;
+
+    // 놓는 제작법으로 자리 고르기를 시작한다. 이미 고르던 것이 있으면 바꾼다
+    public bool Begin(RecipeData placeRecipe)
+    {
+        if (placeRecipe == null || !placeRecipe.IsPlaceable)
+        {
+            return false;
+        }
+        Cancel();
+        recipe = placeRecipe;
+        ghost = Instantiate(placeRecipe.PlacePrefab);
+        ghost.name = placeRecipe.PlacePrefab.name + "_Preview";
+        // 미리보기는 부딪히지도, 놓기 검사에 걸리지도 않게 충돌을 끈다
+        foreach (Collider part in ghost.GetComponentsInChildren<Collider>())
+        {
+            part.enabled = false;
+        }
+        ghost.GetComponentsInChildren(ghostRenderers);
+        state = State.Previewing;
+        return true;
+    }
+
+    public void Cancel()
+    {
+        if (state == State.Walking)
+        {
+            mover.StopAutoMove();
+        }
+        if (ghost != null)
+        {
+            Destroy(ghost);
+        }
+        ghost = null;
+        ghostRenderers.Clear();
+        recipe = null;
+        state = State.Idle;
+    }
+
+    // 지도 밖·바다, 충돌체(나무·돌무더기·다른 놓인 것·플레이어), 건초·떨어진 아이템이 없는 칸만
+    public bool CanPlaceAt(Vector2Int cell)
+    {
+        if (!map.IsLand(cell.x, cell.y))
+        {
+            return false;
+        }
+        Vector3 center = CellCenter(cell);
+        float half = config.CellCheckHalf;
+        Collider[] hits = Physics.OverlapBox(center + Vector3.up * 0.6f, new Vector3(half, 0.45f, half),
+            Quaternion.identity, ~0, QueryTriggerInteraction.Ignore);
+        if (hits.Length > 0)
+        {
+            return false;
+        }
+        foreach (HandHarvestable harvestable in HandHarvestable.Active)
+        {
+            if (InCell(harvestable.transform.position, center))
+            {
+                return false;
+            }
+        }
+        foreach (WorldItem item in WorldItem.Active)
+        {
+            if (InCell(item.transform.position, center))
+            {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    private void OnDisable()
+    {
+        Cancel();
+    }
+
+    private void Update()
+    {
+        if (state == State.Idle)
+        {
+            return;
+        }
+        Mouse mouse = Mouse.current;
+        if (mouse != null && mouse.rightButton.wasPressedThisFrame)
+        {
+            Cancel();
+            return;
+        }
+        if (state == State.Previewing)
+        {
+            UpdatePreview(mouse);
+        }
+        else
+        {
+            UpdateWalking();
+        }
+    }
+
+    private void UpdatePreview(Mouse mouse)
+    {
+        if (mouse == null || !TryGetMouseCell(mouse.position.ReadValue(), out Vector2Int cell))
+        {
+            return;
+        }
+        bool valid = CanPlaceAt(cell);
+        ghost.transform.position = CellCenter(cell);
+        Tint(valid ? config.ValidColor : config.InvalidColor);
+        // 왼쪽 목록 등 화면 UI 위에서 누른 클릭은 받지 않는다
+        if (!valid || !mouse.leftButton.wasPressedThisFrame || IsPointerOverUI())
+        {
+            return;
+        }
+        targetCell = cell;
+        if (PlanarDistance(cell) <= config.Reach)
+        {
+            PlaceNow();
+            return;
+        }
+        state = State.Walking;
+        bestDistance = PlanarDistance(cell);
+        stuckTime = 0f;
+    }
+
+    private void UpdateWalking()
+    {
+        // 플레이어가 직접 움직이면 놓기를 그만둔다
+        if (mover.HasMoveInput)
+        {
+            Cancel();
+            return;
+        }
+        float distance = PlanarDistance(targetCell);
+        if (distance <= config.Reach)
+        {
+            mover.StopAutoMove();
+            PlaceNow();
+            return;
+        }
+        Vector3 offset = CellCenter(targetCell) - transform.position;
+        mover.SetAutoMove(new Vector2(offset.x, offset.z).normalized);
+
+        // 벽에 막혀 제자리걸음이면 시간을 센다
+        if (distance < bestDistance - config.ProgressEpsilon)
+        {
+            bestDistance = distance;
+            stuckTime = 0f;
+        }
+        else
+        {
+            stuckTime += Time.deltaTime;
+            if (stuckTime > config.StuckSeconds)
+            {
+                Cancel();
+                Failed?.Invoke(config.CantReachMessage);
+            }
+        }
+    }
+
+    private void PlaceNow()
+    {
+        // 걸어가는 사이 그 칸이 막혔거나 재료가 없어졌으면 놓지 않는다
+        if (!CanPlaceAt(targetCell) || !crafter.TryConsume(recipe))
+        {
+            Cancel();
+            Failed?.Invoke(config.CantPlaceMessage);
+            return;
+        }
+        GameObject placed = Instantiate(recipe.PlacePrefab, CellCenter(targetCell), Quaternion.identity, placedParent);
+        placed.name = recipe.PlacePrefab.name;
+        Cancel();
+        Placed?.Invoke(placed);
+    }
+
+    private bool TryGetMouseCell(Vector2 screen, out Vector2Int cell)
+    {
+        cell = default;
+        Ray ray = worldCamera.ScreenPointToRay(screen);
+        Plane ground = new Plane(Vector3.up, Vector3.zero);
+        if (!ground.Raycast(ray, out float enter))
+        {
+            return false;
+        }
+        Vector3 point = ray.GetPoint(enter);
+        cell = new Vector2Int(Mathf.FloorToInt(point.x), Mathf.FloorToInt(point.z));
+        return true;
+    }
+
+    private void Tint(Color color)
+    {
+        foreach (SpriteRenderer part in ghostRenderers)
+        {
+            part.color = color;
+        }
+    }
+
+    private float PlanarDistance(Vector2Int cell)
+    {
+        Vector3 offset = CellCenter(cell) - transform.position;
+        offset.y = 0f;
+        return offset.magnitude;
+    }
+
+    private static bool IsPointerOverUI()
+    {
+        return EventSystem.current != null && EventSystem.current.IsPointerOverGameObject();
+    }
+
+    private static bool InCell(Vector3 position, Vector3 center)
+    {
+        return Mathf.Abs(position.x - center.x) < 0.5f && Mathf.Abs(position.z - center.z) < 0.5f;
+    }
+
+    // 섬 칸 (x, z)는 [x, x+1] × [z, z+1]을 덮는다 (IslandGround)
+    private static Vector3 CellCenter(Vector2Int cell)
+    {
+        return new Vector3(cell.x + 0.5f, 0f, cell.y + 0.5f);
+    }
+}

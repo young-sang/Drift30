@@ -20,7 +20,12 @@ public class RecipeData : ScriptableObject
     [Tooltip("재료. CRF-01 돌도끼: 나뭇가지 2 + 조약돌 1, 곡괭이: 나뭇가지 2 + 조약돌 2")]
     [SerializeField] private Ingredient[] ingredients = new Ingredient[0];
 
+    [Tooltip("땅에 놓는 제작법이면 놓을 프리팹 (CRF-02 제작대). 있으면 결과를 인벤토리에 넣지 않고 놓기로 들어간다. 결과 아이템은 이름·아이콘에만 쓴다")]
+    [SerializeField] private GameObject placePrefab;
+
     public ItemData Result => result;
+    public GameObject PlacePrefab => placePrefab;
+    public bool IsPlaceable => placePrefab != null;
     public int ResultCount => resultCount;
     public Ingredient[] Ingredients => ingredients;
 
