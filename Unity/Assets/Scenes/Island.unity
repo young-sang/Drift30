@@ -3743,6 +3743,7 @@ MonoBehaviour:
   frameSprite: {fileID: 21300000, guid: 2cb897cbf3ac4b1ab1a75e7c48a80670, type: 3}
   handSprite: {fileID: 21300000, guid: 55817570f5164c56a104a6f3c3cb7057, type: 3}
   dialSprite: {fileID: 21300000, guid: 63c41385b3024c6293c20aa2b5eba0be, type: 3}
+  bandSprite: {fileID: 21300000, guid: 85b22b72b02040678866ce60ab185a52, type: 3}
   backColor: {r: 0.1, g: 0.08, b: 0.06, a: 0.8}
   innerColor: {r: 0.16, g: 0.12, b: 0.09, a: 0.95}
   handColor: {r: 0.95, g: 0.92, b: 0.85, a: 1}

@@ -21,10 +21,10 @@ MonoBehaviour:
   nightBrightness: 0.15
   nightColor: {r: 0.02, g: 0.03, b: 0.12, a: 1}
   clockDiameter: 96
-  dawnColor: {r: 0.73, g: 0.47, b: 0.31, a: 1}
-  dayColor: {r: 0.73, g: 0.61, b: 0.35, a: 1}
-  duskColor: {r: 0.55, g: 0.28, b: 0.19, a: 1}
-  nightSegmentColor: {r: 0.23, g: 0.28, b: 0.37, a: 1}
+  dawnColor: {r: 0.62, g: 0.55, b: 0.46, a: 1}
+  dayColor: {r: 0.75, g: 0.70, b: 0.59, a: 1}
+  duskColor: {r: 0.53, g: 0.45, b: 0.39, a: 1}
+  nightSegmentColor: {r: 0.35, g: 0.36, b: 0.35, a: 1}
   dayFormat: "{0}\uC77C\uC9F8"
   duskMessage: "\uD574\uAC00 \uC9C4\uB2E4"
   fellFormat: "{0}\uC77C\uC9F8\uC5D0 \uC4F0\uB7EC\uC84C\uB2E4"

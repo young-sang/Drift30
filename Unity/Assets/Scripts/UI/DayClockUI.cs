@@ -15,6 +15,7 @@ public class DayClockUI : MonoBehaviour
     [SerializeField] private Sprite frameSprite;
     [SerializeField] private Sprite handSprite;
     [SerializeField] private Sprite dialSprite;
+    [SerializeField] private Sprite bandSprite;
 
     [SerializeField] private Color backColor = new Color(0.1f, 0.08f, 0.06f, 0.8f);
     [SerializeField] private Color innerColor = new Color(0.16f, 0.12f, 0.09f, 0.95f);
@@ -43,10 +44,11 @@ public class DayClockUI : MonoBehaviour
         Sprite circle = UiShapes.Circle;
         NewImage("Back", root, circle, backColor, Vector2.one * d);
         float len = config.DayLength;
-        Segment(circle, d, 0f, config.DawnEnd, len, config.DawnColor);
-        Segment(circle, d, config.DawnEnd, config.DayEnd, len, config.DayColor);
-        Segment(circle, d, config.DayEnd, config.DuskEnd, len, config.DuskColor);
-        Segment(circle, d, config.DuskEnd, len, len, config.NightSegmentColor);
+        Sprite band = bandSprite != null ? bandSprite : circle;
+        Segment(band, d, 0f, config.DawnEnd, len, config.DawnColor);
+        Segment(band, d, config.DawnEnd, config.DayEnd, len, config.DayColor);
+        Segment(band, d, config.DayEnd, config.DuskEnd, len, config.DuskColor);
+        Segment(band, d, config.DuskEnd, len, len, config.NightSegmentColor);
         // 바늘: 아래쪽 끝이 가운데에 오고 위로 뻗는다. 안쪽 원 아래에 두어 고리 위로만 보이게 해 날짜를 가리지 않는다
         Image handImage = NewImage("Hand", root, handSprite, handSprite != null ? Color.white : handColor,
             handSprite != null ? Vector2.one * d : new Vector2(d * 0.05f, d * 0.46f));
@@ -88,9 +90,9 @@ public class DayClockUI : MonoBehaviour
     }
 
     // 맨 위에서 시계 방향으로 [from, to) 구간만 칠한 고리 조각
-    private void Segment(Sprite circle, float d, float from, float to, float length, Color color)
+    private void Segment(Sprite band, float d, float from, float to, float length, Color color)
     {
-        Image image = NewImage("Segment", root, circle, color, Vector2.one * d * 0.94f);
+        Image image = NewImage("Segment", root, band, color, Vector2.one * d * 0.94f);
         image.type = Image.Type.Filled;
         image.fillMethod = Image.FillMethod.Radial360;
         image.fillOrigin = (int)Image.Origin360.Top;
