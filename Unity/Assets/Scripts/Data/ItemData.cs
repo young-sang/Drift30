@@ -25,7 +25,11 @@ public class ItemData : ScriptableObject
     [Tooltip("도구라면 손에 들었을 때의 도구 종류 (CRF-01). 도구가 아니면 EmptyHand")]
     [SerializeField] private PlayerToolCarry.Tool toolKind = PlayerToolCarry.Tool.EmptyHand;
 
+    [Tooltip("플레이어 전용 칸 중 들어갈 칸 (INV-02). 돌도끼·곡괭이 = Hand. 재료는 None")]
+    [SerializeField] private EquipSlot equipSlot = EquipSlot.None;
+
     public string Id => id;
+    public EquipSlot EquipSlot => equipSlot;
     public PlayerToolCarry.Tool ToolKind => toolKind;
     public string DisplayName => displayName;
     public Sprite WorldSprite => worldSprite;
