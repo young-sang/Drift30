@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   id: berry
   displayName: "\uC5F4\uB9E4"
-  worldSprite: {fileID: 21300000, guid: 768f320ad1745ab4eb8101f52db26f74, type: 3}
+  worldSprite: {fileID: 21300000, guid: 9ca2a7743dda44da9ce97813b3b466f2, type: 3}
   worldWidth: 0.35
   icon: {fileID: 0}
   maxStack: 20
