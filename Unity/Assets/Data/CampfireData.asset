@@ -15,7 +15,7 @@ MonoBehaviour:
   burnSeconds: 480
   lightRadius: 3
   lightFeather: 1
-  burningSprite: {fileID: 21300000, guid: 5b13ee4ae8e87fd47a62ef7ad018aca2, type: 3}
-  outSprite: {fileID: 21300000, guid: c747afc985879614898aa48b7e3c411b, type: 3}
-  flickerAmount: 0.03
+  burningSprite: {fileID: 21300000, guid: 835f611fbc0f42a3ae7a0a2a79b22280, type: 3}
+  outSprite: {fileID: 21300000, guid: 1030595c545f40b0be3b8583615ce50d, type: 3}
+  flickerAmount: 0
   flickerSpeed: 6

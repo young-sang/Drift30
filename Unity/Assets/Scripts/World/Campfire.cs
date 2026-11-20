@@ -10,6 +10,9 @@ public class Campfire : MonoBehaviour
     [SerializeField] private SpriteRenderer visual;
     [SerializeField] private NightLight nightLight;
 
+    [Tooltip("불꽃이 흔들리는 그림 애니메이션 (장작 모닥불 8프레임). 꺼지면 멈춘다. 비우면 크기 흔들림만 쓴다")]
+    [SerializeField] private Animator flameAnimator;
+
     private float burnOutAt;
     private Vector3 baseScale;
 
@@ -31,6 +34,10 @@ public class Campfire : MonoBehaviour
         IsBurning = true;
         burnOutAt = Time.time + data.BurnSeconds;
         visual.sprite = data.BurningSprite;
+        if (flameAnimator != null)
+        {
+            flameAnimator.enabled = true;
+        }
         nightLight.TurnOn(data.LightRadius, data.LightFeather);
     }
 
@@ -53,6 +60,11 @@ public class Campfire : MonoBehaviour
     private void BurnOut()
     {
         IsBurning = false;
+        // 애니메이션이 그림을 덮어쓰지 않게 먼저 멈춘다
+        if (flameAnimator != null)
+        {
+            flameAnimator.enabled = false;
+        }
         visual.sprite = data.OutSprite;
         visual.transform.localScale = baseScale;
         nightLight.TurnOff();
