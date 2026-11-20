@@ -3740,14 +3740,12 @@ MonoBehaviour:
   gaugeConfig: {fileID: 11400000, guid: d659cab264dabe0469168282653cdc59, type: 2}
   root: {fileID: 1240002787}
   font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
-  frameSprite: {fileID: 21300000, guid: 2cb897cbf3ac4b1ab1a75e7c48a80670, type: 3}
-  handSprite: {fileID: 21300000, guid: 55817570f5164c56a104a6f3c3cb7057, type: 3}
-  dialSprite: {fileID: 21300000, guid: 63c41385b3024c6293c20aa2b5eba0be, type: 3}
-  bandSprite: {fileID: 21300000, guid: 85b22b72b02040678866ce60ab185a52, type: 3}
-  backColor: {r: 0.1, g: 0.08, b: 0.06, a: 0.8}
-  innerColor: {r: 0.16, g: 0.12, b: 0.09, a: 0.95}
-  handColor: {r: 0.95, g: 0.92, b: 0.85, a: 1}
-  innerRatio: 0.57
+  frameSprite: {fileID: 21300000, guid: b0e6a915b924479a8ac936437565f2ee, type: 3}
+  handSprite: {fileID: 21300000, guid: 4d4cd5b25a0b40219fee35936232e66c, type: 3}
+  dawnSprite: {fileID: 21300000, guid: cfcf57ebcb3b4209b68465be658457e7, type: 3}
+  daySprite: {fileID: 21300000, guid: f14204f4f4ea48ddb2c1a4162108457f, type: 3}
+  duskSprite: {fileID: 21300000, guid: 69e5bcf07a1c4faaac16900ed47a920b, type: 3}
+  nightSprite: {fileID: 21300000, guid: 38920567c15941dd9983b7dd49b0e273, type: 3}
 --- !u!1 &1431445909
 GameObject:
   m_ObjectHideFlags: 0

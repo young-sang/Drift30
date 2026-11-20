@@ -2,8 +2,7 @@ using UnityEngine;
 using UnityEngine.UI;
 
 // 오른쪽 위 둥근 시계 (세부 기획서 TIM-01 Q3, 굶지마식).
-// 안쪽 고리가 새벽·낮·해질녘·밤 구간 색으로 나뉘고, 바늘이 하루에 한 바퀴 돈다(맨 위 = 새벽 시작). 가운데 날짜.
-// 생존 게이지 묶음의 왼쪽에 놓는다. 테두리·바늘 그림을 비우면 코드로 그린 원과 막대로 대신한다.
+// 항해 시계의 눈금과 기호가 시간대를 나타낸다. 바늘은 맨 위에서 시작해 하루에 한 바퀴 돈다.
 public class DayClockUI : MonoBehaviour
 {
     [SerializeField] private TimeManager timeManager;
@@ -11,19 +10,17 @@ public class DayClockUI : MonoBehaviour
     [SerializeField] private RectTransform root;
     [SerializeField] private Font font;
 
-    [Header("그림 (없으면 코드 모양)")]
+    [Header("시계 그림")]
     [SerializeField] private Sprite frameSprite;
     [SerializeField] private Sprite handSprite;
-    [SerializeField] private Sprite dialSprite;
-    [SerializeField] private Sprite bandSprite;
+    [SerializeField] private Sprite dawnSprite;
+    [SerializeField] private Sprite daySprite;
+    [SerializeField] private Sprite duskSprite;
+    [SerializeField] private Sprite nightSprite;
 
-    [SerializeField] private Color backColor = new Color(0.1f, 0.08f, 0.06f, 0.8f);
-    [SerializeField] private Color innerColor = new Color(0.16f, 0.12f, 0.09f, 0.95f);
-    [SerializeField] private Color handColor = new Color(0.95f, 0.92f, 0.85f);
-
-    [Tooltip("가운데 어두운 원 크기 (지름 대비)")]
-    [SerializeField] private float innerRatio = 0.6f;
-
+    private static readonly Color Ivory = new Color(1f, 0.94f, 0.8f);
+    private static readonly Color Engraved = new Color(0.65f, 0.59f, 0.48f);
+    private Image[] phaseMarks;
     private RectTransform hand;
     private Text dayLabel;
     private int shownDay = -1;
@@ -41,42 +38,54 @@ public class DayClockUI : MonoBehaviour
             -(gaugeConfig.GaugeMargin - (d - gaugeConfig.GaugeDiameter) * 0.5f));
         root.sizeDelta = new Vector2(d, d);
 
-        Sprite circle = UiShapes.Circle;
-        NewImage("Back", root, circle, backColor, Vector2.one * d);
+        NewImage("Face", root, frameSprite != null ? frameSprite : UiShapes.Circle,
+            frameSprite != null ? Color.white : new Color(0.13f, 0.15f, 0.16f), Vector2.one * d);
         float len = config.DayLength;
-        Sprite band = bandSprite != null ? bandSprite : circle;
-        Segment(band, d, 0f, config.DawnEnd, len, config.DawnColor);
-        Segment(band, d, config.DawnEnd, config.DayEnd, len, config.DayColor);
-        Segment(band, d, config.DayEnd, config.DuskEnd, len, config.DuskColor);
-        Segment(band, d, config.DuskEnd, len, len, config.NightSegmentColor);
-        // 바늘: 아래쪽 끝이 가운데에 오고 위로 뻗는다. 안쪽 원 아래에 두어 고리 위로만 보이게 해 날짜를 가리지 않는다
-        Image handImage = NewImage("Hand", root, handSprite, handSprite != null ? Color.white : handColor,
-            handSprite != null ? Vector2.one * d : new Vector2(d * 0.05f, d * 0.46f));
-        hand = handImage.rectTransform;
-        hand.pivot = handSprite != null ? new Vector2(0.5f, 0.5f) : new Vector2(0.5f, 0f);
-        if (handSprite != null)
-        {
-            handImage.preserveAspect = true;
-        }
-        NewImage("Inner", root, dialSprite != null ? dialSprite : circle,
-            dialSprite != null ? Color.white : innerColor, Vector2.one * d * innerRatio);
+        phaseMarks = new Image[4];
+        AddPhase(TimeManager.Phase.Dawn, dawnSprite, d, 0f, config.DawnEnd, len);
+        AddPhase(TimeManager.Phase.Day, daySprite, d, config.DawnEnd, config.DayEnd, len);
+        AddPhase(TimeManager.Phase.Dusk, duskSprite, d, config.DayEnd, config.DuskEnd, len);
+        AddPhase(TimeManager.Phase.Night, nightSprite, d, config.DuskEnd, len, len);
 
-        if (frameSprite != null)
+        // 바늘을 바깥쪽에 두어 날짜와 시간대 기호 영역을 비운다.
+        hand = NewRect("Hand", root);
+        hand.anchorMin = hand.anchorMax = new Vector2(0.5f, 0.5f);
+        hand.sizeDelta = Vector2.one * d;
+        if (handSprite == null)
         {
-            NewImage("Frame", root, frameSprite, Color.white, Vector2.one * d);
+            NewImage("Needle", hand, null, Ivory, new Vector2(d * 0.03f, d * 0.09f))
+                .rectTransform.anchoredPosition = Vector2.up * (d * 0.39f);
+        }
+        else
+        {
+            NewImage("Needle", hand, handSprite, Color.white, Vector2.one * d);
         }
 
         RectTransform labelRect = NewRect("Day", root);
-        labelRect.anchorMin = Vector2.zero;
-        labelRect.anchorMax = Vector2.one;
-        labelRect.offsetMin = labelRect.offsetMax = Vector2.zero;
+        labelRect.anchorMin = labelRect.anchorMax = new Vector2(0.5f, 0.5f);
+        labelRect.sizeDelta = new Vector2(d * 0.43f, d * 0.36f);
         dayLabel = labelRect.gameObject.AddComponent<Text>();
         dayLabel.font = font;
-        dayLabel.fontSize = Mathf.RoundToInt(d * 0.3f);
+        dayLabel.fontSize = Mathf.RoundToInt(d * 0.32f);
+        dayLabel.resizeTextForBestFit = true;
+        dayLabel.resizeTextMinSize = 1;
+        dayLabel.resizeTextMaxSize = dayLabel.fontSize;
+        dayLabel.fontStyle = FontStyle.Bold;
         dayLabel.alignment = TextAnchor.MiddleCenter;
-        dayLabel.color = new Color(1f, 0.94f, 0.8f);
+        dayLabel.color = Ivory;
         dayLabel.raycastTarget = false;
         labelRect.gameObject.AddComponent<Outline>().effectColor = new Color(0f, 0f, 0f, 0.9f);
+    }
+
+    private void OnEnable()
+    {
+        timeManager.PhaseStarted += HighlightPhase;
+        HighlightPhase(timeManager.CurrentPhase);
+    }
+
+    private void OnDisable()
+    {
+        timeManager.PhaseStarted -= HighlightPhase;
     }
 
     private void LateUpdate()
@@ -89,16 +98,38 @@ public class DayClockUI : MonoBehaviour
         }
     }
 
-    // 맨 위에서 시계 방향으로 [from, to) 구간만 칠한 고리 조각
-    private void Segment(Sprite band, float d, float from, float to, float length, Color color)
+    // 구간 시작 눈금과 구간 가운데 기호를 실제 시간 경계에 맞춘다.
+    private void AddPhase(TimeManager.Phase phase, Sprite sprite, float diameter, float from, float to, float length)
     {
-        Image image = NewImage("Segment", root, band, color, Vector2.one * d * 0.94f);
-        image.type = Image.Type.Filled;
-        image.fillMethod = Image.FillMethod.Radial360;
-        image.fillOrigin = (int)Image.Origin360.Top;
-        image.fillClockwise = true;
-        image.fillAmount = (to - from) / length;
-        image.rectTransform.localRotation = Quaternion.Euler(0f, 0f, -from / length * 360f);
+        float start = from / length;
+        RectTransform tick = NewImage(phase + "Boundary", root, null, Engraved,
+            new Vector2(diameter * 0.018f, diameter * 0.055f)).rectTransform;
+        tick.anchoredPosition = PositionOnFace(start, diameter * 0.355f);
+        tick.localRotation = Quaternion.Euler(0f, 0f, -start * 360f);
+
+        Image mark = NewImage(phase.ToString(), root, sprite, Engraved, Vector2.one * diameter * 0.17f);
+        mark.enabled = sprite != null;
+        mark.rectTransform.anchoredPosition = PositionOnFace((from + to) / (2f * length), diameter * 0.275f);
+        phaseMarks[(int)phase] = mark;
+    }
+
+    private void HighlightPhase(TimeManager.Phase phase)
+    {
+        // Play 중 스크립트가 다시 로드되면 이전 시계에는 기호가 없을 수 있다.
+        if (phaseMarks == null)
+        {
+            return;
+        }
+        for (int i = 0; i < phaseMarks.Length; i++)
+        {
+            phaseMarks[i].color = i == (int)phase ? Ivory : Engraved;
+        }
+    }
+
+    private static Vector2 PositionOnFace(float progress, float distance)
+    {
+        float angle = progress * 2f * Mathf.PI;
+        return new Vector2(Mathf.Sin(angle), Mathf.Cos(angle)) * distance;
     }
 
     private static Image NewImage(string name, RectTransform parent, Sprite sprite, Color color, Vector2 size)
