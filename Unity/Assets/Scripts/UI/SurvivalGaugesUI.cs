@@ -7,8 +7,6 @@ using UnityEngine.UI;
 // 테두리·아이콘 그림을 비우면 예전처럼 가운데 숫자와 아래 이름 글자로 대신한다.
 public class SurvivalGaugesUI : MonoBehaviour
 {
-    private const int CircleSize = 256;
-
     [SerializeField] private SurvivalStats stats;
     [SerializeField] private GameSpeed gameSpeed;
     [SerializeField] private SurvivalConfig config;
@@ -43,7 +41,7 @@ public class SurvivalGaugesUI : MonoBehaviour
 
     private void Awake()
     {
-        Sprite circle = MakeCircle();
+        Sprite circle = UiShapes.Circle;
         float d = config.GaugeDiameter;
         root.anchorMin = root.anchorMax = new Vector2(1f, 1f);
         root.pivot = new Vector2(1f, 1f);
@@ -185,27 +183,5 @@ public class SurvivalGaugesUI : MonoBehaviour
         GameObject go = new GameObject(name, typeof(RectTransform));
         go.transform.SetParent(parent, false);
         return (RectTransform)go.transform;
-    }
-
-    // 가장자리를 부드럽게 한 흰 원
-    private static Sprite MakeCircle()
-    {
-        var texture = new Texture2D(CircleSize, CircleSize, TextureFormat.RGBA32, false);
-        texture.wrapMode = TextureWrapMode.Clamp;
-        float r = CircleSize * 0.5f;
-        var pixels = new Color32[CircleSize * CircleSize];
-        for (int y = 0; y < CircleSize; y++)
-        {
-            for (int x = 0; x < CircleSize; x++)
-            {
-                float dx = x + 0.5f - r;
-                float dy = y + 0.5f - r;
-                float alpha = Mathf.Clamp01(r - Mathf.Sqrt(dx * dx + dy * dy));
-                pixels[y * CircleSize + x] = new Color32(255, 255, 255, (byte)(alpha * 255));
-            }
-        }
-        texture.SetPixels32(pixels);
-        texture.Apply();
-        return Sprite.Create(texture, new Rect(0, 0, CircleSize, CircleSize), new Vector2(0.5f, 0.5f));
     }
 }

@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f87a0b059db374043911c59638fc24b6, type: 3}
+  m_Name: TimeConfig
+  m_EditorClassIdentifier: Assembly-CSharp::TimeConfig
+  dayLength: 480
+  lengthMultiplier: 1
+  dawnEnd: 40
+  dayEnd: 280
+  duskEnd: 340
+  dawnStartBrightness: 0.3
+  nightBrightness: 0.15
+  nightColor: {r: 0.02, g: 0.03, b: 0.12, a: 1}
+  clockDiameter: 96
+  dawnColor: {r: 0.95, g: 0.72, b: 0.45, a: 1}
+  dayColor: {r: 0.95, g: 0.85, b: 0.35, a: 1}
+  duskColor: {r: 0.9, g: 0.45, b: 0.25, a: 1}
+  nightSegmentColor: {r: 0.2, g: 0.25, b: 0.5, a: 1}
+  dayFormat: "{0}\uC77C\uC9F8"
+  duskMessage: "\uD574\uAC00 \uC9C4\uB2E4"
+  fellFormat: "{0}\uC77C\uC9F8\uC5D0 \uC4F0\uB7EC\uC84C\uB2E4"
+  bannerSeconds: 2
+  bannerFadeSeconds: 0.5
