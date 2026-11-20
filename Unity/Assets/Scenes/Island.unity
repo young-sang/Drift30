@@ -3479,6 +3479,10 @@ MonoBehaviour:
   config: {fileID: 11400000, guid: d659cab264dabe0469168282653cdc59, type: 2}
   root: {fileID: 1478693888}
   font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
+  frameSprite: {fileID: 21300000, guid: 2cb897cbf3ac4b1ab1a75e7c48a80670, type: 3}
+  hungerIcon: {fileID: 21300000, guid: aaf4c75db9fd40eeb31b9bca36050aed, type: 3}
+  healthIcon: {fileID: 21300000, guid: ec8548194c3e4d6590dfa6b90ef69f2a, type: 3}
+  iconRatio: 0.5
   backColor: {r: 0.1, g: 0.08, b: 0.06, a: 0.8}
   innerColor: {r: 0.16, g: 0.12, b: 0.09, a: 0.95}
   innerRatio: 0.7
