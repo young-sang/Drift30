@@ -14,6 +14,7 @@ public class DayClockUI : MonoBehaviour
     [Header("그림 (없으면 코드 모양)")]
     [SerializeField] private Sprite frameSprite;
     [SerializeField] private Sprite handSprite;
+    [SerializeField] private Sprite dialSprite;
 
     [SerializeField] private Color backColor = new Color(0.1f, 0.08f, 0.06f, 0.8f);
     [SerializeField] private Color innerColor = new Color(0.16f, 0.12f, 0.09f, 0.95f);
@@ -47,7 +48,7 @@ public class DayClockUI : MonoBehaviour
         Segment(circle, d, config.DayEnd, config.DuskEnd, len, config.DuskColor);
         Segment(circle, d, config.DuskEnd, len, len, config.NightSegmentColor);
         // 바늘: 아래쪽 끝이 가운데에 오고 위로 뻗는다. 안쪽 원 아래에 두어 고리 위로만 보이게 해 날짜를 가리지 않는다
-        Image handImage = NewImage("Hand", root, handSprite, handColor,
+        Image handImage = NewImage("Hand", root, handSprite, handSprite != null ? Color.white : handColor,
             handSprite != null ? Vector2.one * d : new Vector2(d * 0.05f, d * 0.46f));
         hand = handImage.rectTransform;
         hand.pivot = handSprite != null ? new Vector2(0.5f, 0.5f) : new Vector2(0.5f, 0f);
@@ -55,7 +56,8 @@ public class DayClockUI : MonoBehaviour
         {
             handImage.preserveAspect = true;
         }
-        NewImage("Inner", root, circle, innerColor, Vector2.one * d * innerRatio);
+        NewImage("Inner", root, dialSprite != null ? dialSprite : circle,
+            dialSprite != null ? Color.white : innerColor, Vector2.one * d * innerRatio);
 
         if (frameSprite != null)
         {
@@ -70,7 +72,7 @@ public class DayClockUI : MonoBehaviour
         dayLabel.font = font;
         dayLabel.fontSize = Mathf.RoundToInt(d * 0.3f);
         dayLabel.alignment = TextAnchor.MiddleCenter;
-        dayLabel.color = Color.white;
+        dayLabel.color = new Color(1f, 0.94f, 0.8f);
         dayLabel.raycastTarget = false;
         labelRect.gameObject.AddComponent<Outline>().effectColor = new Color(0f, 0f, 0f, 0.9f);
     }
