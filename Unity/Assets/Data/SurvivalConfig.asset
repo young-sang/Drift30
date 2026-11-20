@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8e6eff8ff4de2db4ab4f63944a53fbac, type: 3}
+  m_Name: SurvivalConfig
+  m_EditorClassIdentifier: Assembly-CSharp::SurvivalConfig
+  maxValue: 100
+  hungerDecay: 0.125
+  starveDamage: 1
+  healthRegen: 0.1
+  regenThreshold: 50
+  hungerMultiplier: 1
+  damageMultiplier: 1
+  regenMultiplier: 1
+  warningThreshold: 20
+  warningBlinkSeconds: 0.5
+  gaugeDiameter: 80
+  gaugeSpacing: 12
+  gaugeMargin: 24
+  hungerColor: {r: 0.95, g: 0.6, b: 0.2, a: 1}
+  healthColor: {r: 0.45, g: 0.8, b: 0.35, a: 1}
+  warningColor: {r: 0.95, g: 0.2, b: 0.15, a: 1}
+  hungerLabel: "\uBC30\uACE0\uD514"
+  healthLabel: "\uCCB4\uB825"
+  speeds:
+  - 1
+  - 5
+  - 20
+  gameOverTitle: "\uC4F0\uB7EC\uC84C\uB2E4"
+  survivedFormat: "{0}\uBD84 {1}\uCD08 \uBC84\uD300"
+  restartText: "\uB2E4\uC2DC \uD558\uAE30"
