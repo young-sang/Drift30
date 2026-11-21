@@ -45,20 +45,46 @@ public class SurvivalStats : MonoBehaviour
 
         float healthChange = 0f;
         bool inDarkness = darkness != null && darkness.InDanger;
-        if (inDarkness)
-        {
-            healthChange -= config.DarknessDamage * dt;
-        }
         if (Hunger <= 0f)
         {
             healthChange -= config.StarveDamage * dt;
         }
-        // 굶거나 어둠 피해를 받는 중에는 회복하지 않는다 (SUR-02)
+        // 굶거나 어둠 속에 있는 동안에는 회복하지 않는다 (SUR-02)
         else if (!inDarkness && Hunger >= config.RegenThreshold)
         {
             healthChange += config.HealthRegen * dt;
         }
-        Health = Mathf.Clamp(Health + healthChange, 0f, config.MaxValue);
+        ChangeHealth(healthChange);
+    }
+
+    private void OnEnable()
+    {
+        if (darkness != null)
+        {
+            darkness.Struck += HandleStruck;
+        }
+    }
+
+    private void OnDisable()
+    {
+        if (darkness != null)
+        {
+            darkness.Struck -= HandleStruck;
+        }
+    }
+
+    // 어둠 속 "무언가"의 타격 (SUR-02)
+    private void HandleStruck(float damage)
+    {
+        if (!dead)
+        {
+            ChangeHealth(-damage);
+        }
+    }
+
+    private void ChangeHealth(float amount)
+    {
+        Health = Mathf.Clamp(Health + amount, 0f, config.MaxValue);
         Changed?.Invoke();
 
         if (Health <= 0f)

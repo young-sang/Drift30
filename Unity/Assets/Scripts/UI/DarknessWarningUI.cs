@@ -10,6 +10,7 @@ public class DarknessWarningUI : MonoBehaviour
     [SerializeField] private Image edge;
 
     private float shownAt;
+    private float struckAt = -999f;
 
     private void Awake()
     {
@@ -21,18 +22,25 @@ public class DarknessWarningUI : MonoBehaviour
     private void OnEnable()
     {
         darkness.DangerChanged += HandleDangerChanged;
+        darkness.Struck += HandleStruck;
         HandleDangerChanged(darkness.InDanger);
     }
 
     private void OnDisable()
     {
         darkness.DangerChanged -= HandleDangerChanged;
+        darkness.Struck -= HandleStruck;
     }
 
     private void HandleDangerChanged(bool inDanger)
     {
         edge.enabled = inDanger;
         shownAt = Time.time;
+    }
+
+    private void HandleStruck(float damage)
+    {
+        struckAt = Time.time;
     }
 
     private void Update()
@@ -46,6 +54,9 @@ public class DarknessWarningUI : MonoBehaviour
         float pulse = 0.7f - 0.3f * Mathf.Cos(phase);
         Color color = config.DarknessEdgeColor;
         color.a *= pulse;
+        // 맞은 순간에는 거의 불투명하게 확 진해졌다가 원래대로 돌아온다
+        float flash = 1f - Mathf.Clamp01((Time.time - struckAt) / config.DarknessHitFlashSeconds);
+        color.a = Mathf.Lerp(color.a, 0.95f, flash);
         edge.color = color;
     }
 }

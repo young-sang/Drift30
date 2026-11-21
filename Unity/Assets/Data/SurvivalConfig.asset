@@ -17,8 +17,10 @@ MonoBehaviour:
   starveDamage: 1
   healthRegen: 0.1
   regenThreshold: 50
-  darknessDamage: 0.5
+  darknessHitDamage: 50
   darknessGrace: 3
+  darknessHitInterval: 3
+  darknessHitFlashSeconds: 0.6
   darknessEdgeColor: {r: 0.7, g: 0.05, b: 0.05, a: 0.45}
   darknessPulseSeconds: 1.6
   hungerMultiplier: 1

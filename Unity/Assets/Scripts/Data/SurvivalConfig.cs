@@ -21,11 +21,17 @@ public class SurvivalConfig : ScriptableObject
     [SerializeField] private float regenThreshold = 50f;
 
     [Header("어둠 (SUR-02)")]
-    [Tooltip("밤에 불빛 밖에 있을 때 체력이 초당 줄어드는 양. SUR-02: 0.5 (불 없는 밤 = 70)")]
-    [SerializeField] private float darknessDamage = 0.5f;
+    [Tooltip("밤에 불빛 밖에서 '무언가'에게 한 대 맞을 때 잃는 체력. SUR-02 피드백 ②: 50 (가득 찬 체력도 2대면 쓰러짐)")]
+    [SerializeField] private float darknessHitDamage = 50f;
 
-    [Tooltip("어둠에 들어간 뒤 피해가 시작되기까지 (초). 불빛 경계를 잠깐 넘나들어도 바로 깎이지 않게. SUR-02: 3")]
+    [Tooltip("어둠에 들어간 뒤 첫 타격까지 (초). 불빛 경계를 잠깐 넘나들어도 바로 맞지 않게. SUR-02: 3")]
     [SerializeField] private float darknessGrace = 3f;
+
+    [Tooltip("어둠에 계속 있을 때 다음 타격까지 (초). SUR-02 피드백 ②: 3")]
+    [SerializeField] private float darknessHitInterval = 3f;
+
+    [Tooltip("맞는 순간 테두리가 진해졌다 돌아오는 시간 (초)")]
+    [SerializeField] private float darknessHitFlashSeconds = 0.6f;
 
     [Tooltip("어둠 피해 중 화면 가장자리 테두리 색 (알파 = 가장 진할 때)")]
     [SerializeField] private Color darknessEdgeColor = new Color(0.7f, 0.05f, 0.05f, 0.45f);
@@ -75,8 +81,10 @@ public class SurvivalConfig : ScriptableObject
     public float StarveDamage => starveDamage * damageMultiplier;
     public float HealthRegen => healthRegen * regenMultiplier;
     public float RegenThreshold => regenThreshold;
-    public float DarknessDamage => darknessDamage * darknessMultiplier;
+    public float DarknessHitDamage => darknessHitDamage * darknessMultiplier;
     public float DarknessGrace => darknessGrace;
+    public float DarknessHitInterval => darknessHitInterval;
+    public float DarknessHitFlashSeconds => darknessHitFlashSeconds;
     public Color DarknessEdgeColor => darknessEdgeColor;
     public float DarknessPulseSeconds => darknessPulseSeconds;
     public float WarningThreshold => warningThreshold;
@@ -107,8 +115,10 @@ public class SurvivalConfig : ScriptableObject
         hungerMultiplier = Mathf.Max(0f, hungerMultiplier);
         damageMultiplier = Mathf.Max(0f, damageMultiplier);
         regenMultiplier = Mathf.Max(0f, regenMultiplier);
-        darknessDamage = Mathf.Max(0f, darknessDamage);
+        darknessHitDamage = Mathf.Max(0f, darknessHitDamage);
         darknessGrace = Mathf.Max(0f, darknessGrace);
+        darknessHitInterval = Mathf.Max(0.1f, darknessHitInterval);
+        darknessHitFlashSeconds = Mathf.Max(0.05f, darknessHitFlashSeconds);
         darknessMultiplier = Mathf.Max(0f, darknessMultiplier);
         darknessPulseSeconds = Mathf.Max(0.1f, darknessPulseSeconds);
         gaugeDiameter = Mathf.Max(16f, gaugeDiameter);
