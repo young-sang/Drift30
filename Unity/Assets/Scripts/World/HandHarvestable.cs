@@ -12,6 +12,9 @@ public class HandHarvestable : MonoBehaviour
     [Tooltip("모습을 바꿀 그림")]
     [SerializeField] private SpriteRenderer visual;
 
+    [Tooltip("다시 자라는 시간 배율 (RES-01). 비우면 1")]
+    [SerializeField] private RegrowthConfig regrowth;
+
     // 켜져 있는 대상 전부. 장면 전체를 뒤지지 않고 가까운 것을 고르려고 둔다
     private static readonly List<HandHarvestable> active = new List<HandHarvestable>();
 
@@ -43,7 +46,7 @@ public class HandHarvestable : MonoBehaviour
         }
         IsReady = false;
         // 게임 시간(배속·멈춤을 따름)으로 잰다
-        regrowAt = Time.time + data.RegrowSeconds;
+        regrowAt = Time.time + data.RegrowSeconds * (regrowth != null ? regrowth.RegrowMultiplier : 1f);
         ShowGrown(false);
         Harvested?.Invoke(this);
     }

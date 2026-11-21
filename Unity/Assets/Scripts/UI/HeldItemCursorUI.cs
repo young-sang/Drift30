@@ -87,6 +87,11 @@ public class HeldItemCursorUI : MonoBehaviour
         {
             return;
         }
+        // 심을 수 있는 것(씨앗)의 땅 클릭은 PlayerPlacer가 심기로 받는다. 버리기는 칸 끌기로 (RES-01)
+        if (mouse.leftButton.wasPressedThisFrame && held.Item.IsPlantable)
+        {
+            return;
+        }
         if (mouse.leftButton.wasPressedThisFrame)
         {
             if (IsOnPlayer(position))

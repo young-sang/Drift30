@@ -31,7 +31,12 @@ public class ItemData : ScriptableObject
     [Tooltip("먹으면 차는 배고픔 (FOD-01). 0이면 먹을 수 없다. GAME_SPEC 5-4 열매: 12")]
     [SerializeField] private float hungerRestore;
 
+    [Tooltip("땅에 심을 수 있으면 심었을 때 놓일 프리팹 (RES-01 나무 씨앗 → 묘목). 비우면 심을 수 없음")]
+    [SerializeField] private GameObject plantPrefab;
+
     public string Id => id;
+    public GameObject PlantPrefab => plantPrefab;
+    public bool IsPlantable => plantPrefab != null;
     public float HungerRestore => hungerRestore;
     public bool IsFood => hungerRestore > 0f;
     public EquipSlot EquipSlot => equipSlot;

@@ -26,7 +26,39 @@ public class ResourceNodeData : ScriptableObject
     [Tooltip("다 캔 뒤 남는 충돌 반지름 (칸). GAT-01 그루터기: 0.3")]
     [SerializeField] private float depletedRadius = 0.3f;
 
+    [Header("씨앗 (RES-01)")]
+    [Tooltip("다 캐면 함께 떨어지는 씨앗. 비우면 없음 (나무 = 나무 씨앗)")]
+    [SerializeField] private ItemData seedItem;
+
+    [Tooltip("씨앗 개수별 확률. 칸 번호 = 개수. RES-01 임시: 0개 0.25, 1개 0.5, 2개 0.25")]
+    [SerializeField] private float[] seedChances = { 0.25f, 0.5f, 0.25f };
+
     public int HitsToHarvest => hitsToHarvest;
+    public ItemData SeedItem => seedItem;
+
+    // 확률표대로 씨앗 개수를 뽑는다. 합이 1이 아니어도 비율로 나눈다
+    public int RollSeedCount()
+    {
+        if (seedItem == null || seedChances == null || seedChances.Length == 0)
+        {
+            return 0;
+        }
+        float total = 0f;
+        foreach (float chance in seedChances)
+        {
+            total += Mathf.Max(0f, chance);
+        }
+        float roll = UnityEngine.Random.value * total;
+        for (int count = 0; count < seedChances.Length; count++)
+        {
+            roll -= Mathf.Max(0f, seedChances[count]);
+            if (roll <= 0f)
+            {
+                return count;
+            }
+        }
+        return seedChances.Length - 1;
+    }
     public ItemData DropItem => dropItem;
     public int DropCount => dropCount;
     public float DropDistanceMin => dropDistanceMin;

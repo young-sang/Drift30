@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0030a692b0189bb458a020934a65f9df, type: 3}
+  m_Name: Item_TreeSeed
+  m_EditorClassIdentifier: Assembly-CSharp::ItemData
+  id: tree_seed
+  displayName: "\uB098\uBB34 \uC528\uC557"
+  worldSprite: {fileID: 21300000, guid: 3a54414124a7497c931c1ae137b6b878, type: 3}
+  worldWidth: 0.35
+  icon: {fileID: 21300000, guid: 3a54414124a7497c931c1ae137b6b878, type: 3}
+  maxStack: 20
+  toolKind: 0
+  equipSlot: -1
+  hungerRestore: 0
+  plantPrefab: {fileID: 6487878870437499169, guid: 109f8d4234c2b5541b322facaed9a18c, type: 3}

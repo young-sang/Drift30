@@ -8,6 +8,7 @@ using UnityEngine.InputSystem;
 // 반투명 미리보기가 마우스가 가리키는 칸을 따라다니고, 놓을 수 있으면 초록·없으면 빨강.
 // 왼쪽 클릭한 칸이 손 닿는 거리 밖이면 곧장 걸어가서 닿을 때 놓는다. 재료는 놓이는 순간에만 뺀다.
 // 우클릭·걷는 중 이동 키는 취소. 걸어가다 막혀 오래 다가가지 못해도 그만둔다(길 찾기는 하지 않음).
+// 씨앗처럼 심을 수 있는 것을 커서에 들면 같은 방식으로 심기 미리보기를 띄우고, 심을 때 커서에서 하나 쓴다 (RES-01).
 public class PlayerPlacer : MonoBehaviour
 {
     private enum State
@@ -26,9 +27,13 @@ public class PlayerPlacer : MonoBehaviour
     [Tooltip("놓인 것을 담을 부모")]
     [SerializeField] private Transform placedParent;
 
+    [Tooltip("커서에 든 씨앗을 심는다 (RES-01)")]
+    [SerializeField] private HeldItem held;
+
     private readonly List<SpriteRenderer> ghostRenderers = new List<SpriteRenderer>();
     private State state;
     private RecipeData recipe;
+    private ItemData plantItem;
     private GameObject ghost;
     private Vector2Int targetCell;
     private float bestDistance;
@@ -57,8 +62,49 @@ public class PlayerPlacer : MonoBehaviour
         }
         Cancel();
         recipe = placeRecipe;
-        ghost = Instantiate(placeRecipe.PlacePrefab);
-        ghost.name = placeRecipe.PlacePrefab.name + "_Preview";
+        StartPreview(placeRecipe.PlacePrefab);
+        return true;
+    }
+
+    // 커서에 든 씨앗으로 심을 자리 고르기를 시작한다
+    public bool BeginPlant(ItemData seed)
+    {
+        if (seed == null || !seed.IsPlantable)
+        {
+            return false;
+        }
+        Cancel();
+        plantItem = seed;
+        StartPreview(seed.PlantPrefab);
+        return true;
+    }
+
+    private void OnEnable()
+    {
+        if (held != null)
+        {
+            held.Changed += HandleHeldChanged;
+        }
+    }
+
+    // 심을 수 있는 것을 들면 심기 미리보기, 내려놓거나 다른 것을 들면 그만둔다
+    private void HandleHeldChanged()
+    {
+        bool holdingPlantable = held.HasItem && held.Item.IsPlantable;
+        if (holdingPlantable && (state == State.Idle || (plantItem != null && plantItem != held.Item)))
+        {
+            BeginPlant(held.Item);
+        }
+        else if (!holdingPlantable && plantItem != null)
+        {
+            Cancel();
+        }
+    }
+
+    private void StartPreview(GameObject prefab)
+    {
+        ghost = Instantiate(prefab);
+        ghost.name = prefab.name + "_Preview";
         // 미리보기는 부딪히지도, 놓기 검사에 걸리지도 않게 충돌을 끈다
         foreach (Collider part in ghost.GetComponentsInChildren<Collider>())
         {
@@ -74,7 +120,6 @@ public class PlayerPlacer : MonoBehaviour
         }
         ghost.GetComponentsInChildren(ghostRenderers);
         state = State.Previewing;
-        return true;
     }
 
     public void Cancel()
@@ -90,6 +135,7 @@ public class PlayerPlacer : MonoBehaviour
         ghost = null;
         ghostRenderers.Clear();
         recipe = null;
+        plantItem = null;
         state = State.Idle;
     }
 
@@ -115,6 +161,13 @@ public class PlayerPlacer : MonoBehaviour
                 return false;
             }
         }
+        foreach (Sapling sapling in Sapling.Active)
+        {
+            if (InCell(sapling.transform.position, center))
+            {
+                return false;
+            }
+        }
         foreach (WorldItem item in WorldItem.Active)
         {
             if (InCell(item.transform.position, center))
@@ -127,6 +180,10 @@ public class PlayerPlacer : MonoBehaviour
 
     private void OnDisable()
     {
+        if (held != null)
+        {
+            held.Changed -= HandleHeldChanged;
+        }
         Cancel();
     }
 
@@ -220,17 +277,29 @@ public class PlayerPlacer : MonoBehaviour
 
     private void PlaceNow()
     {
-        // 걸어가는 사이 그 칸이 막혔거나 재료가 없어졌으면 놓지 않는다
-        if (!CanPlaceAt(targetCell) || !crafter.TryConsume(recipe))
+        // 쓰는 순간 커서가 바뀌어 상태가 풀릴 수 있으므로 놓을 것을 먼저 잡아 둔다
+        RecipeData placingRecipe = recipe;
+        ItemData seed = plantItem;
+        GameObject prefab = seed != null ? seed.PlantPrefab : placingRecipe.PlacePrefab;
+        Vector2Int cell = targetCell;
+        // 걸어가는 사이 그 칸이 막혔거나 재료(씨앗)가 없어졌으면 놓지 않는다
+        bool consumed = CanPlaceAt(cell)
+            && (seed != null ? held.ConsumeOne(seed) : crafter.TryConsume(placingRecipe));
+        if (!consumed)
         {
             Cancel();
             Failed?.Invoke(config.CantPlaceMessage);
             return;
         }
-        GameObject placed = Instantiate(recipe.PlacePrefab, CellCenter(targetCell), Quaternion.identity, placedParent);
-        placed.name = recipe.PlacePrefab.name;
+        GameObject placed = Instantiate(prefab, CellCenter(cell), Quaternion.identity, placedParent);
+        placed.name = prefab.name;
         Cancel();
         Placed?.Invoke(placed);
+        // 씨앗이 커서에 남았으면 이어서 심을 수 있게 다시 미리보기
+        if (seed != null && held.HasItem && held.Item == seed)
+        {
+            BeginPlant(seed);
+        }
     }
 
     private bool TryGetMouseCell(Vector2 screen, out Vector2Int cell)
