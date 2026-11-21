@@ -53,6 +53,13 @@ public class IslandMap : ScriptableObject
         return cells[x, z];
     }
 
+    // 실행 중에 만든 섬 지도로 바꾼다 (MAP-01 섬 생성). 에셋 사본에만 쓴다
+    public void SetRows(string newRows)
+    {
+        rows = newRows;
+        cells = null;
+    }
+
     public bool IsLand(int x, int z)
     {
         return GroundIndex(Get(x, z)) >= 0;
