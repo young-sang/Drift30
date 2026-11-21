@@ -116,6 +116,25 @@ public class HeldItem : MonoBehaviour
         Clear();
     }
 
+    // 커서에 든 것에서 하나를 쓴다 (씨앗 심기, RES-01). 다른 아이템이면 쓰지 않는다
+    public bool ConsumeOne(ItemData item)
+    {
+        if (!HasItem || held.Item != item)
+        {
+            return false;
+        }
+        held.Count--;
+        if (held.Count <= 0)
+        {
+            Clear();
+        }
+        else
+        {
+            Changed?.Invoke();
+        }
+        return true;
+    }
+
     // 배고픔이 가득이어도 먹는다. 넘치는 만큼은 버려진다 (FOD-01 Q2)
     public bool EatOne()
     {

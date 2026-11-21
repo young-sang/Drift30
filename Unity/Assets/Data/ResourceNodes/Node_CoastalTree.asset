@@ -19,3 +19,8 @@ MonoBehaviour:
   dropDistanceMax: 0.9
   depletedSprite: {fileID: 21300000, guid: 0d6240a9bb42453bae0461b87271fb8c, type: 3}
   depletedRadius: 0.3
+  seedItem: {fileID: 11400000, guid: f6d97170313cc3649b1702d84738e36b, type: 2}
+  seedChances:
+  - 0.25
+  - 0.5
+  - 0.25
