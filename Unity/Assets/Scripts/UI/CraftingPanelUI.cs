@@ -7,9 +7,22 @@ using UnityEngine.UI;
 // 평소에는 결과 아이콘만 있는 정사각 칸이 세로로 놓인다. 마우스를 올린 칸만 오른쪽으로 늘어나며
 // 이름·재료(아이콘 + 가진/필요)·[만들기]가 나타난다. 재료가 모자라면 칸이 흐리고 모자란 수가 빨갛다.
 // 인벤토리가 바뀔 때만 숫자를 다시 그린다. 만들기는 Crafter에 맡긴다.
+// 제작대 창(CRF-04)도 같은 줄을 쓴다: 제작대 목록 + 항상 펼친 모양으로 두면 창 안에 그대로 놓인다.
 public class CraftingPanelUI : MonoBehaviour
 {
+    public enum RecipeSource
+    {
+        Hand,
+        Workbench,
+    }
+
     [SerializeField] private CraftingConfig config;
+
+    [Tooltip("어느 제작법 목록을 보일지. 왼쪽 목록 = Hand, 제작대 창 = Workbench")]
+    [SerializeField] private RecipeSource source = RecipeSource.Hand;
+
+    [Tooltip("켜면 마우스를 올리지 않아도 모든 줄이 펼쳐져 있고, 칸 위치는 바꾸지 않는다 (제작대 창 안)")]
+    [SerializeField] private bool alwaysExpanded;
     [SerializeField] private Crafter crafter;
     [SerializeField] private Inventory inventory;
     [SerializeField] private RectTransform panel;
@@ -45,7 +58,7 @@ public class CraftingPanelUI : MonoBehaviour
     // 마우스가 칸에 들어오고 나가는 것만 알려 준다
     private sealed class RowHover : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
     {
-        public RowView View;
+        [System.NonSerialized] public RowView View;
 
         public void OnPointerEnter(PointerEventData eventData)
         {
@@ -89,6 +102,10 @@ public class CraftingPanelUI : MonoBehaviour
 
     private void Update()
     {
+        if (alwaysExpanded)
+        {
+            return;
+        }
         // 접힌 폭(정사각)과 펼친 폭 사이를 짧게 오간다. 게임 배속과 상관없이 같은 빠르기로
         float step = config.ExpandSeconds > 0f ? Time.unscaledDeltaTime / config.ExpandSeconds : 1f;
         foreach (RowView row in rows)
@@ -105,17 +122,37 @@ public class CraftingPanelUI : MonoBehaviour
 
     private void Build()
     {
-        RecipeData[] recipes = config.HandRecipes;
+        RecipeData[] recipes = Recipes(config, source);
         float height = recipes.Length * config.RowHeight + Mathf.Max(0, recipes.Length - 1) * config.RowSpacing;
-        panel.anchorMin = panel.anchorMax = new Vector2(0f, 0.5f);
-        panel.pivot = new Vector2(0f, 0.5f);
-        panel.anchoredPosition = new Vector2(config.LeftMargin, 0f);
-        panel.sizeDelta = new Vector2(config.RowHeight, height);
+        if (alwaysExpanded)
+        {
+            // 자리는 감싸는 창이 정한다. 크기만 펼친 폭으로
+            panel.sizeDelta = new Vector2(config.PanelWidth, height);
+        }
+        else
+        {
+            panel.anchorMin = panel.anchorMax = new Vector2(0f, 0.5f);
+            panel.pivot = new Vector2(0f, 0.5f);
+            panel.anchoredPosition = new Vector2(config.LeftMargin, 0f);
+            panel.sizeDelta = new Vector2(config.RowHeight, height);
+        }
 
         for (int i = 0; i < recipes.Length; i++)
         {
-            rows.Add(BuildRow(recipes[i], i));
+            RowView view = BuildRow(recipes[i], i);
+            if (alwaysExpanded)
+            {
+                view.Rect.sizeDelta = new Vector2(config.PanelWidth, config.RowHeight);
+                view.Details.alpha = 1f;
+                view.Details.interactable = view.Details.blocksRaycasts = true;
+            }
+            rows.Add(view);
         }
+    }
+
+    public static RecipeData[] Recipes(CraftingConfig config, RecipeSource source)
+    {
+        return source == RecipeSource.Workbench ? config.WorkbenchRecipes : config.HandRecipes;
     }
 
     private RowView BuildRow(RecipeData recipe, int index)

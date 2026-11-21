@@ -10,6 +10,9 @@ public class PauseMenuUI : MonoBehaviour
     [SerializeField] private MenuConfig config;
     [SerializeField] private SaveManager saveManager;
     [SerializeField] private GameOverController gameOver;
+
+    [Tooltip("제작대 창이 열려 있으면 Esc는 멈춤 메뉴 대신 창만 닫는다 (CRF-04 Q3)")]
+    [SerializeField] private WorkbenchUser workbenchUser;
     [SerializeField] private RectTransform root;
     [SerializeField] private Font font;
 
@@ -54,6 +57,10 @@ public class PauseMenuUI : MonoBehaviour
             {
                 Close();
             }
+        }
+        else if (workbenchUser != null && workbenchUser.IsOpen)
+        {
+            workbenchUser.Close();
         }
         else if (!gameOver.IsOver)
         {

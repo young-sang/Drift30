@@ -8,6 +8,18 @@ public class CraftingConfig : ScriptableObject
     [Tooltip("왼쪽 목록에 보일 제작법, 위에서부터 이 순서")]
     [SerializeField] private RecipeData[] handRecipes = new RecipeData[0];
 
+    [Header("제작대 (CRF-04)")]
+    [Tooltip("제작대 창에 보일 제작법, 위에서부터 이 순서. 왼쪽 목록에는 보이지 않는다")]
+    [SerializeField] private RecipeData[] workbenchRecipes = new RecipeData[0];
+
+    [Tooltip("제작대 창을 열 수 있는 거리 (칸, 플레이어와 제작대 가운데 사이). 멀어지면 창이 닫힌다. CRF-04: 2")]
+    [SerializeField] private float workbenchReach = 2f;
+
+    [SerializeField] private string workbenchTitle = "제작대";
+
+    [Tooltip("가까운 제작대 위에 뜨는 안내")]
+    [SerializeField] private string workbenchPrompt = "E";
+
     [Header("화면 (1920×1080 기준 픽셀)")]
     [Tooltip("마우스를 올려 펼쳤을 때 칸 폭. 접혀 있을 때는 줄 높이와 같은 정사각. CRF-01: 320")]
     [SerializeField] private float panelWidth = 320f;
@@ -30,6 +42,10 @@ public class CraftingConfig : ScriptableObject
     [SerializeField] private string craftedFormat = "+{0} {1}";
 
     public RecipeData[] HandRecipes => handRecipes;
+    public RecipeData[] WorkbenchRecipes => workbenchRecipes;
+    public float WorkbenchReach => workbenchReach;
+    public string WorkbenchTitle => workbenchTitle;
+    public string WorkbenchPrompt => workbenchPrompt;
     public float PanelWidth => panelWidth;
     public float RowHeight => rowHeight;
     public float RowSpacing => rowSpacing;
@@ -44,5 +60,6 @@ public class CraftingConfig : ScriptableObject
         rowHeight = Mathf.Max(24f, rowHeight);
         rowSpacing = Mathf.Max(0f, rowSpacing);
         expandSeconds = Mathf.Max(0f, expandSeconds);
+        workbenchReach = Mathf.Max(0.5f, workbenchReach);
     }
 }
