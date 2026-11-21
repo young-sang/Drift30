@@ -17,6 +17,15 @@ public class IslandGround : MonoBehaviour
     [Tooltip("해안 충돌 상자 높이 (유닛). 플레이어가 넘지 못할 만큼")]
     [SerializeField] private float wallHeight = 2f;
 
+    public IslandMap Map => map;
+
+    // 실행 중 만든 섬으로 바닥·바다·해안을 다시 만든다 (MAP-01)
+    public void SetMap(IslandMap newMap)
+    {
+        map = newMap;
+        Build();
+    }
+
     private void OnEnable()
     {
         Build();

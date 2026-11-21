@@ -21,7 +21,8 @@ public class PlayerPlacer : MonoBehaviour
     [SerializeField] private PlacementConfig config;
     [SerializeField] private Crafter crafter;
     [SerializeField] private PlayerMover mover;
-    [SerializeField] private IslandMap map;
+    [Tooltip("땅·바다 판정은 지금 깔린 섬 지도(생성된 섬 포함)를 읽는다 (MAP-01)")]
+    [SerializeField] private IslandGround ground;
     [SerializeField] private Camera worldCamera;
 
     [Tooltip("놓인 것을 담을 부모")]
@@ -142,7 +143,7 @@ public class PlayerPlacer : MonoBehaviour
     // 지도 밖·바다, 충돌체(나무·돌무더기·다른 놓인 것·플레이어), 건초·떨어진 아이템이 없는 칸만
     public bool CanPlaceAt(Vector2Int cell)
     {
-        if (!map.IsLand(cell.x, cell.y))
+        if (!ground.Map.IsLand(cell.x, cell.y))
         {
             return false;
         }
