@@ -14,6 +14,10 @@ public class Campfire : MonoBehaviour
     [Tooltip("불꽃이 흔들리는 그림 애니메이션 (장작 모닥불 8프레임). 비우면 크기 흔들림만 쓴다")]
     [SerializeField] private Animator flameAnimator;
 
+    [Tooltip("장작과 따로 그린 불꽃 그림 (LIT-01 피드백 ②). 남은 시간이 줄면 이것만 작아진다. " +
+             "비우면(장작·불꽃이 한 장인 그림) 크기는 그대로 두고 빛만 줄인다")]
+    [SerializeField] private Transform flame;
+
     [Header("다 탄 뒤 재 떨구기 (LIT-01)")]
     [SerializeField] private CameraConfig cameraConfig;
 
@@ -24,7 +28,7 @@ public class Campfire : MonoBehaviour
 
     private float burnOutAt;
     private bool restored;
-    private Vector3 baseScale;
+    private Vector3 flameBaseScale;
 
     // 놓여 있는 모닥불 전부. 커서로 누른 모닥불을 찾을 때 쓴다 (LIT-01)
     public static System.Collections.Generic.IReadOnlyList<Campfire> Active => active;
@@ -52,9 +56,9 @@ public class Campfire : MonoBehaviour
 
     private void Start()
     {
-        if (baseScale == Vector3.zero)
+        if (flame != null && flameBaseScale == Vector3.zero)
         {
-            baseScale = visual.transform.localScale;
+            flameBaseScale = flame.localScale;
         }
         if (!restored)
         {
@@ -67,9 +71,9 @@ public class Campfire : MonoBehaviour
     public void RestoreState(bool burning, float remaining)
     {
         restored = true;
-        if (baseScale == Vector3.zero)
+        if (flame != null && flameBaseScale == Vector3.zero)
         {
-            baseScale = visual.transform.localScale;
+            flameBaseScale = flame.localScale;
         }
         if (burning && remaining > 0f)
         {
@@ -117,13 +121,17 @@ public class Campfire : MonoBehaviour
             BurnOut();
             return;
         }
-        // 남은 시간이 적을수록 불꽃과 빛이 작아진다 (LIT-01 Q6)
+        // 남은 시간이 적을수록 불꽃과 빛이 작아진다 (LIT-01 Q6). 장작은 그대로 두고 불꽃만 (피드백 ②)
         float strength = Mathf.Clamp01(Remaining / data.ShrinkBelowSeconds);
-        float flame = Mathf.Lerp(data.MinFlameScale, 1f, strength);
         nightLight.TurnOn(Mathf.Lerp(data.MinLightRadius, data.LightRadius, strength), data.LightFeather);
+        if (flame == null)
+        {
+            return;
+        }
+        float size = Mathf.Lerp(data.MinFlameScale, 1f, strength);
         // 불꽃이 살짝 흔들려 보이게 그림 크기를 조금씩 바꾼다
         float wobble = 1f + Mathf.Sin(Time.time * data.FlickerSpeed) * data.FlickerAmount;
-        visual.transform.localScale = new Vector3(baseScale.x * flame, baseScale.y * flame * wobble, baseScale.z);
+        flame.localScale = new Vector3(flameBaseScale.x * size, flameBaseScale.y * size * wobble, flameBaseScale.z);
     }
 
     private void BurnOut()
