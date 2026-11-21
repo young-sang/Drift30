@@ -29,9 +29,9 @@ public class HeldItem : MonoBehaviour
     }
 
     // 저장에서 되살린다 (SAV-01). 원래 칸은 알 수 없으므로 되돌리면 빈 칸으로 간다
-    public void Restore(ItemData item, int count)
+    public void Restore(ItemData item, int count, float used = 0f)
     {
-        held = item != null && count > 0 ? new Inventory.Slot { Item = item, Count = count } : new Inventory.Slot();
+        held = item != null && count > 0 ? new Inventory.Slot { Item = item, Count = count, Used = used } : new Inventory.Slot();
         origin = -1;
         Changed?.Invoke();
     }
@@ -106,7 +106,8 @@ public class HeldItem : MonoBehaviour
             Clear();
             return true;
         }
-        if (inventory.TryAdd(held.Item, held.Count))
+        // 쓰던 횃불은 닳은 시간째 넣는다 (LIT-01)
+        if (inventory.TryAddSlot(held))
         {
             Clear();
             return true;
@@ -120,9 +121,12 @@ public class HeldItem : MonoBehaviour
         {
             return;
         }
-        dropper.Drop(held.Item, held.Count);
+        dropper.Drop(held.Item, held.Count, held.Used);
         Clear();
     }
+
+    // 저장에 적을 닳은 시간 (LIT-01)
+    public float Used => HasItem ? held.Used : 0f;
 
     // 커서에 든 것에서 하나를 쓴다 (씨앗 심기, RES-01). 다른 아이템이면 쓰지 않는다
     public bool ConsumeOne(ItemData item)

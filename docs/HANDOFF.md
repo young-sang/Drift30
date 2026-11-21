@@ -25,6 +25,8 @@ claude.ai 대화(2026-10-27 ~ 11-02)에서 정리한 내용을 Claude Code 세�
 
 ## 현재 상태
 
+- 점화된 손 횃불을 `Unity/Assets/Art/Sprites/Drift30_Torch.png`에 투명 단일 Sprite로 추가했다. LIT-01 장착·아이콘 연결 전이다.
+
 - 인벤토리용 재 아이템 그림 `Drift30_ItemAsh.png`를 투명 단일 Sprite로 추가했다. 재 아이템 데이터 연결 전이다.
 
 - 꺼진 장작 모닥불의 재와 탄 장작 조각을 `Drift30_CampfireWoodOut.png`로 추가했다. 점화 Sprite와 1345×1169 캔버스 및 피벗을 공유한다. Island 연결 전이다.

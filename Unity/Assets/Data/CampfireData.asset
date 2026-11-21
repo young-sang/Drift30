@@ -19,3 +19,12 @@ MonoBehaviour:
   outSprite: {fileID: 21300000, guid: 1030595c545f40b0be3b8583615ce50d, type: 3}
   flickerAmount: 0
   flickerSpeed: 6
+  fuelItem: {fileID: 11400000, guid: f1be31fcd95e30843b96e7ab6b32a920, type: 2}
+  fuelSeconds: 120
+  maxSeconds: 480
+  shrinkBelowSeconds: 240
+  minFlameScale: 0.5
+  minLightRadius: 1.5
+  ashItem: {fileID: 11400000, guid: 2ccb0a7e0e7415544bcf0c2c1a06dcf4, type: 2}
+  fueledFormat: "+{0}\uCD08"
+  fullMessage: "\uBD88\uC774 \uCDA9\uBD84\uD788 \uD0C4\uB2E4"

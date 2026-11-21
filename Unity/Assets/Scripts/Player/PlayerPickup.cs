@@ -60,7 +60,8 @@ public class PlayerPickup : MonoBehaviour
         // 그사이 다른 경로로 사라졌을 수 있다
         if (target != null)
         {
-            if (inventory.TryAdd(target.Item, target.Count))
+            // 쓰던 횃불은 닳은 시간째 줍는다 (LIT-01)
+            if (inventory.TryAddSlot(target.ToSlot()))
             {
                 ItemData item = target.Item;
                 int count = target.Count;

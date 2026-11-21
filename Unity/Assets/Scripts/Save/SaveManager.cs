@@ -96,21 +96,22 @@ public class SaveManager : MonoBehaviour
         };
         for (int i = 0; i < inventory.SlotCount; i++)
         {
-            data.Inventory.Add(ToSave(inventory.GetSlot(i).Item, inventory.GetSlot(i).Count));
+            Inventory.Slot slot = inventory.GetSlot(i);
+            data.Inventory.Add(ToSave(slot.Item, slot.Count, slot.Used));
         }
         foreach (EquipSlot slot in Enum.GetValues(typeof(EquipSlot)))
         {
             if (slot != EquipSlot.None)
             {
                 ItemData item = equipment.Get(slot);
-                data.Equipment.Add(ToSave(item, item != null ? 1 : 0));
+                data.Equipment.Add(ToSave(item, item != null ? 1 : 0, equipment.GetUsed(slot)));
             }
         }
-        data.Held = ToSave(held.Item, held.HasItem ? held.Count : 0);
+        data.Held = ToSave(held.Item, held.HasItem ? held.Count : 0, held.Used);
 
         foreach (WorldItem item in WorldItem.Active)
         {
-            data.GroundItems.Add(new GroundItemSave { ItemId = item.Item.Id, Count = item.Count, Position = item.transform.position });
+            data.GroundItems.Add(new GroundItemSave { ItemId = item.Item.Id, Count = item.Count, Position = item.transform.position, Used = item.Used });
         }
         foreach (SaveTag tag in SaveTag.Active)
         {
@@ -231,7 +232,7 @@ public class SaveManager : MonoBehaviour
             ItemData item = catalog.FindItem(save.ItemId);
             if (item != null)
             {
-                WorldItem.Spawn(item, save.Position, cameraConfig, itemMaterial, groundItemParent, save.Count);
+                WorldItem.Spawn(item, save.Position, cameraConfig, itemMaterial, groundItemParent, save.Count).Used = save.Used;
             }
         }
     }
@@ -273,7 +274,7 @@ public class SaveManager : MonoBehaviour
             SlotSave save = data.Inventory[i];
             ItemData item = catalog.FindItem(save.ItemId);
             inventory.SetSlot(i, item != null && save.Count > 0
-                ? new Inventory.Slot { Item = item, Count = save.Count }
+                ? new Inventory.Slot { Item = item, Count = save.Count, Used = save.Used }
                 : new Inventory.Slot());
         }
         int index = 0;
@@ -285,15 +286,15 @@ public class SaveManager : MonoBehaviour
             }
             if (index < data.Equipment.Count)
             {
-                equipment.Restore(slot, catalog.FindItem(data.Equipment[index].ItemId));
+                equipment.Restore(slot, catalog.FindItem(data.Equipment[index].ItemId), data.Equipment[index].Used);
             }
             index++;
         }
-        held.Restore(catalog.FindItem(data.Held.ItemId), data.Held.Count);
+        held.Restore(catalog.FindItem(data.Held.ItemId), data.Held.Count, data.Held.Used);
     }
 
-    private static SlotSave ToSave(ItemData item, int count)
+    private static SlotSave ToSave(ItemData item, int count, float used)
     {
-        return item != null && count > 0 ? new SlotSave { ItemId = item.Id, Count = count } : new SlotSave();
+        return item != null && count > 0 ? new SlotSave { ItemId = item.Id, Count = count, Used = used } : new SlotSave();
     }
 }

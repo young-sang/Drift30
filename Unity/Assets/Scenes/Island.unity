@@ -2458,6 +2458,8 @@ GameObject:
   - component: {fileID: 702315557}
   - component: {fileID: 702315558}
   - component: {fileID: 702315559}
+  - component: {fileID: 702315561}
+  - component: {fileID: 702315560}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -2479,6 +2481,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 817477671}
+  - {fileID: 940285121}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &702315546
@@ -2718,6 +2721,36 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WorkbenchUser
   config: {fileID: 11400000, guid: 72a71d2ebdc30bc469176249a8673858, type: 2}
   stats: {fileID: 702315556}
+--- !u!114 &702315560
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 702315544}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2ac315de47d00854d8d42bde5eec2d56, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CampfireFueler
+  held: {fileID: 702315557}
+  mover: {fileID: 702315546}
+  placementConfig: {fileID: 11400000, guid: 8c02b262e26e59643838f3f73ef633b2, type: 2}
+--- !u!114 &702315561
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 702315544}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5702f38e44b1cc443a7b94ab7a110e73, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TorchBurner
+  data: {fileID: 11400000, guid: c5d1d8d9106c92f46962a269d996693e, type: 2}
+  equipment: {fileID: 702315553}
+  torchLight: {fileID: 940285122}
 --- !u!1 &713648333
 GameObject:
   m_ObjectHideFlags: 0
@@ -3048,6 +3081,7 @@ MonoBehaviour:
   toolRenderer: {fileID: 461946506}
   stoneAxe: {fileID: 21300000, guid: 2185ac23fb3745369fb955fcfe2edb8c, type: 3}
   pickaxe: {fileID: 21300000, guid: 270ca073ed6f4a3fb51591f9ce857db2, type: 3}
+  torch: {fileID: 21300000, guid: b562543b4e8d4ae4b10c66cfa3ab109e, type: 3}
 --- !u!210 &817477676
 SortingGroup:
   m_ObjectHideFlags: 0
@@ -3286,6 +3320,7 @@ MonoBehaviour:
   toolUse: {fileID: 702315549}
   held: {fileID: 702315557}
   survivalConfig: {fileID: 11400000, guid: d659cab264dabe0469168282653cdc59, type: 2}
+  fueler: {fileID: 702315560}
   anchor: {fileID: 702315545}
   heightAbove: 1.6
   label: {fileID: 917334501}
@@ -3360,6 +3395,50 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.InputSystem::UnityEngine.InputSystem.InputActionReference
   m_Asset: {fileID: 1218562180}
   m_ActionId: 7607c7b6-cd76-4816-beef-bd0341cfe950
+--- !u!1 &940285120
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 940285121}
+  - component: {fileID: 940285122}
+  m_Layer: 0
+  m_Name: TorchLight
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &940285121
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 940285120}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 702315545}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &940285122
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 940285120}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7f83478c66d89014d858cd8cbd6995e9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NightLight
 --- !u!1 &976983537
 GameObject:
   m_ObjectHideFlags: 0
@@ -6494,6 +6573,7 @@ MonoBehaviour:
   playerRenderers:
   - {fileID: 817477674}
   - {fileID: 2132008611}
+  fueler: {fileID: 702315560}
   iconOffset: {x: 18, y: -18}
 --- !u!1 &1956776537
 GameObject:
