@@ -116,6 +116,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3010296053718895469}
   - component: {fileID: 5812030518498119771}
+  - component: {fileID: 8458350271879169432}
   m_Layer: 0
   m_Name: Sapling
   m_TagString: Untagged
@@ -157,3 +158,16 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 9dff584c7f3a468abcc6b927049cd415, type: 3}
   visual: {fileID: 938327054080818857}
   blockRadius: 0.45
+--- !u!114 &8458350271879169432
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6487878870437499169}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a87e8fadf6bffe0499d21ed6021697bd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SaveTag
+  prefabId: Sapling

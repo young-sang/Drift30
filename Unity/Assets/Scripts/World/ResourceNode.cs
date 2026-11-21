@@ -46,6 +46,17 @@ public class ResourceNode : MonoBehaviour
         choppable.Hit -= HandleHit;
     }
 
+    // 저장에서 되살린다 (SAV-01). 다 캔 상태면 떨어뜨리지 않고 모습만 다 캔 것으로 바꾼다
+    public void RestoreState(int savedHits, bool depleted)
+    {
+        hits = savedHits;
+        if (depleted && !IsDepleted)
+        {
+            IsDepleted = true;
+            Deplete();
+        }
+    }
+
     private void HandleHit()
     {
         if (IsDepleted)

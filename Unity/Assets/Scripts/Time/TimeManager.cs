@@ -58,6 +58,14 @@ public class TimeManager : MonoBehaviour
         }
     }
 
+    // 저장에서 되살린다 (SAV-01). Start보다 먼저 불러야 그 날·그 시간대로 시작한다
+    public void Restore(int day, float timeOfDay)
+    {
+        Day = Mathf.Max(1, day);
+        TimeOfDay = Mathf.Clamp(timeOfDay, 0f, config.DayLength - 0.01f);
+        CurrentPhase = PhaseAt(TimeOfDay);
+    }
+
     private void Start()
     {
         // 1일째 새벽에서 시작한다. 구독하는 쪽이 OnEnable에서 붙은 뒤에 알린다

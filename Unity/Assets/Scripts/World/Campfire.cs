@@ -14,6 +14,7 @@ public class Campfire : MonoBehaviour
     [SerializeField] private Animator flameAnimator;
 
     private float burnOutAt;
+    private bool restored;
     private Vector3 baseScale;
 
     public bool IsBurning { get; private set; }
@@ -26,7 +27,29 @@ public class Campfire : MonoBehaviour
     private void Start()
     {
         baseScale = visual.transform.localScale;
-        Ignite();
+        if (!restored)
+        {
+            Ignite();
+        }
+    }
+
+    // 저장에서 되살린다 (SAV-01). Start보다 먼저 불리면 새로 불을 붙이지 않는다
+    public void RestoreState(bool burning, float remaining)
+    {
+        restored = true;
+        if (burning)
+        {
+            Ignite();
+            burnOutAt = Time.time + remaining;
+        }
+        else
+        {
+            if (baseScale == Vector3.zero)
+            {
+                baseScale = visual.transform.localScale;
+            }
+            BurnOut();
+        }
     }
 
     private void Ignite()

@@ -38,6 +38,16 @@ public class HandHarvestable : MonoBehaviour
         active.Remove(this);
     }
 
+    // 다시 자라기까지 남은 시간 (저장용, SAV-01)
+    public float RegrowRemaining => IsReady ? 0f : Mathf.Max(0f, regrowAt - Time.time);
+
+    public void RestoreState(bool ready, float regrowRemaining)
+    {
+        IsReady = ready;
+        regrowAt = Time.time + regrowRemaining;
+        ShowGrown(ready);
+    }
+
     public void Harvest()
     {
         if (!IsReady)

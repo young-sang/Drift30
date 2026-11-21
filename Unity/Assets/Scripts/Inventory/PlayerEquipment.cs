@@ -85,6 +85,17 @@ public class PlayerEquipment : MonoBehaviour
         return true;
     }
 
+    // 저장에서 되살린다 (SAV-01)
+    public void Restore(EquipSlot slot, ItemData item)
+    {
+        if (!IsValid(slot))
+        {
+            return;
+        }
+        slots[(int)slot] = item;
+        Changed?.Invoke(slot);
+    }
+
     private bool IsBusy()
     {
         return (toolUse != null && toolUse.IsSwinging) || (pickup != null && pickup.IsPicking)

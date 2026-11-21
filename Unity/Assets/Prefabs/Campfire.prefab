@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 5673508897887059956}
   - component: {fileID: 2282147575152600860}
   - component: {fileID: 8772741530272179693}
+  - component: {fileID: 226815539660657123}
   m_Layer: 0
   m_Name: Campfire
   m_TagString: Untagged
@@ -84,6 +85,19 @@ MonoBehaviour:
   visual: {fileID: 3491436278617285648}
   nightLight: {fileID: 2282147575152600860}
   flameAnimator: {fileID: 3133490222591505697}
+--- !u!114 &226815539660657123
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6218735963229115854}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a87e8fadf6bffe0499d21ed6021697bd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SaveTag
+  prefabId: Campfire
 --- !u!1 &6616726126417415355
 GameObject:
   m_ObjectHideFlags: 0

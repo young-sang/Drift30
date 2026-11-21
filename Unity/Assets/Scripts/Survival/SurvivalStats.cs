@@ -60,6 +60,14 @@ public class SurvivalStats : MonoBehaviour
         }
     }
 
+    // 저장에서 되살린다 (SAV-01)
+    public void Restore(float hunger, float health)
+    {
+        Hunger = Mathf.Clamp(hunger, 0f, config.MaxValue);
+        Health = Mathf.Clamp(health, 0f, config.MaxValue);
+        Changed?.Invoke();
+    }
+
     // 테스트·이후 단계(음식)용: 배고픔을 바꾼다
     public void AddHunger(float amount)
     {

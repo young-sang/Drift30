@@ -39,7 +39,10 @@ public class IslandBuilder : MonoBehaviour
         {
             return;
         }
-        int seed = config.FixedSeed != 0 ? config.FixedSeed : System.Environment.TickCount & int.MaxValue;
+        // 이어하기면 저장된 시드로 같은 섬을 다시 만든다 (SAV-01)
+        int seed = GameSession.PendingSave != null ? GameSession.PendingSave.Seed
+            : config.FixedSeed != 0 ? config.FixedSeed
+            : System.Environment.TickCount & int.MaxValue;
         Layout = IslandGenerator.Generate(config, seed);
         bool ok = IslandGenerator.MeetsGuarantees(config, Layout);
         Debug.Log($"섬 시드 {Layout.Seed} (시도 {Layout.Attempts}번, 자원 {Layout.Placements.Count}개{(ok ? "" : ", 보장 못 지킴")})");
@@ -66,14 +69,22 @@ public class IslandBuilder : MonoBehaviour
 
     private void SpawnResources()
     {
-        foreach (IslandLayout.Placement placement in Layout.Placements)
+        for (int i = 0; i < Layout.Placements.Count; i++)
         {
+            IslandLayout.Placement placement = Layout.Placements[i];
             Vector3 position = new Vector3(placement.Position.x, 0f, placement.Position.y);
             IslandGenConfig.KindSource source = config.SourceOf(placement.Kind);
             if (source.Prefab != null)
             {
                 GameObject spawned = Instantiate(source.Prefab, position, Quaternion.identity, resourceParent);
                 spawned.name = source.Prefab.name;
+                // 저장이 생성 순번으로 이 자원의 상태를 다시 찾는다 (SAV-01)
+                SaveTag tag = spawned.GetComponent<SaveTag>();
+                if (tag == null)
+                {
+                    tag = spawned.AddComponent<SaveTag>();
+                }
+                tag.GeneratedIndex = i;
             }
             else if (source.Item != null)
             {
