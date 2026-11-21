@@ -383,8 +383,8 @@ MonoBehaviour:
   config: {fileID: 11400000, guid: db3df9a63c716b34f85b53cd93b20a8d, type: 2}
   held: {fileID: 702315557}
   bar: {fileID: 93350699}
-  slotFrame: {fileID: 10905, guid: 0000000000000000f000000000000000, type: 0}
-  frameColor: {r: 0.16, g: 0.12, b: 0.09, a: 0.85}
+  slotFrame: {fileID: 21300000, guid: 96399334c8bc426a8e556737b4033d35, type: 3}
+  frameColor: {r: 1, g: 1, b: 1, a: 1}
   flashColor: {r: 0.95, g: 0.85, b: 0.55, a: 1}
   labelColor: {r: 1, g: 1, b: 1, a: 0.35}
   font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
@@ -6006,8 +6006,8 @@ MonoBehaviour:
   dropper: {fileID: 702315555}
   held: {fileID: 702315557}
   bar: {fileID: 2081053253}
-  slotFrame: {fileID: 10905, guid: 0000000000000000f000000000000000, type: 0}
-  frameColor: {r: 0.16, g: 0.12, b: 0.09, a: 0.85}
+  slotFrame: {fileID: 21300000, guid: 96399334c8bc426a8e556737b4033d35, type: 3}
+  frameColor: {r: 1, g: 1, b: 1, a: 1}
   flashColor: {r: 0.95, g: 0.85, b: 0.55, a: 1}
   font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
 --- !u!114 &2088433328
