@@ -11,6 +11,11 @@ public class Sapling : MonoBehaviour
     [Tooltip("다 자라면 바뀔 나무 프리팹")]
     [SerializeField] private GameObject treePrefab;
 
+    [Tooltip("자라는 단계 그림. 지난 새벽 수 = 칸 번호 (0 = 새싹, 1 = 어린 나무). 마지막 칸 뒤로는 마지막 그림")]
+    [SerializeField] private Sprite[] stageSprites = new Sprite[0];
+
+    [SerializeField] private SpriteRenderer visual;
+
     [Tooltip("자랄 때 이 반경 안에 움직이는 몸(플레이어)이 있으면 미룬다 (칸)")]
     [SerializeField] private float blockRadius = 0.45f;
 
@@ -35,6 +40,16 @@ public class Sapling : MonoBehaviour
     private void OnEnable()
     {
         active.Add(this);
+        ShowStage();
+    }
+
+    private void ShowStage()
+    {
+        if (visual == null || stageSprites.Length == 0)
+        {
+            return;
+        }
+        visual.sprite = stageSprites[Mathf.Min(daysPassed, stageSprites.Length - 1)];
     }
 
     private void OnDisable()
@@ -49,6 +64,7 @@ public class Sapling : MonoBehaviour
     private void HandleDayStarted(int day)
     {
         daysPassed++;
+        ShowStage();
         if (daysPassed >= config.SaplingGrowDays)
         {
             ready = true;

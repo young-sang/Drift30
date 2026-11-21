@@ -14,9 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   id: tree_seed
   displayName: "\uB098\uBB34 \uC528\uC557"
-  worldSprite: {fileID: 21300000, guid: 403948a57c8ccd04cab7b5dc36fc4f41, type: 3}
-  worldWidth: 0.3
-  icon: {fileID: 0}
+  worldSprite: {fileID: 21300000, guid: 3a54414124a7497c931c1ae137b6b878, type: 3}
+  worldWidth: 0.35
+  icon: {fileID: 21300000, guid: 3a54414124a7497c931c1ae137b6b878, type: 3}
   maxStack: 20
   toolKind: 0
   equipSlot: -1
