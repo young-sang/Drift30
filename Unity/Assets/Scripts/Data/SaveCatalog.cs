@@ -18,6 +18,18 @@ public class SaveCatalog : ScriptableObject
     [Tooltip("플레이어가 놓거나 자라서 생기는 프리팹 (제작대·모닥불·묘목·나무)")]
     [SerializeField] private PrefabEntry[] prefabs = new PrefabEntry[0];
 
+    public ItemData[] Items => items;
+    public PrefabEntry[] Prefabs => prefabs;
+
+#if UNITY_EDITOR
+    // 에디터의 SaveCatalogSync만 부른다. 손으로 넣다가 빠뜨리면 불러올 때 아이템이 사라지므로 자동으로 채운다.
+    public void EditorAssign(ItemData[] newItems, PrefabEntry[] newPrefabs)
+    {
+        items = newItems;
+        prefabs = newPrefabs;
+    }
+#endif
+
     public ItemData FindItem(string id)
     {
         if (string.IsNullOrEmpty(id))

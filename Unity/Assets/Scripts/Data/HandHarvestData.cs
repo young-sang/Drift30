@@ -17,32 +17,22 @@ public class HandHarvestData : ScriptableObject
     [Tooltip("끄면 한 번 뜯은 뒤 다시 자라지 않는다 (FOD-01 열매 덤불: 재생성은 맵 생성 단계에서)")]
     [SerializeField] private bool regrows = true;
 
+    // 두 그림의 화면 크기는 Data/SpriteSizeTable(그림마다 가로 칸 수)에서 정한다. 여기서 배율을 따로 두지 않는다
     [Tooltip("다 자란 모습")]
     [SerializeField] private Sprite grownSprite;
 
-    [Tooltip("자란 모습 크기 배율. GAT-02: 높이 약 0.6칸(플레이어의 절반)이 되게")]
-    [SerializeField] private float grownScale = 0.335f;
-
     [Tooltip("뜯은 뒤 남는 밑동 모습")]
     [SerializeField] private Sprite harvestedSprite;
-
-    [Tooltip("밑동 크기 배율. 자란 건초 밑동 폭(약 0.45칸)과 비슷하게")]
-    [SerializeField] private float harvestedScale = 0.83f;
 
     public ItemData YieldItem => yieldItem;
     public int YieldCount => yieldCount;
     public float RegrowSeconds => regrowSeconds;
     public bool Regrows => regrows;
     public Sprite GrownSprite => grownSprite;
-    public float GrownScale => grownScale;
     public Sprite HarvestedSprite => harvestedSprite;
-    public float HarvestedScale => harvestedScale;
 
     private void OnValidate()
     {
         yieldCount = Mathf.Max(1, yieldCount);
-        regrowSeconds = Mathf.Max(0f, regrowSeconds);
-        grownScale = Mathf.Max(0.01f, grownScale);
-        harvestedScale = Mathf.Max(0.01f, harvestedScale);
-    }
+        regrowSeconds = Mathf.Max(0f, regrowSeconds);    }
 }

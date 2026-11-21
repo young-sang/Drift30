@@ -19,6 +19,12 @@
 - 캐릭터는 큰 각진 머리, 작은 몸통, 가는 팔다리를 기본 비율로 삼는다. 자원·소품·설치물·환경·아이콘에는 같은 먹선, 질감, 색감 원칙을 적용한다.
 - 비교 이미지의 세 캐릭터는 스타일 기준이다. 개별 캐릭터의 채택과 에셋 교체는 해당 작업에서 결정한다.
 
+## Unity 그림 가져오기 규칙 (2026-11-21)
+- 월드에 놓이는 그림(자원·소품·설치물·바닥에 떨어진 아이템)은 `Unity/Assets/Art/Sprites/` 바로 아래에 둔다. 처음 들어오면 기준점은 불투명 부분의 맨 아래 가운데, 크기는 불투명 부분 폭 = 1칸으로 자동 설정된다.
+- 화면 크기는 `Unity/Assets/Data/SpriteSizeTable.asset`에 "불투명 부분의 가로 칸 수"로 적어 정한다(1칸 = 1080p에서 약 160px). PPU·오브젝트 배율을 손으로 바꾸지 않는다. 그림자·뿌리 때문에 기준점이 어긋나면 표의 Keep Pivot으로 덮어쓴다.
+- 같은 물건의 상태 그림(자란·뜯은, 나무·그루터기, 장작·불꽃)도 각자 표에 칸 수를 적는다. 해상도는 제한하지 않는다.
+- UI 그림은 `Unity/Assets/Art/Sprites/UI/`, 캐릭터 동작 그림은 `Player/` 아래에 두며 자동 규칙이 걸리지 않는다.
+
 ## 코드 원칙
 - 수치는 코드에 직접 쓰지 않고 ScriptableObject(ItemData, RecipeData, ResourceNodeData, SurvivalConfig)에 둔다.
 - 참조는 [SerializeField] private 필드로 연결하고 FindObjectOfType는 쓰지 않는다.
