@@ -17,6 +17,4 @@ MonoBehaviour:
   regrowSeconds: 120
   regrows: 1
   grownSprite: {fileID: 21300000, guid: 84ff50aa570346bcbe4550c1c41e97ab, type: 3}
-  grownScale: 0.8
   harvestedSprite: {fileID: 21300000, guid: c8fa100029a7436b943d735cbb4a611f, type: 3}
-  harvestedScale: 0.8

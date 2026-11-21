@@ -77,8 +77,8 @@ public class HandHarvestable : MonoBehaviour
         {
             return;
         }
+        // 크기는 그림 크기 표가 정하므로 그림만 바꾼다
         visual.sprite = grown ? data.GrownSprite : data.HarvestedSprite;
-        visual.transform.localScale = Vector3.one * (grown ? data.GrownScale : data.HarvestedScale);
     }
 
     private void OnValidate()

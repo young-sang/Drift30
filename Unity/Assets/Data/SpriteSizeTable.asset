@@ -1,0 +1,75 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c42dc21675009dd4e956fab377926fb9, type: 3}
+  m_Name: SpriteSizeTable
+  m_EditorClassIdentifier: Assembly-CSharp-Editor::SpriteSizeTable
+  entries:
+  - Texture: {fileID: 2800000, guid: 3728eefd702741b8adeae5145922e315, type: 3}
+    WidthInCells: 0.7966
+    KeepPivot: 1
+    Pivot: {x: 0.489, y: 0.257}
+  - Texture: {fileID: 2800000, guid: 5c2670c96505467194eaa687fde1be6d, type: 3}
+    WidthInCells: 0.7933
+    KeepPivot: 1
+    Pivot: {x: 0.485, y: 0.2}
+  - Texture: {fileID: 2800000, guid: 40595afc781d4eb693b2d40500218126, type: 3}
+    WidthInCells: 0.4253
+    KeepPivot: 1
+    Pivot: {x: 0.468, y: 0.085}
+  - Texture: {fileID: 2800000, guid: a688c1f09a80405da35213266cfbf842, type: 3}
+    WidthInCells: 0.4532
+    KeepPivot: 1
+    Pivot: {x: 0.49, y: 0.23}
+  - Texture: {fileID: 2800000, guid: 84ff50aa570346bcbe4550c1c41e97ab, type: 3}
+    WidthInCells: 0.6469
+    KeepPivot: 1
+    Pivot: {x: 0.506, y: 0.224}
+  - Texture: {fileID: 2800000, guid: c8fa100029a7436b943d735cbb4a611f, type: 3}
+    WidthInCells: 0.2646
+    KeepPivot: 1
+    Pivot: {x: 0.483, y: 0.224}
+  - Texture: {fileID: 2800000, guid: 656b1b764d3d4687b2c39c29e21d22e8, type: 3}
+    WidthInCells: 2.5596
+    KeepPivot: 1
+    Pivot: {x: 0.485, y: 0.17}
+  - Texture: {fileID: 2800000, guid: 0d6240a9bb42453bae0461b87271fb8c, type: 3}
+    WidthInCells: 1.2525
+    KeepPivot: 1
+    Pivot: {x: 0.49, y: 0.24}
+  - Texture: {fileID: 2800000, guid: d7ce69c1a25741828dc7506a00519895, type: 3}
+    WidthInCells: 0.8326
+    KeepPivot: 1
+    Pivot: {x: 0.475, y: 0.27}
+  - Texture: {fileID: 2800000, guid: e208493a99aa4eebab2359ac7b127170, type: 3}
+    WidthInCells: 0.336
+    KeepPivot: 1
+    Pivot: {x: 0.509, y: 0.169}
+  - Texture: {fileID: 2800000, guid: 9dff584c7f3a468abcc6b927049cd415, type: 3}
+    WidthInCells: 1.068
+    KeepPivot: 1
+    Pivot: {x: 0.475, y: 0.169}
+  - Texture: {fileID: 2800000, guid: 3642f4ac22a646a09fe4191546ec90c3, type: 3}
+    WidthInCells: 0.915
+    KeepPivot: 1
+    Pivot: {x: 0.5, y: 0.1}
+  - Texture: {fileID: 2800000, guid: 1030595c545f40b0be3b8583615ce50d, type: 3}
+    WidthInCells: 0.6387
+    KeepPivot: 1
+    Pivot: {x: 0.5, y: 0.1}
+  - Texture: {fileID: 2800000, guid: 47c8f9db0a5e4a71ada14d58d2b7590a, type: 3}
+    WidthInCells: 0.4385
+    KeepPivot: 1
+    Pivot: {x: 0.5, y: 0.1}
+  - Texture: {fileID: 2800000, guid: 55be781e25944be1ab019c2b51d71781, type: 3}
+    WidthInCells: 1.1924
+    KeepPivot: 1
+    Pivot: {x: 0.5, y: 0.1}
