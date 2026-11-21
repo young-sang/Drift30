@@ -18,13 +18,17 @@ MonoBehaviour:
   dayEnd: 280
   duskEnd: 340
   dawnStartBrightness: 0.3
-  nightBrightness: 0.15
+  nightBrightness: 0.08
   nightColor: {r: 0.02, g: 0.03, b: 0.12, a: 1}
   clockDiameter: 96
   dawnColor: {r: 0.69, g: 0.53, b: 0.59, a: 1}
   dayColor: {r: 0.83, g: 0.68, b: 0.39, a: 1}
   duskColor: {r: 0.72, g: 0.43, b: 0.32, a: 1}
   nightSegmentColor: {r: 0.41, g: 0.57, b: 0.66, a: 1}
+  dawnLabel: "\uC0C8\uBCBD"
+  dayLabel: "\uC544\uCE68"
+  duskLabel: "\uC800\uB141"
+  nightLabel: "\uBC24"
   dayFormat: "{0}\uC77C\uC9F8"
   duskMessage: "\uD574\uAC00 \uC9C4\uB2E4"
   fellFormat: "{0}\uC77C\uC9F8\uC5D0 \uC4F0\uB7EC\uC84C\uB2E4"
