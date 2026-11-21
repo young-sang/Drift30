@@ -25,6 +25,8 @@ claude.ai 대화(2026-10-27 ~ 11-02)에서 정리한 내용을 Claude Code 세�
 
 ## 현재 상태
 
+- 꺼진 장작 모닥불의 재와 탄 장작 조각을 `Drift30_CampfireWoodOut.png`로 추가했다. 점화 Sprite와 1345×1169 캔버스 및 피벗을 공유한다. Island 연결 전이다.
+
 - 나무 판자와 돌벽돌을 1254×1254 투명 단일 Sprite인 `Drift30_ItemPlank.png`와 `Drift30_ItemStoneBrick.png`로 추가했다. 아이템 데이터 연결 전이다.
 
 - 심은 직후 어린 묘목과 이후 자란 묘목 Sprite인 `Drift30_CoastalSeedling.png`와 `Drift30_CoastalSapling.png`를 추가했다. Island 연결 전이다.
@@ -346,7 +348,7 @@ GAME_SPEC 변경 제안 대기(사용자): 5-5 밤 밝기 0.02·"불빛 밖은 �
 
 돌 부족: 돌무더기가 다시 안 생겨 돌벽돌은 섬 전체 2개 정도. 돌을 많이 쓰는 제작법을 넣을 때 다시 본다(CRF-04 Q1-3).
 
-아트 후속 작업: 나무 판자·돌벽돌 Sprite를 아이템 데이터에 연결하고, 꺼진 장작 모닥불 그림을 만든다(지금은 돌 모닥불 꺼진 그림을 임시로 씀).
+아트 후속 작업: 나무 판자·돌벽돌 Sprite를 아이템 데이터에 연결하고, 꺼진 장작 모닥불 Sprite를 Island 소등 상태에 연결한다.
 
 ### 아트 확인 (다른 도구 기록, ✅ = 적용 끝)
 
