@@ -2660,7 +2660,7 @@ MonoBehaviour:
   config: {fileID: 11400000, guid: db3df9a63c716b34f85b53cd93b20a8d, type: 2}
   cameraConfig: {fileID: 11400000, guid: fde2d0cc95f721647b9005ccfc3c5a72, type: 2}
   itemMaterial: {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
-  dropParent: {fileID: 844716383}
+  dropParent: {fileID: 1697456058}
 --- !u!114 &702315556
 MonoBehaviour:
   m_ObjectHideFlags: 0
