@@ -25,6 +25,8 @@ claude.ai 대화(2026-10-27 ~ 11-02)에서 정리한 내용을 Claude Code 세�
 
 ## 현재 상태
 
+- 나무 모닥불을 장작 `Drift30_CampfireWoodBase.png`와 불꽃 `Drift30_CampfireWoodFlame.png`으로 분리했다. 두 스프라이트의 캔버스와 Unity 피벗을 맞췄다.
+
 - 점화된 손 횃불을 `Unity/Assets/Art/Sprites/Drift30_Torch.png`에 투명 단일 Sprite로 추가했다. LIT-01 장착·아이콘 연결 전이다.
 
 - 인벤토리용 재 아이템 그림 `Drift30_ItemAsh.png`를 투명 단일 Sprite로 추가했다. 재 아이템 데이터 연결 전이다.
@@ -314,6 +316,8 @@ claude.ai 대화(2026-10-27 ~ 11-02)에서 정리한 내용을 Claude Code 세�
   - 측정: D·W 걷기(`Locomotion` 1, Walk), 멈추면 Idle, 콘솔 0건. 캡처 `Unity/Temp/McpShots/char01_*.png`
 
 ## 다음 할 일 (순서대로)
+
+- 분리한 모닥불을 적용할 때 같은 위치에 배치하고 장작이 불꽃 밑부분을 가리도록 렌더링 순서를 설정한다.
 
 - 묘목을 적용할 때 심은 직후에서 성장 단계로 바뀌는 지면 접점을 확인한다.
 
