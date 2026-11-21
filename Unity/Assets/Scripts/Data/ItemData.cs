@@ -34,6 +34,11 @@ public class ItemData : ScriptableObject
     [Tooltip("땅에 심을 수 있으면 심었을 때 놓일 프리팹 (RES-01 나무 씨앗 → 묘목). 비우면 심을 수 없음")]
     [SerializeField] private GameObject plantPrefab;
 
+    [Tooltip("손에 들고 있으면 닳아 없어지는 시간 (초, LIT-01 횃불: 240). 0이면 닳지 않는다. 닳는 아이템은 한 칸에 1개")]
+    [SerializeField] private float burnSeconds;
+
+    public float BurnSeconds => burnSeconds;
+    public bool Burns => burnSeconds > 0f;
     public string Id => id;
     public GameObject PlantPrefab => plantPrefab;
     public bool IsPlantable => plantPrefab != null;
@@ -51,5 +56,11 @@ public class ItemData : ScriptableObject
     {
         worldWidth = Mathf.Max(0.05f, worldWidth);
         maxStack = Mathf.Max(1, maxStack);
+        burnSeconds = Mathf.Max(0f, burnSeconds);
+        // 칸마다 닳은 시간을 하나만 기억하므로 닳는 아이템은 쌓지 않는다
+        if (burnSeconds > 0f)
+        {
+            maxStack = 1;
+        }
     }
 }

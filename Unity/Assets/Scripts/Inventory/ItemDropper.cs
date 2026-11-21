@@ -27,18 +27,19 @@ public class ItemDropper : MonoBehaviour
         {
             return false;
         }
-        Drop(slot.Item, slot.Count);
+        Drop(slot.Item, slot.Count, slot.Used);
         return true;
     }
 
     // 인벤토리 밖(커서에 든 것, FOD-01)에 있던 아이템을 발밑에 한 더미로 떨어뜨린다
-    public void Drop(ItemData item, int count)
+    // used: 쓰던 횃불의 닳은 시간 (LIT-01)
+    public void Drop(ItemData item, int count, float used = 0f)
     {
         if (item == null || count <= 0)
         {
             return;
         }
-        WorldItem.Spawn(item, FindDropPosition(), cameraConfig, itemMaterial, dropParent, count);
+        WorldItem.Spawn(item, FindDropPosition(), cameraConfig, itemMaterial, dropParent, count).Used = used;
         Dropped?.Invoke(item, count);
     }
 

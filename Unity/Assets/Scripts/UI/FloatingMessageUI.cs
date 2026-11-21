@@ -26,6 +26,9 @@ public class FloatingMessageUI : MonoBehaviour
     [SerializeField] private HeldItem held;
     [SerializeField] private SurvivalConfig survivalConfig;
 
+    [Tooltip("모닥불 연료 안내(LIT-01). 비우면 받지 않는다")]
+    [SerializeField] private CampfireFueler fueler;
+
     [Tooltip("안내를 띄울 기준(플레이어). 이 위치 위쪽에 띄운다")]
     [SerializeField] private Transform anchor;
 
@@ -60,6 +63,11 @@ public class FloatingMessageUI : MonoBehaviour
         {
             held.Ate += ShowAte;
         }
+        if (fueler != null)
+        {
+            fueler.Fueled += Show;
+            fueler.Failed += Show;
+        }
         label.enabled = false;
     }
 
@@ -86,6 +94,11 @@ public class FloatingMessageUI : MonoBehaviour
         if (held != null)
         {
             held.Ate -= ShowAte;
+        }
+        if (fueler != null)
+        {
+            fueler.Fueled -= Show;
+            fueler.Failed -= Show;
         }
     }
 

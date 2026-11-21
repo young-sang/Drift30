@@ -41,6 +41,7 @@ public class InventoryBarUI : MonoBehaviour
         public Image Frame;
         public Image Icon;
         public Text Count;
+        public RectTransform Wear;
         public float FlashUntil;
     }
 
@@ -171,7 +172,10 @@ public class InventoryBarUI : MonoBehaviour
             Outline outline = countRect.gameObject.AddComponent<Outline>();
             outline.effectColor = new Color(0f, 0f, 0f, 0.9f);
 
-            views.Add(new SlotView { Frame = frame, Icon = icon, Count = text });
+            // 쓰던 횃불의 남은 시간 (LIT-01)
+            RectTransform wear = WearBar.Create(slot);
+
+            views.Add(new SlotView { Frame = frame, Icon = icon, Count = text, Wear = wear });
         }
         BuildDragIcon();
     }
@@ -270,6 +274,7 @@ public class InventoryBarUI : MonoBehaviour
         view.Icon.sprite = empty ? null : slot.Item.Icon;
         // 1개일 때는 숫자를 감춘다
         view.Count.text = !empty && slot.Count > 1 ? slot.Count.ToString() : string.Empty;
+        WearBar.Set(view.Wear, empty ? null : slot.Item, slot.Used);
     }
 
     private static RectTransform NewRect(string name, Transform parent)

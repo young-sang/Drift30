@@ -10,7 +10,9 @@ public sealed class PlayerToolCarry : MonoBehaviour
     {
         EmptyHand,
         StoneAxe,
-        Pickaxe
+        Pickaxe,
+        // 휘두르지 않고 손에 들기만 한다. 스페이스는 맨손과 같다 (LIT-01 Q5)
+        Torch
     }
 
     [Tooltip("손 칸이 든 도구를 정한다 (INV-02). 인스펙터로 바꾸던 테스트 칸은 없앴다")]
@@ -23,6 +25,9 @@ public sealed class PlayerToolCarry : MonoBehaviour
     [SerializeField] private SpriteRenderer toolRenderer;
     [SerializeField] private Sprite stoneAxe;
     [SerializeField] private Sprite pickaxe;
+
+    [Tooltip("손에 든 횃불 그림 (LIT-01). 도끼와 같은 손잡이 기준점·자세 데이터로 얹는다")]
+    [SerializeField] private Sprite torch;
 
     private readonly Dictionary<Sprite, ToolCarryPoses.Frame> frames = new();
     private bool useSideSwing;
@@ -74,6 +79,7 @@ public sealed class PlayerToolCarry : MonoBehaviour
         {
             Tool.StoneAxe => stoneAxe,
             Tool.Pickaxe => pickaxe,
+            Tool.Torch => torch,
             _ => null
         };
 

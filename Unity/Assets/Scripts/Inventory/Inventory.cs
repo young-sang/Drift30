@@ -12,6 +12,9 @@ public class Inventory : MonoBehaviour
         public ItemData Item;
         public int Count;
 
+        // 손에 들고 있어 닳은 시간 (초, LIT-01 횃불). 닳는 아이템은 한 칸에 1개라 칸마다 하나의 값이면 된다
+        public float Used;
+
         public bool IsEmpty => Item == null || Count <= 0;
     }
 
@@ -112,15 +115,54 @@ public class Inventory : MonoBehaviour
     // 정한 칸에서 하나를 꺼낸다 (전용 칸으로 옮기기, INV-02). 빈 칸이면 null
     public ItemData TakeOne(int index)
     {
+        return TakeOneSlot(index).Item;
+    }
+
+    // 하나를 닳은 시간과 함께 꺼낸다 (쓰던 횃불을 손 칸으로, LIT-01). 빈 칸이면 빈 Slot
+    public Slot TakeOneSlot(int index)
+    {
         if (index < 0 || index >= Slots.Length || Slots[index].IsEmpty)
         {
-            return null;
+            return new Slot();
         }
-        ItemData item = Slots[index].Item;
-        int remain = Slots[index].Count - 1;
-        Slots[index] = remain > 0 ? new Slot { Item = item, Count = remain } : new Slot();
+        Slot source = Slots[index];
+        int remain = source.Count - 1;
+        Slots[index] = remain > 0 ? new Slot { Item = source.Item, Count = remain, Used = source.Used } : new Slot();
         Changed?.Invoke(index);
-        return item;
+        return new Slot { Item = source.Item, Count = 1, Used = source.Used };
+    }
+
+    // 닳은 시간을 지닌 채 넣는다. 닳지 않은 것은 보통처럼 쌓고, 쓰던 것은 빈 칸에 따로 둔다 (LIT-01)
+    public bool TryAddSlot(Slot slot)
+    {
+        if (slot.IsEmpty)
+        {
+            return false;
+        }
+        if (slot.Used <= 0f)
+        {
+            return TryAdd(slot.Item, slot.Count);
+        }
+        for (int i = 0; i < Slots.Length; i++)
+        {
+            if (Slots[i].IsEmpty)
+            {
+                SetSlot(i, slot);
+                return true;
+            }
+        }
+        return false;
+    }
+
+    // 정한 칸이 비어 있을 때만 닳은 시간째 넣는다
+    public bool TryPutSlotAt(int index, Slot slot)
+    {
+        if (slot.IsEmpty || index < 0 || index >= Slots.Length || !Slots[index].IsEmpty)
+        {
+            return false;
+        }
+        SetSlot(index, slot);
+        return true;
     }
 
     // 칸 내용을 그대로 바꾼다 (커서에 든 것 놓기·바꾸기, FOD-01). 개수는 최대 스택을 넘지 않게 부르는 쪽이 맞춘다

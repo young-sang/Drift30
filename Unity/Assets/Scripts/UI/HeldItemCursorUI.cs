@@ -16,6 +16,9 @@ public class HeldItemCursorUI : MonoBehaviour
     [Tooltip("플레이어를 눌렀는지 볼 그림들 (몸·도구 든 몸)")]
     [SerializeField] private SpriteRenderer[] playerRenderers = new SpriteRenderer[0];
 
+    [Tooltip("모닥불을 누르면 땅에 버리기 대신 연료 넣기로 넘긴다 (LIT-01)")]
+    [SerializeField] private CampfireFueler fueler;
+
     [Tooltip("커서 끝에서 아이콘을 띄우는 거리 (픽셀). 아이콘이 클릭할 곳을 가리지 않게")]
     [SerializeField] private Vector2 iconOffset = new Vector2(18f, -18f);
 
@@ -94,6 +97,10 @@ public class HeldItemCursorUI : MonoBehaviour
         }
         if (mouse.leftButton.wasPressedThisFrame)
         {
+            if (fueler != null && fueler.HandleClick(worldCamera.ScreenPointToRay(position)))
+            {
+                return;
+            }
             if (IsOnPlayer(position))
             {
                 // 먹을 수 없는 것이면 아무 일도 없다

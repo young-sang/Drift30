@@ -33,6 +33,7 @@ public class EquipmentBarUI : MonoBehaviour
         public Image Frame;
         public Image Icon;
         public Text Label;
+        public RectTransform Wear;
         public float FlashUntil;
     }
 
@@ -58,6 +59,7 @@ public class EquipmentBarUI : MonoBehaviour
     private void OnEnable()
     {
         equipment.Changed += Refresh;
+        equipment.UsedChanged += Draw;
         for (int i = 0; i < views.Count; i++)
         {
             Draw((EquipSlot)i);
@@ -67,6 +69,7 @@ public class EquipmentBarUI : MonoBehaviour
     private void OnDisable()
     {
         equipment.Changed -= Refresh;
+        equipment.UsedChanged -= Draw;
     }
 
     private void Update()
@@ -134,7 +137,10 @@ public class EquipmentBarUI : MonoBehaviour
             icon.preserveAspect = true;
             icon.raycastTarget = false;
 
-            views.Add(new SlotView { Frame = frame, Icon = icon, Label = label });
+            // 손에 든 횃불의 남은 시간 (LIT-01)
+            RectTransform wear = WearBar.Create(slot);
+
+            views.Add(new SlotView { Frame = frame, Icon = icon, Label = label, Wear = wear });
         }
     }
 
@@ -151,6 +157,7 @@ public class EquipmentBarUI : MonoBehaviour
         view.Icon.enabled = item != null;
         view.Icon.sprite = item != null ? item.Icon : null;
         view.Label.enabled = item == null;
+        WearBar.Set(view.Wear, item, equipment.GetUsed(slot));
     }
 
     private static RectTransform NewRect(string name, Transform parent)

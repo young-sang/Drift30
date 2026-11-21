@@ -18,6 +18,14 @@ public class WorldItem : MonoBehaviour
     public ItemData Item => item;
     public int Count => count;
 
+    // 쓰던 횃불이 땅에 떨어져도 닳은 시간을 잊지 않는다 (LIT-01)
+    public float Used { get; set; }
+
+    public Inventory.Slot ToSlot()
+    {
+        return new Inventory.Slot { Item = item, Count = count, Used = Used };
+    }
+
     private void OnEnable()
     {
         active.Add(this);

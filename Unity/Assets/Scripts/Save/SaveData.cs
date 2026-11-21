@@ -38,6 +38,9 @@ public struct SlotSave
 {
     public string ItemId;
     public int Count;
+
+    // 쓰던 횃불의 닳은 시간 (초, LIT-01). 예전 저장에는 없어 0으로 읽힌다
+    public float Used;
 }
 
 [Serializable]
@@ -56,6 +59,7 @@ public struct GroundItemSave
     public string ItemId;
     public int Count;
     public Vector3 Position;
+    public float Used;
 }
 
 [Serializable]
