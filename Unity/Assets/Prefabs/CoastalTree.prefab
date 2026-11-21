@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 3363699541277416477}
   - component: {fileID: 7526937938577336387}
   - component: {fileID: 2861339141500139733}
+  - component: {fileID: 5452764536786368578}
   m_Layer: 0
   m_Name: CoastalTree
   m_TagString: Untagged
@@ -107,6 +108,19 @@ MonoBehaviour:
   cameraConfig: {fileID: 11400000, guid: fde2d0cc95f721647b9005ccfc3c5a72, type: 2}
   itemMaterial: {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
   dropParent: {fileID: 0}
+--- !u!114 &5452764536786368578
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3289369542398814948}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a87e8fadf6bffe0499d21ed6021697bd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SaveTag
+  prefabId: CoastalTree
 --- !u!1001 &4429817514747935721
 PrefabInstance:
   m_ObjectHideFlags: 0

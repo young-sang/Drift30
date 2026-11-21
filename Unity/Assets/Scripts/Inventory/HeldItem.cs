@@ -28,6 +28,14 @@ public class HeldItem : MonoBehaviour
         return HasItem && held.Item == item ? held.Count : 0;
     }
 
+    // 저장에서 되살린다 (SAV-01). 원래 칸은 알 수 없으므로 되돌리면 빈 칸으로 간다
+    public void Restore(ItemData item, int count)
+    {
+        held = item != null && count > 0 ? new Inventory.Slot { Item = item, Count = count } : new Inventory.Slot();
+        origin = -1;
+        Changed?.Invoke();
+    }
+
     public bool PickUp(int index)
     {
         if (HasItem)

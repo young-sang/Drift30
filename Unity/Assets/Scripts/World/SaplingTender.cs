@@ -21,6 +21,12 @@ public class SaplingTender : MonoBehaviour
         placer.Placed -= HandlePlaced;
     }
 
+    // 저장에서 다시 만든 묘목에도 시간을 잇는다 (SAV-01)
+    public void Tend(GameObject placed)
+    {
+        HandlePlaced(placed);
+    }
+
     private void HandlePlaced(GameObject placed)
     {
         Sapling sapling = placed.GetComponent<Sapling>();

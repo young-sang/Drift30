@@ -23,6 +23,8 @@ public class Sapling : MonoBehaviour
     private RegrowthConfig config;
     private Transform treeParent;
     private int daysPassed;
+    // 마지막으로 센 날짜. 게임 시작·이어하기 때 다시 알리는 같은 날을 새 새벽으로 세지 않게 (SAV-01)
+    private int lastCountedDay;
     private bool ready;
 
     public static IReadOnlyList<Sapling> Active => active;
@@ -34,7 +36,19 @@ public class Sapling : MonoBehaviour
         timeManager = time;
         config = regrowth;
         treeParent = parent;
+        lastCountedDay = time.Day;
         timeManager.DayStarted += HandleDayStarted;
+    }
+
+    // 저장에서 되살린다 (SAV-01)
+    public void RestoreDays(int days)
+    {
+        daysPassed = days;
+        ShowStage();
+        if (config != null && daysPassed >= config.SaplingGrowDays)
+        {
+            ready = true;
+        }
     }
 
     private void OnEnable()
@@ -63,6 +77,11 @@ public class Sapling : MonoBehaviour
 
     private void HandleDayStarted(int day)
     {
+        if (day <= lastCountedDay)
+        {
+            return;
+        }
+        lastCountedDay = day;
         daysPassed++;
         ShowStage();
         if (daysPassed >= config.SaplingGrowDays)

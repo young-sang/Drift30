@@ -1,0 +1,72 @@
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+
+// 저장 파일 한 장의 모양 (세부 기획서 SAV-01). JsonUtility로 쓰고 읽는다.
+// 섬 모양과 처음 자원은 시드로 다시 만들고, 그 뒤 바뀐 것만 적는다.
+[Serializable]
+public class SaveData
+{
+    // 형식이 바뀌면 올린다. 다르면 이어하지 않는다(옛 저장으로 깨지지 않게)
+    public const int CurrentVersion = 1;
+
+    public int Version = CurrentVersion;
+    public int Seed;
+    public int Day;
+    public float TimeOfDay;
+
+    public Vector3 PlayerPosition;
+    public float Hunger;
+    public float Health;
+
+    public List<SlotSave> Inventory = new List<SlotSave>();
+    public List<SlotSave> Equipment = new List<SlotSave>();
+    public SlotSave Held;
+
+    // 생성된 자원 중 아직 남아 있는 것의 상태. 목록에 없는 순번은 없어진 것(캔 돌무더기 등)
+    public List<NodeSave> Generated = new List<NodeSave>();
+
+    // 땅에 놓인 아이템 전부(생성된 것 + 떨어뜨린 것)
+    public List<GroundItemSave> GroundItems = new List<GroundItemSave>();
+
+    // 플레이어가 놓거나 자라서 생긴 것(제작대·모닥불·묘목·나무)
+    public List<PlacedSave> Placed = new List<PlacedSave>();
+}
+
+[Serializable]
+public struct SlotSave
+{
+    public string ItemId;
+    public int Count;
+}
+
+[Serializable]
+public struct NodeSave
+{
+    public int Index;
+    public int Hits;
+    public bool Depleted;
+    public bool Ready;
+    public float RegrowRemaining;
+}
+
+[Serializable]
+public struct GroundItemSave
+{
+    public string ItemId;
+    public int Count;
+    public Vector3 Position;
+}
+
+[Serializable]
+public struct PlacedSave
+{
+    public string PrefabId;
+    public Vector3 Position;
+    // 모닥불: 타는 중인지·남은 시간 / 묘목: 지난 날 수 / 나무: 맞은 수·다 벰
+    public bool Burning;
+    public float Remaining;
+    public int Days;
+    public int Hits;
+    public bool Depleted;
+}
