@@ -17,6 +17,9 @@ public class PlayerPickup : MonoBehaviour
     private static readonly int RightGatherState = Animator.StringToHash("Base Layer.RightGather");
 
     [SerializeField] private InventoryConfig config;
+
+    [Tooltip("주운 아이템이 작아지며 사라지는 움직임 (UX-02). 비우면 바로 사라진다")]
+    [SerializeField] private FeelConfig feel;
     [SerializeField] private Inventory inventory;
     [SerializeField] private PlayerMover mover;
     [SerializeField] private PlayerDirectionalAnimation directionalAnimation;
@@ -65,7 +68,7 @@ public class PlayerPickup : MonoBehaviour
             {
                 ItemData item = target.Item;
                 int count = target.Count;
-                target.Collect();
+                target.Collect(feel);
                 PickedUp?.Invoke(item, count);
             }
             else

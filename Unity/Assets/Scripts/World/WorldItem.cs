@@ -36,11 +36,27 @@ public class WorldItem : MonoBehaviour
         active.Remove(this);
     }
 
-    // 주워서 땅에서 없앤다
-    public void Collect()
+    // 주워서 땅에서 없앤다. feel이 있으면 그 자리에서 작아지며 사라진다(UX-02 R3).
+    // 목록에서는 바로 빼서 작아지는 동안 다시 줍거나 저장되지 않는다
+    public void Collect(FeelConfig feel = null)
     {
         active.Remove(this);
-        Destroy(gameObject);
+        enabled = false;
+        if (feel == null || spriteRenderer == null)
+        {
+            Destroy(gameObject);
+            return;
+        }
+        FeelTween.On(spriteRenderer.transform).ShrinkAndDestroy(gameObject, feel);
+    }
+
+    // 나온 곳에서 이 자리까지 포물선으로 날아와 떨어진다(UX-02 R1). 자리(판정·저장)는 처음부터 이 자리다
+    public void PlayDrop(Vector3 from, FeelConfig feel)
+    {
+        if (feel != null && spriteRenderer != null)
+        {
+            FeelTween.On(spriteRenderer.transform).Arc(from, feel);
+        }
     }
 
     // 런타임에 떨어뜨릴 때 쓴다. 씬에 미리 놓을 때는 인스펙터 값으로 같은 모습을 만든다

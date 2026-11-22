@@ -24,6 +24,11 @@ public class Campfire : MonoBehaviour
     [Tooltip("땅 아이템 그림 재질. 3D 렌더러에서 보이는 Sprites-Default")]
     [SerializeField] private Material itemMaterial;
 
+    [Tooltip("연료를 넣을 때 불꽃이 커지는 움직임 (UX-02). 비우면 그대로")]
+    [SerializeField] private FeelConfig feel;
+
+    private float fuelBurstAt = -1f;
+
     private static readonly System.Collections.Generic.List<Campfire> active = new System.Collections.Generic.List<Campfire>();
 
     private float burnOutAt;
@@ -95,6 +100,8 @@ public class Campfire : MonoBehaviour
             return false;
         }
         burnOutAt += data.FuelSeconds;
+        // 연료가 들어간 순간 불꽃이 잠깐 커졌다 돌아온다 (UX-02 R5)
+        fuelBurstAt = Time.time;
         return true;
     }
 
@@ -131,7 +138,24 @@ public class Campfire : MonoBehaviour
         float size = Mathf.Lerp(data.MinFlameScale, 1f, strength);
         // 불꽃이 살짝 흔들려 보이게 그림 크기를 조금씩 바꾼다
         float wobble = 1f + Mathf.Sin(Time.time * data.FlickerSpeed) * data.FlickerAmount;
+        size *= FuelBurst();
         flame.localScale = new Vector3(flameBaseScale.x * size, flameBaseScale.y * size * wobble, flameBaseScale.z);
+    }
+
+    // 연료를 넣은 뒤 잠깐 커지는 배율. 넣은 순간 가장 크고 점점 1로 돌아온다
+    private float FuelBurst()
+    {
+        if (feel == null || fuelBurstAt < 0f)
+        {
+            return 1f;
+        }
+        float k = (Time.time - fuelBurstAt) / feel.FuelBurstSeconds;
+        if (k >= 1f)
+        {
+            fuelBurstAt = -1f;
+            return 1f;
+        }
+        return Mathf.Lerp(feel.FuelBurstScale, 1f, k * k);
     }
 
     private void BurnOut()

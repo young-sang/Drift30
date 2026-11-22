@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 9024119486851541186}
   - component: {fileID: 2399102919868925575}
   - component: {fileID: 1955934891172870837}
+  - component: {fileID: 1170384502936126538}
   m_Layer: 0
   m_Name: BerryBush
   m_TagString: Untagged
@@ -62,6 +63,25 @@ MonoBehaviour:
   data: {fileID: 11400000, guid: f51f9496b4c399f45b4db69b72f318ad, type: 2}
   visual: {fileID: 5846824422237138393}
   regrowth: {fileID: 11400000, guid: 8e1e664eaa36a2c439153b44c9429b19, type: 2}
+--- !u!114 &1170384502936126538
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4750469772577945173}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f6496a96d610eb94995f833cfb24aa52, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NodeFeel
+  feel: {fileID: 11400000, guid: 78dfc4b299cc38649bc83e5c88e656b5, type: 2}
+  choppable: {fileID: 0}
+  node: {fileID: 0}
+  harvestable: {fileID: 1955934891172870837}
+  squashTarget: {fileID: 8599958894979571264}
+  chipSprites: []
+  chipColor: {r: 0.33, g: 0.36, b: 0.2, a: 1}
 --- !u!1 &6020473429948544935
 GameObject:
   m_ObjectHideFlags: 0

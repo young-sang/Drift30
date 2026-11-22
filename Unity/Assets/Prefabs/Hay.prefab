@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 3413866176079083356}
   - component: {fileID: 1264914136868470931}
   - component: {fileID: 814932352945995338}
+  - component: {fileID: 6763076007800603834}
   m_Layer: 0
   m_Name: Hay
   m_TagString: Untagged
@@ -62,6 +63,25 @@ MonoBehaviour:
   data: {fileID: 11400000, guid: cffe3e6aa80889c4fa78990444441904, type: 2}
   visual: {fileID: 8428760890594370940}
   regrowth: {fileID: 11400000, guid: 8e1e664eaa36a2c439153b44c9429b19, type: 2}
+--- !u!114 &6763076007800603834
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2991794953707772901}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f6496a96d610eb94995f833cfb24aa52, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NodeFeel
+  feel: {fileID: 11400000, guid: 78dfc4b299cc38649bc83e5c88e656b5, type: 2}
+  choppable: {fileID: 0}
+  node: {fileID: 0}
+  harvestable: {fileID: 814932352945995338}
+  squashTarget: {fileID: 4378664579785260544}
+  chipSprites: []
+  chipColor: {r: 0.66, g: 0.56, b: 0.33, a: 1}
 --- !u!1 &4298542997172965163
 GameObject:
   m_ObjectHideFlags: 0
