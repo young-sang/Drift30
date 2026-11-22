@@ -1,0 +1,44 @@
+using UnityEngine;
+
+// 효과 프레임을 한 번 재생하고 스스로 사라지는 그림 (UX-02). 다른 세워진 그림처럼 카메라 기울기만큼 세운다.
+// 크기는 그림 해상도와 상관없이 데이터의 칸 수로 맞춘다.
+public class SpriteSheetPlayer : MonoBehaviour
+{
+    private HitEffectData data;
+    private SpriteRenderer spriteRenderer;
+    private float age;
+
+    public static void Spawn(HitEffectData data, Vector3 center)
+    {
+        var go = new GameObject("HitEffect");
+        go.transform.position = center;
+        go.AddComponent<CameraFacingSprite>().SetConfig(data.CameraConfig);
+
+        var visual = new GameObject("Visual");
+        visual.transform.SetParent(go.transform, false);
+        SpriteRenderer renderer = visual.AddComponent<SpriteRenderer>();
+        if (data.Material != null)
+        {
+            renderer.sharedMaterial = data.Material;
+        }
+        renderer.sprite = data.Frames[0];
+        float spriteWidth = Mathf.Max(0.0001f, data.Frames[0].bounds.size.x);
+        visual.transform.localScale = Vector3.one * (data.WidthInCells / spriteWidth);
+
+        SpriteSheetPlayer player = go.AddComponent<SpriteSheetPlayer>();
+        player.data = data;
+        player.spriteRenderer = renderer;
+    }
+
+    private void Update()
+    {
+        age += Time.deltaTime;
+        int frame = Mathf.FloorToInt(age * data.FramesPerSecond);
+        if (frame >= data.Frames.Length)
+        {
+            Destroy(gameObject);
+            return;
+        }
+        spriteRenderer.sprite = data.Frames[frame];
+    }
+}
