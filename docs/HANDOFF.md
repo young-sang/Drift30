@@ -94,6 +94,7 @@ claude.ai 대화(2026-10-27 ~ 11-02)에서 정리한 내용을 Claude Code 세�
 | (정리) | 넓히기 전 에셋 기반: `SaveCatalog` 자동 맞춤(새 `ItemData`·`SaveTag` 프리팹 자동 등록, 빈·겹친 id 에러), `Data/SpriteSizeTable`(그림마다 불투명 부분 가로 칸 수 → PPU 계산, 새 그림은 맨 아래 가운데 자동 기준점, 기존 15장 화면 크기 그대로 옮김), UI 그림은 `Art/Sprites/UI/`, 규칙은 `AGENTS.md` | 병합 |
 | UX-01 | 화면 피드백: 스페이스 대상 1.3배 밝히기, 이번 판에서 처음 얻을 때만 혼잣말(저장에 남김), 말 차례(대답은 끊고 들어옴, 끊긴 혼잣말은 다시), 안내 문구를 반말 혼잣말로(숫자 없음), 인벤토리·장비 칸 이름, 글꼴(말·시계 = PenJournal, 나머지 = Logbook) | 병합 |
 | UX-02 | 손맛: 처음 만든 코드 움직임(포물선·눌림·작아짐·자라나기·불꽃·점 조각)은 피드백 ②로 모두 뺌. 나무·돌무더기를 도구로 맞힐 때 다른 도구가 그린 효과 시트(잎이 수관에서 떨어짐, 돌 조각이 외곽에서 내려앉음)를 한 번 재생(`HitEffect`·`SpriteSheetPlayer`·`HitEffectData`). 소리는 다음 | 병합 |
+| UX-03 | 안전망(범위를 줄임): 테스트용 빨리 감기 F1~F3를 에디터에서만(빌드에서는 무반응·배속 표시 없음). 플레이 중 재컴파일 때 `InteractionHighlighter` 에러 방지 | 병합 |
 
 - 단계마다 `docs/design/<ID>.md`(피드백 기록)와 `specs/<ID>/`(spec·plan·tasks·quickstart·retro)가 있다.
 - 회고에서 제안한 CLAUDE.md 규칙과 GAME_SPEC 변경 제안(CRF-02 밧줄·제작대 등)은 사용자 결정을 기다린다.
@@ -349,7 +350,7 @@ claude.ai 대화(2026-10-27 ~ 11-02)에서 정리한 내용을 Claude Code 세�
 
 기본 순환(모으기 → 만들기 → 먹고 버티기 → 해질녘 불 준비 → 밤에 불 곁에서 버티기 → 다음 날, 자원 재생성)과 섬 생성·저장은 완성. 남은 것:
 
-0. 넓히기 전 사용자 경험 묶음(2026-11-22 결정, 한 묶음씩): ~~UX-01 피드백~~ 완료 → ~~UX-02 손맛~~ 완료(맞힘 효과 그림만, 코드 연출은 거절됨) → **소리**(출처부터 결정, `Choppable.Hit`·`PlayerPickup.PickedUp`·`HandHarvestable.Harvested`·`PlayerPlacer.Placed`·`CampfireFueler.Fueled`에 붙임) → UX-03 안전망(불빛·배고픔 예고, 쓰러진 이유, 첫날 조작 안내, F1~F3 숨기기) → 나무 뒤 가림(넓히기 직전)
+0. 넓히기 전 사용자 경험 묶음(2026-11-22 결정, 한 묶음씩): ~~UX-01 피드백~~ 완료 → ~~UX-02 손맛~~ 완료(맞힘 효과 그림만, 코드 연출은 거절됨) → ~~UX-03 안전망~~ 완료(F1~F3 숨기기만) → **나무 뒤 가림**(넓히기 직전). 미룸(2026-11-22 사용자 결정): 소리(계획에서 일단 뺌, 붙일 신호는 `Choppable.Hit`·`PlayerPickup.PickedUp`·`HandHarvestable.Harvested`·`PlayerPlacer.Placed`·`CampfireFueler.Fueled`), 위험 예고(불빛·배고픔), 쓰러진 이유, 첫날 조작 안내
 
 1. 넓히기 방향 정하기(돌 모닥불·돌 부족 포함, LIT-01 Q3-2)
 2. 모닥불 연료 넣기·구운 열매, 당근(그림 있음), 모자·옷·가방 칸
