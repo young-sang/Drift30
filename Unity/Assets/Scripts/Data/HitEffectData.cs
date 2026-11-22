@@ -17,9 +17,6 @@ public class HitEffectData : ScriptableObject
     [Tooltip("대상 그림의 밑동에서 효과 가운데까지 그림 위쪽으로 떨어진 거리 (칸)")]
     [SerializeField] private float heightAbove = 0.5f;
 
-    [Tooltip("대상 그림의 밑동에서 효과 가운데까지 그림 오른쪽으로 떨어진 거리 (칸)")]
-    [SerializeField] private float horizontalOffset;
-
     [Tooltip("3D 렌더러에서 보이는 내장 Sprites-Default 재질")]
     [SerializeField] private Material material;
     [SerializeField] private CameraConfig cameraConfig;
@@ -28,7 +25,6 @@ public class HitEffectData : ScriptableObject
     public float FramesPerSecond => framesPerSecond;
     public float WidthInCells => widthInCells;
     public float HeightAbove => heightAbove;
-    public float HorizontalOffset => horizontalOffset;
     public Material Material => material;
     public CameraConfig CameraConfig => cameraConfig;
 

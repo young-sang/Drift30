@@ -10,7 +10,7 @@ public class SpriteSheetPlayer : MonoBehaviour
     private SpriteRenderer spriteRenderer;
     private float age;
 
-    public static void Spawn(HitEffectData data, Vector3 groundOrigin, bool flipHorizontally)
+    public static void Spawn(HitEffectData data, Vector3 groundOrigin)
     {
         var go = new GameObject("HitEffect");
         go.transform.position = groundOrigin;
@@ -19,10 +19,8 @@ public class SpriteSheetPlayer : MonoBehaviour
         var visual = new GameObject("Visual");
         visual.transform.SetParent(go.transform, false);
         // 대상 그림과 같은 평면에서 수관과 바위 외곽에 맞춘다.
-        float horizontalOffset = flipHorizontally ? -data.HorizontalOffset : data.HorizontalOffset;
-        visual.transform.localPosition = new Vector3(horizontalOffset, data.HeightAbove, 0f);
+        visual.transform.localPosition = Vector3.up * data.HeightAbove;
         SpriteRenderer renderer = visual.AddComponent<SpriteRenderer>();
-        renderer.flipX = flipHorizontally;
         if (data.Material != null)
         {
             renderer.sharedMaterial = data.Material;
