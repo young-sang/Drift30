@@ -1,0 +1,392 @@
+fileFormatVersion: 2
+guid: 206de25b8c7342f49bba1eae41fdb263
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 5399258731210502181
+    second: Drift30_FxStoneHit_0
+  - first:
+      213: 5124568538994698503
+    second: Drift30_FxStoneHit_1
+  - first:
+      213: -1087772918566257361
+    second: Drift30_FxStoneHit_2
+  - first:
+      213: -6807801907647389924
+    second: Drift30_FxStoneHit_3
+  - first:
+      213: 9206349192818171622
+    second: Drift30_FxStoneHit_4
+  - first:
+      213: -7550394029446400215
+    second: Drift30_FxStoneHit_5
+  - first:
+      213: -6581209011382085974
+    second: Drift30_FxStoneHit_6
+  - first:
+      213: -587420952302133271
+    second: Drift30_FxStoneHit_7
+  - first:
+      213: 1524973755890251507
+    second: Drift30_FxStoneHit_8
+  - first:
+      213: -5510972818419917189
+    second: Drift30_FxStoneHit_9
+  - first:
+      213: 1368279497306382623
+    second: Drift30_FxStoneHit_10
+  - first:
+      213: -2356888364266464881
+    second: Drift30_FxStoneHit_11
+  - first:
+      213: -4629263984502158719
+    second: Drift30_FxStoneHit_12
+  - first:
+      213: -734509052719087768
+    second: Drift30_FxStoneHit_13
+  - first:
+      213: -5517851777987138077
+    second: Drift30_FxStoneHit_14
+  - first:
+      213: -283206636671787804
+    second: Drift30_FxStoneHit_15
+  - first:
+      213: -8555189841959314484
+    second: Drift30_FxStoneHit_16
+  - first:
+      213: -5130852877055989401
+    second: Drift30_FxStoneHit_17
+  - first:
+      213: -6967593840142708462
+    second: Drift30_FxStoneHit_18
+  - first:
+      213: -6504576917676080943
+    second: Drift30_FxStoneHit_19
+  - first:
+      213: -2182403076272075419
+    second: Drift30_FxStoneHit_20
+  - first:
+      213: 475495602900689316
+    second: Drift30_FxStoneHit_21
+  - first:
+      213: -8908315747592026895
+    second: Drift30_FxStoneHit_22
+  - first:
+      213: -2736228025592883711
+    second: Drift30_FxStoneHit_23
+  - first:
+      213: -799595309153963613
+    second: Drift30_FxStoneHit_24
+  - first:
+      213: 8681179602799102522
+    second: Drift30_FxStoneHit_25
+  - first:
+      213: -2520171145814510276
+    second: Drift30_FxStoneHit_26
+  - first:
+      213: -8646645253426439241
+    second: Drift30_FxStoneHit_27
+  - first:
+      213: 6295873901809834128
+    second: Drift30_FxStoneHit_28
+  - first:
+      213: 7254893265037181194
+    second: Drift30_FxStoneHit_29
+  - first:
+      213: 1281936790046924363
+    second: Drift30_FxStoneHit_30
+  - first:
+      213: -6474775970913745783
+    second: Drift30_FxStoneHit_31
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 256
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Drift30_FxStoneHit_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 256
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5207a34a5350eea40800000000000000
+      internalID: 5399258731210502181
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Drift30_FxStoneHit_1
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 256
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 709ebe16fef1e1740800000000000000
+      internalID: 5124568538994698503
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Drift30_FxStoneHit_2
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 256
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f2d71983b4477e0f0800000000000000
+      internalID: -1087772918566257361
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Drift30_FxStoneHit_3
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c1f5379fb34d581a0800000000000000
+      internalID: -6807801907647389924
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Drift30_FxStoneHit_4
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 0
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ee912440d583cf70800000000000000
+      internalID: 9206349192818171622
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Drift30_FxStoneHit_5
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 927fd9842ac973790800000000000000
+      internalID: -7550394029446400215
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Drift30_FxStoneHit_0: 5399258731210502181
+      Drift30_FxStoneHit_1: 5124568538994698503
+      Drift30_FxStoneHit_10: 1368279497306382623
+      Drift30_FxStoneHit_11: -2356888364266464881
+      Drift30_FxStoneHit_12: -4629263984502158719
+      Drift30_FxStoneHit_13: -734509052719087768
+      Drift30_FxStoneHit_14: -5517851777987138077
+      Drift30_FxStoneHit_15: -283206636671787804
+      Drift30_FxStoneHit_16: -8555189841959314484
+      Drift30_FxStoneHit_17: -5130852877055989401
+      Drift30_FxStoneHit_18: -6967593840142708462
+      Drift30_FxStoneHit_19: -6504576917676080943
+      Drift30_FxStoneHit_2: -1087772918566257361
+      Drift30_FxStoneHit_20: -2182403076272075419
+      Drift30_FxStoneHit_21: 475495602900689316
+      Drift30_FxStoneHit_22: -8908315747592026895
+      Drift30_FxStoneHit_23: -2736228025592883711
+      Drift30_FxStoneHit_24: -799595309153963613
+      Drift30_FxStoneHit_25: 8681179602799102522
+      Drift30_FxStoneHit_26: -2520171145814510276
+      Drift30_FxStoneHit_27: -8646645253426439241
+      Drift30_FxStoneHit_28: 6295873901809834128
+      Drift30_FxStoneHit_29: 7254893265037181194
+      Drift30_FxStoneHit_3: -6807801907647389924
+      Drift30_FxStoneHit_30: 1281936790046924363
+      Drift30_FxStoneHit_31: -6474775970913745783
+      Drift30_FxStoneHit_4: 9206349192818171622
+      Drift30_FxStoneHit_5: -7550394029446400215
+      Drift30_FxStoneHit_6: -6581209011382085974
+      Drift30_FxStoneHit_7: -587420952302133271
+      Drift30_FxStoneHit_8: 1524973755890251507
+      Drift30_FxStoneHit_9: -5510972818419917189
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
