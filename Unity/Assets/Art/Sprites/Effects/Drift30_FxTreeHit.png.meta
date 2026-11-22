@@ -1,0 +1,464 @@
+fileFormatVersion: 2
+guid: 563334eac5c4c114a88312087386d186
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 6066866800680384510
+    second: Drift30_FxTreeHit_0
+  - first:
+      213: 3630550165553850300
+    second: Drift30_FxTreeHit_1
+  - first:
+      213: -4074212523583169304
+    second: Drift30_FxTreeHit_2
+  - first:
+      213: 5474294082840238209
+    second: Drift30_FxTreeHit_3
+  - first:
+      213: 5086457613185013045
+    second: Drift30_FxTreeHit_4
+  - first:
+      213: -5360912861088506824
+    second: Drift30_FxTreeHit_5
+  - first:
+      213: -3978402417578182977
+    second: Drift30_FxTreeHit_6
+  - first:
+      213: 6722833941914157938
+    second: Drift30_FxTreeHit_7
+  - first:
+      213: -2556598209497223872
+    second: Drift30_FxTreeHit_8
+  - first:
+      213: 861589489360713761
+    second: Drift30_FxTreeHit_9
+  - first:
+      213: 7477981209415513652
+    second: Drift30_FxTreeHit_10
+  - first:
+      213: -7026475305806696069
+    second: Drift30_FxTreeHit_11
+  - first:
+      213: -5772573840361429896
+    second: Drift30_FxTreeHit_12
+  - first:
+      213: -7342382788099774211
+    second: Drift30_FxTreeHit_13
+  - first:
+      213: 1564745012712305533
+    second: Drift30_FxTreeHit_14
+  - first:
+      213: 675200755506466149
+    second: Drift30_FxTreeHit_15
+  - first:
+      213: -3740565430663940363
+    second: Drift30_FxTreeHit_16
+  - first:
+      213: -7241072119185540527
+    second: Drift30_FxTreeHit_17
+  - first:
+      213: -219505536195775361
+    second: Drift30_FxTreeHit_18
+  - first:
+      213: -8137753995097359577
+    second: Drift30_FxTreeHit_19
+  - first:
+      213: 648454186538413236
+    second: Drift30_FxTreeHit_20
+  - first:
+      213: 500273427458799517
+    second: Drift30_FxTreeHit_21
+  - first:
+      213: -377239477190331048
+    second: Drift30_FxTreeHit_22
+  - first:
+      213: 6458769906146869016
+    second: Drift30_FxTreeHit_23
+  - first:
+      213: 5449533428288823388
+    second: Drift30_FxTreeHit_24
+  - first:
+      213: -6340662365057839248
+    second: Drift30_FxTreeHit_25
+  - first:
+      213: 574781967023219646
+    second: Drift30_FxTreeHit_26
+  - first:
+      213: 3566015173224222467
+    second: Drift30_FxTreeHit_27
+  - first:
+      213: -7914021374546093349
+    second: Drift30_FxTreeHit_28
+  - first:
+      213: 8519617204106336799
+    second: Drift30_FxTreeHit_29
+  - first:
+      213: -2908323178131683808
+    second: Drift30_FxTreeHit_30
+  - first:
+      213: -7403287351863350351
+    second: Drift30_FxTreeHit_31
+  - first:
+      213: -5359392845294578456
+    second: Drift30_FxTreeHit_32
+  - first:
+      213: 3462573280311573797
+    second: Drift30_FxTreeHit_33
+  - first:
+      213: 7288876660145895674
+    second: Drift30_FxTreeHit_34
+  - first:
+      213: -1569817102731509147
+    second: Drift30_FxTreeHit_35
+  - first:
+      213: 6195937201841526498
+    second: Drift30_FxTreeHit_36
+  - first:
+      213: 5953589719494274564
+    second: Drift30_FxTreeHit_37
+  - first:
+      213: 6977761829676859564
+    second: Drift30_FxTreeHit_38
+  - first:
+      213: -6490364349514577626
+    second: Drift30_FxTreeHit_39
+  - first:
+      213: -1649293878540005449
+    second: Drift30_FxTreeHit_40
+  - first:
+      213: -4037149928959164839
+    second: Drift30_FxTreeHit_41
+  - first:
+      213: 118810642247894302
+    second: Drift30_FxTreeHit_42
+  - first:
+      213: -8936712121645857266
+    second: Drift30_FxTreeHit_43
+  - first:
+      213: -5760829411292436626
+    second: Drift30_FxTreeHit_44
+  - first:
+      213: 793904774967146703
+    second: Drift30_FxTreeHit_45
+  - first:
+      213: -6319475763486349590
+    second: Drift30_FxTreeHit_46
+  - first:
+      213: 2753477336863785934
+    second: Drift30_FxTreeHit_47
+  - first:
+      213: -4143049929747121661
+    second: Drift30_FxTreeHit_48
+  - first:
+      213: 3950048093733944623
+    second: Drift30_FxTreeHit_49
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 256
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Drift30_FxTreeHit_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 256
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef73a2a2637d13450800000000000000
+      internalID: 6066866800680384510
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Drift30_FxTreeHit_1
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 256
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb7a21dd32e426230800000000000000
+      internalID: 3630550165553850300
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Drift30_FxTreeHit_2
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 256
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ec9060cb4d7577c0800000000000000
+      internalID: -4074212523583169304
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Drift30_FxTreeHit_3
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 18817bbd67998fb40800000000000000
+      internalID: 5474294082840238209
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Drift30_FxTreeHit_4
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 0
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 53559feff3ab69640800000000000000
+      internalID: 5086457613185013045
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Drift30_FxTreeHit_5
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 83c1ffaf7263a95b0800000000000000
+      internalID: -5360912861088506824
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Drift30_FxTreeHit_0: 6066866800680384510
+      Drift30_FxTreeHit_1: 3630550165553850300
+      Drift30_FxTreeHit_10: 7477981209415513652
+      Drift30_FxTreeHit_11: -7026475305806696069
+      Drift30_FxTreeHit_12: -5772573840361429896
+      Drift30_FxTreeHit_13: -7342382788099774211
+      Drift30_FxTreeHit_14: 1564745012712305533
+      Drift30_FxTreeHit_15: 675200755506466149
+      Drift30_FxTreeHit_16: -3740565430663940363
+      Drift30_FxTreeHit_17: -7241072119185540527
+      Drift30_FxTreeHit_18: -219505536195775361
+      Drift30_FxTreeHit_19: -8137753995097359577
+      Drift30_FxTreeHit_2: -4074212523583169304
+      Drift30_FxTreeHit_20: 648454186538413236
+      Drift30_FxTreeHit_21: 500273427458799517
+      Drift30_FxTreeHit_22: -377239477190331048
+      Drift30_FxTreeHit_23: 6458769906146869016
+      Drift30_FxTreeHit_24: 5449533428288823388
+      Drift30_FxTreeHit_25: -6340662365057839248
+      Drift30_FxTreeHit_26: 574781967023219646
+      Drift30_FxTreeHit_27: 3566015173224222467
+      Drift30_FxTreeHit_28: -7914021374546093349
+      Drift30_FxTreeHit_29: 8519617204106336799
+      Drift30_FxTreeHit_3: 5474294082840238209
+      Drift30_FxTreeHit_30: -2908323178131683808
+      Drift30_FxTreeHit_31: -7403287351863350351
+      Drift30_FxTreeHit_32: -5359392845294578456
+      Drift30_FxTreeHit_33: 3462573280311573797
+      Drift30_FxTreeHit_34: 7288876660145895674
+      Drift30_FxTreeHit_35: -1569817102731509147
+      Drift30_FxTreeHit_36: 6195937201841526498
+      Drift30_FxTreeHit_37: 5953589719494274564
+      Drift30_FxTreeHit_38: 6977761829676859564
+      Drift30_FxTreeHit_39: -6490364349514577626
+      Drift30_FxTreeHit_4: 5086457613185013045
+      Drift30_FxTreeHit_40: -1649293878540005449
+      Drift30_FxTreeHit_41: -4037149928959164839
+      Drift30_FxTreeHit_42: 118810642247894302
+      Drift30_FxTreeHit_43: -8936712121645857266
+      Drift30_FxTreeHit_44: -5760829411292436626
+      Drift30_FxTreeHit_45: 793904774967146703
+      Drift30_FxTreeHit_46: -6319475763486349590
+      Drift30_FxTreeHit_47: 2753477336863785934
+      Drift30_FxTreeHit_48: -4143049929747121661
+      Drift30_FxTreeHit_49: 3950048093733944623
+      Drift30_FxTreeHit_5: -5360912861088506824
+      Drift30_FxTreeHit_6: -3978402417578182977
+      Drift30_FxTreeHit_7: 6722833941914157938
+      Drift30_FxTreeHit_8: -2556598209497223872
+      Drift30_FxTreeHit_9: 861589489360713761
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

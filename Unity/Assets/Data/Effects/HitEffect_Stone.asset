@@ -12,7 +12,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5e42bbe97e7cca44189bef597272f878, type: 3}
   m_Name: HitEffect_Stone
   m_EditorClassIdentifier: Assembly-CSharp::HitEffectData
-  frames: []
+  frames:
+  - {fileID: 5399258731210502181, guid: 206de25b8c7342f49bba1eae41fdb263, type: 3}
+  - {fileID: 5124568538994698503, guid: 206de25b8c7342f49bba1eae41fdb263, type: 3}
+  - {fileID: -1087772918566257361, guid: 206de25b8c7342f49bba1eae41fdb263, type: 3}
+  - {fileID: -6807801907647389924, guid: 206de25b8c7342f49bba1eae41fdb263, type: 3}
+  - {fileID: 9206349192818171622, guid: 206de25b8c7342f49bba1eae41fdb263, type: 3}
+  - {fileID: -7550394029446400215, guid: 206de25b8c7342f49bba1eae41fdb263, type: 3}
   framesPerSecond: 12
   widthInCells: 1
   heightAbove: 0.5

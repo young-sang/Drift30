@@ -4,6 +4,8 @@ using UnityEngine;
 // 크기는 그림 해상도와 상관없이 데이터의 칸 수로 맞춘다.
 public class SpriteSheetPlayer : MonoBehaviour
 {
+    private const int SortInFront = 10;
+
     private HitEffectData data;
     private SpriteRenderer spriteRenderer;
     private float age;
@@ -22,6 +24,8 @@ public class SpriteSheetPlayer : MonoBehaviour
             renderer.sharedMaterial = data.Material;
         }
         renderer.sprite = data.Frames[0];
+        // 맞은 대상과 같은 자리라 거리 순서로는 줄기·돌 뒤에 가려진다. 맞은 대상보다 늘 앞에 그린다
+        renderer.sortingOrder = SortInFront;
         float spriteWidth = Mathf.Max(0.0001f, data.Frames[0].bounds.size.x);
         visual.transform.localScale = Vector3.one * (data.WidthInCells / spriteWidth);
 
