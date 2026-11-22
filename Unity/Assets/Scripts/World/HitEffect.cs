@@ -23,6 +23,7 @@ public class HitEffect : MonoBehaviour
         {
             return;
         }
-        SpriteSheetPlayer.Spawn(data, transform.position);
+        SpriteSheetPlayer.Spawn(data, transform.position, flipHorizontally: false);
+        SpriteSheetPlayer.Spawn(data, transform.position, flipHorizontally: true);
     }
 }
