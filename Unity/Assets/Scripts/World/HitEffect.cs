@@ -23,6 +23,6 @@ public class HitEffect : MonoBehaviour
         {
             return;
         }
-        SpriteSheetPlayer.Spawn(data, transform.position + Vector3.up * data.HeightAbove);
+        SpriteSheetPlayer.Spawn(data, transform.position);
     }
 }

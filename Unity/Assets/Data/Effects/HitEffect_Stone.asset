@@ -20,7 +20,8 @@ MonoBehaviour:
   - {fileID: 9206349192818171622, guid: 206de25b8c7342f49bba1eae41fdb263, type: 3}
   - {fileID: -7550394029446400215, guid: 206de25b8c7342f49bba1eae41fdb263, type: 3}
   framesPerSecond: 12
-  widthInCells: 1
-  heightAbove: 0.5
+  widthInCells: 0.72
+  heightAbove: 0.24
+  horizontalOffset: 0.55
   material: {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
   cameraConfig: {fileID: 11400000, guid: fde2d0cc95f721647b9005ccfc3c5a72, type: 2}

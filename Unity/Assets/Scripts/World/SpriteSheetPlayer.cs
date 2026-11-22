@@ -10,14 +10,16 @@ public class SpriteSheetPlayer : MonoBehaviour
     private SpriteRenderer spriteRenderer;
     private float age;
 
-    public static void Spawn(HitEffectData data, Vector3 center)
+    public static void Spawn(HitEffectData data, Vector3 groundOrigin)
     {
         var go = new GameObject("HitEffect");
-        go.transform.position = center;
+        go.transform.position = groundOrigin;
         go.AddComponent<CameraFacingSprite>().SetConfig(data.CameraConfig);
 
         var visual = new GameObject("Visual");
         visual.transform.SetParent(go.transform, false);
+        // 대상 그림과 같은 평면에서 수관과 바위 외곽에 맞춘다.
+        visual.transform.localPosition = new Vector3(data.HorizontalOffset, data.HeightAbove, 0f);
         SpriteRenderer renderer = visual.AddComponent<SpriteRenderer>();
         if (data.Material != null)
         {
