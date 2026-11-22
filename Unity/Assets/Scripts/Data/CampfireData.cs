@@ -47,10 +47,10 @@ public class CampfireData : ScriptableObject
     [SerializeField] private ItemData ashItem;
 
     [Tooltip("연료를 넣었을 때 안내. {0}: 늘어난 초")]
-    [SerializeField] private string fueledFormat = "+{0}초";
+    [SerializeField] private string fueledFormat = "불이 다시 살아났어.";
 
     [Tooltip("남은 시간이 최대라 넣지 못할 때 안내")]
-    [SerializeField] private string fullMessage = "불이 충분히 탄다";
+    [SerializeField] private string fullMessage = "불은 이걸로 충분해.";
 
     public ItemData FuelItem => fuelItem;
     public float FuelSeconds => fuelSeconds;

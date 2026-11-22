@@ -68,7 +68,7 @@ public class SurvivalConfig : ScriptableObject
 
     [Header("먹기 (FOD-01)")]
     [Tooltip("먹었을 때 머리 위 안내. {0}: 찬 배고픔")]
-    [SerializeField] private string ateFormat = "+{0} 배고픔";
+    [SerializeField] private string ateFormat = "배가 좀 찼어.";
 
     [Header("게임 오버")]
     [SerializeField] private string gameOverTitle = "쓰러졌다";

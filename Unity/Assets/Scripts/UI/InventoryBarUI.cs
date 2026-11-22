@@ -32,6 +32,9 @@ public class InventoryBarUI : MonoBehaviour
     [SerializeField] private Color flashColor = new Color(0.95f, 0.85f, 0.55f, 1f);
     [SerializeField] private Font font;
 
+    [Tooltip("칸에 마우스를 올리면 아이템 이름 (UX-01). 비우면 띄우지 않는다")]
+    [SerializeField] private ItemNameTooltipUI nameTooltip;
+
     private readonly List<SlotView> views = new List<SlotView>();
     private Image dragIcon;
     private int dragIndex = -1;
@@ -149,6 +152,10 @@ public class InventoryBarUI : MonoBehaviour
             input.DragBegan = e => BeginDrag(index, e);
             input.Dragged = MoveDrag;
             input.DragEnded = EndDrag;
+            if (nameTooltip != null)
+            {
+                nameTooltip.Attach(slot.gameObject, () => inventory.GetSlot(index).Item);
+            }
 
             RectTransform iconRect = NewRect("Icon", slot);
             iconRect.anchorMin = new Vector2(0.1f, 0.1f);

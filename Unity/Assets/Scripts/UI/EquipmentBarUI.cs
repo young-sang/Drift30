@@ -26,6 +26,9 @@ public class EquipmentBarUI : MonoBehaviour
     [SerializeField] private Color labelColor = new Color(1f, 1f, 1f, 0.35f);
     [SerializeField] private Font font;
 
+    [Tooltip("칸에 마우스를 올리면 아이템 이름 (UX-01). 비우면 띄우지 않는다")]
+    [SerializeField] private ItemNameTooltipUI nameTooltip;
+
     private readonly List<SlotView> views = new List<SlotView>();
 
     private sealed class SlotView
@@ -115,6 +118,11 @@ public class EquipmentBarUI : MonoBehaviour
                     equipment.TryUnequip(kind);
                 }
             };
+
+            if (nameTooltip != null)
+            {
+                nameTooltip.Attach(slot.gameObject, () => equipment.Get(kind));
+            }
 
             // 빈 칸 이름: 칸 그림이 오기 전 임시 표시
             RectTransform labelRect = NewRect("Label", slot);

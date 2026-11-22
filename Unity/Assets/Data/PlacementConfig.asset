@@ -18,5 +18,5 @@ MonoBehaviour:
   cellCheckHalf: 0.45
   validColor: {r: 0.45, g: 1, b: 0.45, a: 0.6}
   invalidColor: {r: 1, g: 0.35, b: 0.3, a: 0.6}
-  cantReachMessage: "\uAC08 \uC218 \uC5C6\uB2E4"
-  cantPlaceMessage: "\uC5EC\uAE30\uC5D0\uB294 \uB193\uC744 \uC218 \uC5C6\uB2E4"
+  cantReachMessage: "\uC800\uAE30\uAE4C\uC9C4 \uBABB \uAC00."
+  cantPlaceMessage: "\uC5EC\uAE34 \uBABB \uB193\uACA0\uC5B4."

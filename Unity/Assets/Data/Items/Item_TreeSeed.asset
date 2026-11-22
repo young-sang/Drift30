@@ -22,3 +22,5 @@ MonoBehaviour:
   equipSlot: -1
   hungerRestore: 0
   plantPrefab: {fileID: 6487878870437499169, guid: 109f8d4234c2b5541b322facaed9a18c, type: 3}
+  burnSeconds: 0
+  firstFindLine: "\uC528\uC557\uC774\uC57C. \uC2EC\uC73C\uBA74 \uC790\uB784\uAE4C?"

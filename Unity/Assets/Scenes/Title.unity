@@ -169,7 +169,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TitleMenuUI
   config: {fileID: 11400000, guid: b6ff9a1944ea29b4ca7588303b034ce0, type: 2}
   root: {fileID: 965618746}
-  font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
+  font: {fileID: 12800000, guid: c17daaa081679d24196451fd662cc83c, type: 3}
 --- !u!1 &1232328338
 GameObject:
   m_ObjectHideFlags: 0

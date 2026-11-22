@@ -31,10 +31,10 @@ public class ToolUseConfig : ScriptableObject
 
     [Header("안내 (GAME_SPEC 5-2, FIX-01)")]
     [Tooltip("손 닿는 곳에 나무가 있는데 돌도끼가 없을 때")]
-    [SerializeField] private string needAxeMessage = "도끼가 필요하다";
+    [SerializeField] private string needAxeMessage = "도끼가 있어야 해.";
 
     [Tooltip("손 닿는 곳에 돌무더기가 있는데 곡괭이가 없을 때")]
-    [SerializeField] private string needPickaxeMessage = "곡괭이가 필요하다";
+    [SerializeField] private string needPickaxeMessage = "곡괭이가 있어야 해.";
 
     public float Reach => reach;
 

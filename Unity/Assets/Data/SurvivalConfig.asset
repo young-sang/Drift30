@@ -41,7 +41,7 @@ MonoBehaviour:
   - 1
   - 5
   - 20
-  ateFormat: "+{0} \uBC30\uACE0\uD514"
+  ateFormat: "\uBC30\uAC00 \uC880 \uCC3C\uC5B4."
   gameOverTitle: "\uC4F0\uB7EC\uC84C\uB2E4"
   survivedFormat: "{0}\uBD84 {1}\uCD08 \uBC84\uD300"
   restartText: "\uCC98\uC74C\uBD80\uD130"

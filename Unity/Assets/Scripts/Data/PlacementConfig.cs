@@ -19,8 +19,8 @@ public class PlacementConfig : ScriptableObject
     [SerializeField] private Color validColor = new Color(0.45f, 1f, 0.45f, 0.6f);
     [SerializeField] private Color invalidColor = new Color(1f, 0.35f, 0.3f, 0.6f);
 
-    [SerializeField] private string cantReachMessage = "갈 수 없다";
-    [SerializeField] private string cantPlaceMessage = "여기에는 놓을 수 없다";
+    [SerializeField] private string cantReachMessage = "저기까진 못 가.";
+    [SerializeField] private string cantPlaceMessage = "여긴 못 놓겠어.";
 
     public float Reach => reach;
     public float StuckSeconds => stuckSeconds;

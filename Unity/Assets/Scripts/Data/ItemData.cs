@@ -37,6 +37,10 @@ public class ItemData : ScriptableObject
     [Tooltip("손에 들고 있으면 닳아 없어지는 시간 (초, LIT-01 횃불: 240). 0이면 닳지 않는다. 닳는 아이템은 한 칸에 1개")]
     [SerializeField] private float burnSeconds;
 
+    [Tooltip("이번 판에서 줍기·뜯기로 처음 얻을 때 캐릭터가 하는 혼잣말 (UX-01). 비우면 말하지 않는다")]
+    [SerializeField] private string firstFindLine;
+
+    public string FirstFindLine => firstFindLine;
     public float BurnSeconds => burnSeconds;
     public bool Burns => burnSeconds > 0f;
     public string Id => id;

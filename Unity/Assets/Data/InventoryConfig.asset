@@ -16,9 +16,21 @@ MonoBehaviour:
   pickupReach: 1.2
   pickupSeconds: 0.6
   pickupGrabSeconds: 0.3
+  gatherSeconds: 0.6
+  gatherGrabSeconds: 0.25
   slotSize: 72
   slotSpacing: 6
   bottomMargin: 24
   flashSeconds: 0.3
-  fullMessage: "\uC778\uBCA4\uD1A0\uB9AC\uAC00 \uAC00\uB4DD \uCC3C\uB2E4"
-  messageSeconds: 1.2
+  equipGap: 24
+  equipLabels:
+  - "\uC190"
+  - "\uBAA8\uC790"
+  - "\uC637"
+  - "\uAC00\uBC29"
+  dropDistanceMin: 0.3
+  dropDistanceMax: 0.6
+  dragIconAlpha: 0.85
+  dragSourceAlpha: 0.35
+  fullMessage: "\uB354\uB294 \uBABB \uB4E4\uACA0\uC5B4."
+  highlightBrightness: 1.3

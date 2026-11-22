@@ -20,3 +20,5 @@ MonoBehaviour:
   strikeAngle: -45
   clipRaiseEnd: 0.48
   clipImpact: 0.78
+  needAxeMessage: "\uB3C4\uB07C\uAC00 \uC788\uC5B4\uC57C \uD574."
+  needPickaxeMessage: "\uACE1\uAD2D\uC774\uAC00 \uC788\uC5B4\uC57C \uD574."

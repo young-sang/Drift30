@@ -17,6 +17,9 @@ public class SaveManager : MonoBehaviour
     [SerializeField] private PlayerEquipment equipment;
     [SerializeField] private HeldItem held;
     [SerializeField] private SaplingTender saplingTender;
+
+    [Tooltip("처음 얻은 아이템 목록 (UX-01)")]
+    [SerializeField] private FirstFindTracker firstFind;
     [SerializeField] private Transform player;
     [SerializeField] private Rigidbody playerBody;
 
@@ -108,6 +111,10 @@ public class SaveManager : MonoBehaviour
             }
         }
         data.Held = ToSave(held.Item, held.HasItem ? held.Count : 0, held.Used);
+        if (firstFind != null)
+        {
+            data.FoundItems.AddRange(firstFind.Found);
+        }
 
         foreach (WorldItem item in WorldItem.Active)
         {
@@ -177,6 +184,10 @@ public class SaveManager : MonoBehaviour
         ApplyGroundItems(data);
         ApplyPlaced(data);
         ApplyInventory(data);
+        if (firstFind != null)
+        {
+            firstFind.Restore(data.FoundItems);
+        }
     }
 
     private void MovePlayer(Vector3 position)
