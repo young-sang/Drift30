@@ -42,6 +42,15 @@ public class InteractionHighlighter : MonoBehaviour
 
     private void SetBrightness(float brightness)
     {
+        // 에디터에서 플레이 중 다시 컴파일되면 Awake에서 만든 블록이 비어 있을 수 있어 여기서도 만든다
+        if (block == null)
+        {
+            block = new MaterialPropertyBlock();
+        }
+        if (renderers == null)
+        {
+            return;
+        }
         foreach (SpriteRenderer renderer in renderers)
         {
             // 그사이 사라진 대상(주워진 아이템 등)은 건너뛴다
