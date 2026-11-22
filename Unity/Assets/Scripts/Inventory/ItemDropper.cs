@@ -17,9 +17,6 @@ public class ItemDropper : MonoBehaviour
     [Tooltip("떨어진 아이템을 담을 부모")]
     [SerializeField] private Transform dropParent;
 
-    [Tooltip("버린 아이템이 발밑에서 포물선으로 떨어지는 움직임 (UX-02). 비우면 바로 놓인다")]
-    [SerializeField] private FeelConfig feel;
-
     // 버린 아이템 (아이템, 개수)
     public event Action<ItemData, int> Dropped;
 
@@ -42,9 +39,7 @@ public class ItemDropper : MonoBehaviour
         {
             return;
         }
-        WorldItem dropped = WorldItem.Spawn(item, FindDropPosition(), cameraConfig, itemMaterial, dropParent, count);
-        dropped.Used = used;
-        dropped.PlayDrop(transform.position, feel);
+        WorldItem.Spawn(item, FindDropPosition(), cameraConfig, itemMaterial, dropParent, count).Used = used;
         Dropped?.Invoke(item, count);
     }
 

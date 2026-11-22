@@ -28,9 +28,6 @@ public class ResourceNode : MonoBehaviour
     [Tooltip("떨어진 아이템을 담을 부모. 비우면 씬 최상위")]
     [SerializeField] private Transform dropParent;
 
-    [Tooltip("떨어진 아이템이 밑동에서 포물선으로 날아가는 움직임 (UX-02). 비우면 바로 놓인다")]
-    [SerializeField] private FeelConfig feel;
-
     private int hits;
 
     public int Hits => hits;
@@ -90,14 +87,14 @@ public class ResourceNode : MonoBehaviour
         {
             float baseAngle = startAngle + 360f * i / Mathf.Max(1, data.DropCount);
             Vector3 position = FindDropPosition(center, baseAngle);
-            WorldItem.Spawn(data.DropItem, position, cameraConfig, itemMaterial, dropParent).PlayDrop(center, feel);
+            WorldItem.Spawn(data.DropItem, position, cameraConfig, itemMaterial, dropParent);
         }
         // 씨앗은 통나무 사이 방향으로 떨어뜨려 겹치지 않게 한다 (RES-01)
         int seeds = data.RollSeedCount();
         for (int i = 0; i < seeds; i++)
         {
             float baseAngle = startAngle + 180f / Mathf.Max(1, data.DropCount) + 360f * i / Mathf.Max(1, seeds);
-            WorldItem.Spawn(data.SeedItem, FindDropPosition(center, baseAngle), cameraConfig, itemMaterial, dropParent).PlayDrop(center, feel);
+            WorldItem.Spawn(data.SeedItem, FindDropPosition(center, baseAngle), cameraConfig, itemMaterial, dropParent);
         }
     }
 

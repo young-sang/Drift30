@@ -910,7 +910,6 @@ MonoBehaviour:
   cameraConfig: {fileID: 11400000, guid: fde2d0cc95f721647b9005ccfc3c5a72, type: 2}
   itemMaterial: {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
   dropParent: {fileID: 620415207}
-  feel: {fileID: 0}
 --- !u!114 &179769419
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1240,7 +1239,6 @@ MonoBehaviour:
   cameraConfig: {fileID: 11400000, guid: fde2d0cc95f721647b9005ccfc3c5a72, type: 2}
   itemMaterial: {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
   dropParent: {fileID: 620415207}
-  feel: {fileID: 0}
 --- !u!114 &247657905
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2466,7 +2464,6 @@ GameObject:
   - component: {fileID: 702315560}
   - component: {fileID: 702315562}
   - component: {fileID: 702315563}
-  - component: {fileID: 702315564}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -2588,7 +2585,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerPickup
   config: {fileID: 11400000, guid: db3df9a63c716b34f85b53cd93b20a8d, type: 2}
-  feel: {fileID: 11400000, guid: 78dfc4b299cc38649bc83e5c88e656b5, type: 2}
   inventory: {fileID: 702315551}
   mover: {fileID: 702315546}
   directionalAnimation: {fileID: 817477672}
@@ -2672,7 +2668,6 @@ MonoBehaviour:
   cameraConfig: {fileID: 11400000, guid: fde2d0cc95f721647b9005ccfc3c5a72, type: 2}
   itemMaterial: {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
   dropParent: {fileID: 1697456058}
-  feel: {fileID: 11400000, guid: 78dfc4b299cc38649bc83e5c88e656b5, type: 2}
 --- !u!114 &702315556
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2788,20 +2783,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::InteractionHighlighter
   toolUse: {fileID: 702315549}
   config: {fileID: 11400000, guid: db3df9a63c716b34f85b53cd93b20a8d, type: 2}
---- !u!114 &702315564
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 702315544}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 72ec816795ff49243afd373e6f26ea0d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlaceFeel
-  placer: {fileID: 702315554}
-  feel: {fileID: 11400000, guid: 78dfc4b299cc38649bc83e5c88e656b5, type: 2}
 --- !u!1 &713648333
 GameObject:
   m_ObjectHideFlags: 0
@@ -3968,7 +3949,6 @@ MonoBehaviour:
   cameraConfig: {fileID: 11400000, guid: fde2d0cc95f721647b9005ccfc3c5a72, type: 2}
   itemMaterial: {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
   dropParent: {fileID: 620415207}
-  feel: {fileID: 0}
 --- !u!1 &1132571075
 GameObject:
   m_ObjectHideFlags: 0
@@ -5352,7 +5332,6 @@ MonoBehaviour:
   cameraConfig: {fileID: 11400000, guid: fde2d0cc95f721647b9005ccfc3c5a72, type: 2}
   itemMaterial: {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
   dropParent: {fileID: 620415207}
-  feel: {fileID: 0}
 --- !u!1 &1478693887
 GameObject:
   m_ObjectHideFlags: 0
@@ -6358,7 +6337,6 @@ MonoBehaviour:
   cameraConfig: {fileID: 11400000, guid: fde2d0cc95f721647b9005ccfc3c5a72, type: 2}
   itemMaterial: {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
   dropParent: {fileID: 620415207}
-  feel: {fileID: 0}
 --- !u!114 &1835671936
 MonoBehaviour:
   m_ObjectHideFlags: 0

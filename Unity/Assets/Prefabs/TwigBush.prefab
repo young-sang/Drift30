@@ -11,7 +11,6 @@ GameObject:
   - component: {fileID: 1481763522585789564}
   - component: {fileID: 6246571089543819671}
   - component: {fileID: 9096695457910716301}
-  - component: {fileID: 8405606847077583876}
   m_Layer: 0
   m_Name: TwigBush
   m_TagString: Untagged
@@ -63,25 +62,6 @@ MonoBehaviour:
   data: {fileID: 11400000, guid: 3acc8b51ddea44346a602846ceb3a9af, type: 2}
   visual: {fileID: 5044014811539036174}
   regrowth: {fileID: 11400000, guid: 8e1e664eaa36a2c439153b44c9429b19, type: 2}
---- !u!114 &8405606847077583876
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3596824091769397719}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f6496a96d610eb94995f833cfb24aa52, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::NodeFeel
-  feel: {fileID: 11400000, guid: 78dfc4b299cc38649bc83e5c88e656b5, type: 2}
-  choppable: {fileID: 0}
-  node: {fileID: 0}
-  harvestable: {fileID: 9096695457910716301}
-  squashTarget: {fileID: 7259102384785293613}
-  chipSprites: []
-  chipColor: {r: 0.33, g: 0.36, b: 0.2, a: 1}
 --- !u!1 &4788399701008545464
 GameObject:
   m_ObjectHideFlags: 0
