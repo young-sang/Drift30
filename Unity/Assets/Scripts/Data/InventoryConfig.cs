@@ -54,10 +54,12 @@ public class InventoryConfig : ScriptableObject
     [SerializeField] private float dragSourceAlpha = 0.35f;
 
     [Header("안내")]
-    [SerializeField] private string fullMessage = "인벤토리가 가득 찼다";
+    [Tooltip("가득 찼을 때 혼잣말 (UX-01). 보이는 시간은 SpeechConfig")]
+    [SerializeField] private string fullMessage = "더는 못 들겠어.";
 
-    [Tooltip("머리 위 안내가 보이는 시간 (초)")]
-    [SerializeField] private float messageSeconds = 1.2f;
+    [Header("대상 표시 (UX-01)")]
+    [Tooltip("스페이스로 반응할 대상을 밝히는 배율. UX-01: 1.3")]
+    [SerializeField] private float highlightBrightness = 1.3f;
 
     public int SlotCount => slotCount;
     public float PickupReach => pickupReach;
@@ -92,7 +94,7 @@ public class InventoryConfig : ScriptableObject
     // 인벤토리 줄 + 간격 + 전용 칸 줄을 합친 묶음을 화면 가운데에 둘 때, 각 줄 왼쪽 끝의 x (가운데 기준)
     public float InventoryLeft => -(RowWidth(slotCount) + equipGap + RowWidth(EquipSlotCount)) * 0.5f;
     public float EquipLeft => InventoryLeft + RowWidth(slotCount) + equipGap;
-    public float MessageSeconds => messageSeconds;
+    public float HighlightBrightness => highlightBrightness;
 
     private void OnValidate()
     {
@@ -105,7 +107,7 @@ public class InventoryConfig : ScriptableObject
         slotSize = Mathf.Max(16f, slotSize);
         slotSpacing = Mathf.Max(0f, slotSpacing);
         flashSeconds = Mathf.Max(0f, flashSeconds);
-        messageSeconds = Mathf.Max(0.1f, messageSeconds);
+        highlightBrightness = Mathf.Max(1f, highlightBrightness);
         equipGap = Mathf.Max(0f, equipGap);
         dropDistanceMin = Mathf.Max(0f, dropDistanceMin);
         dropDistanceMax = Mathf.Max(dropDistanceMin, dropDistanceMax);

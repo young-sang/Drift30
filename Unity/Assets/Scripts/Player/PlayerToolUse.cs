@@ -83,6 +83,19 @@ public class PlayerToolUse : MonoBehaviour
         }
     }
 
+    // 지금 스페이스를 누르면 반응할 대상 (UX-01 대상 표시). Update와 같은 순서(줍기 → 뜯기 → 맞는 도구로 휘두르기)로 고르고 계산만 한다.
+    // 맞는 도구가 없으면 null(누르면 "도끼가 있어야 해"가 뜨는 경우)
+    public Component PeekTarget()
+    {
+        Component pick = pickup != null ? pickup.PeekTarget() : null;
+        if (pick != null)
+        {
+            return pick;
+        }
+        PlayerToolCarry.Tool tool = toolCarry.EquippedTool;
+        return tool == PlayerToolCarry.Tool.EmptyHand ? null : FindNearest(true, tool);
+    }
+
     // 손이 닿는 대상 중 가장 가까운 것. matchTool이면 든 도구와 짝이 맞는 것만
     private Choppable FindNearest(bool matchTool, PlayerToolCarry.Tool tool)
     {

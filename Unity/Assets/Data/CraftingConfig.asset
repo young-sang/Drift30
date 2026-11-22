@@ -31,4 +31,5 @@ MonoBehaviour:
   expandSeconds: 0.12
   leftMargin: 24
   craftButtonText: "\uB9CC\uB4E4\uAE30"
-  craftedFormat: +{0} {1}
+  craftedFormat: "{1} \uC644\uC131!"
+  craftedManyFormat: "{1} {0}\uAC1C \uC644\uC131!"

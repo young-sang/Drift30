@@ -18,3 +18,9 @@ MonoBehaviour:
   worldWidth: 0.4
   icon: {fileID: 0}
   maxStack: 20
+  toolKind: 0
+  equipSlot: -1
+  hungerRestore: 0
+  plantPrefab: {fileID: 0}
+  burnSeconds: 0
+  firstFindLine: "\uB2E8\uB2E8\uD55C \uB3CC\uC774\uC57C. \uC4F8\uBAA8\uAC00 \uC788\uACA0\uC5B4."

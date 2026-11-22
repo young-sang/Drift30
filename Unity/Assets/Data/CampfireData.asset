@@ -26,5 +26,5 @@ MonoBehaviour:
   minFlameScale: 0.5
   minLightRadius: 1.5
   ashItem: {fileID: 11400000, guid: 2ccb0a7e0e7415544bcf0c2c1a06dcf4, type: 2}
-  fueledFormat: "+{0}\uCD08"
-  fullMessage: "\uBD88\uC774 \uCDA9\uBD84\uD788 \uD0C4\uB2E4"
+  fueledFormat: "\uBD88\uC774 \uB2E4\uC2DC \uC0B4\uC544\uB0AC\uC5B4."
+  fullMessage: "\uBD88\uC740 \uC774\uAC78\uB85C \uCDA9\uBD84\uD574."

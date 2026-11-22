@@ -23,3 +23,4 @@ MonoBehaviour:
   hungerRestore: 0
   plantPrefab: {fileID: 0}
   burnSeconds: 0
+  firstFindLine: "\uC7AC\uB9CC \uB0A8\uC558\uB124."

@@ -21,3 +21,6 @@ MonoBehaviour:
   toolKind: 0
   equipSlot: -1
   hungerRestore: 12
+  plantPrefab: {fileID: 0}
+  burnSeconds: 0
+  firstFindLine: "\uC5F4\uB9E4\uB2E4! \uBA39\uC744 \uC218 \uC788\uACA0\uC9C0?"

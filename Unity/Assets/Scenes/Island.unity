@@ -193,7 +193,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
+    m_Font: {fileID: 12800000, guid: c17daaa081679d24196451fd662cc83c, type: 3}
     m_FontSize: 26
     m_FontStyle: 0
     m_BestFit: 0
@@ -406,7 +406,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
+    m_Font: {fileID: 12800000, guid: c17daaa081679d24196451fd662cc83c, type: 3}
     m_FontSize: 56
     m_FontStyle: 0
     m_BestFit: 0
@@ -483,7 +483,8 @@ MonoBehaviour:
   frameColor: {r: 1, g: 1, b: 1, a: 1}
   flashColor: {r: 0.95, g: 0.85, b: 0.55, a: 1}
   labelColor: {r: 1, g: 1, b: 1, a: 0.35}
-  font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
+  font: {fileID: 12800000, guid: c17daaa081679d24196451fd662cc83c, type: 3}
+  nameTooltip: {fileID: 1490384144}
 --- !u!1 &101080311
 GameObject:
   m_ObjectHideFlags: 0
@@ -848,7 +849,7 @@ MonoBehaviour:
   panel: {fileID: 172126694}
   held: {fileID: 702315557}
   rowSprite: {fileID: 21300000, guid: 5c697dc6a3714990b35c974c1575dfe3, type: 3}
-  font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
+  font: {fileID: 12800000, guid: c17daaa081679d24196451fd662cc83c, type: 3}
   rowColor: {r: 1, g: 1, b: 1, a: 1}
   buttonColor: {r: 1, g: 0.88, b: 0.66, a: 1}
   enoughColor: {r: 1, g: 0.94, b: 0.8, a: 1}
@@ -1100,6 +1101,7 @@ MonoBehaviour:
   equipment: {fileID: 702315553}
   held: {fileID: 702315557}
   saplingTender: {fileID: 180521059}
+  firstFind: {fileID: 702315562}
   player: {fileID: 702315545}
   playerBody: {fileID: 702315548}
   placedParent: {fileID: 1449201117}
@@ -1176,7 +1178,7 @@ MonoBehaviour:
   panel: {fileID: 190250228}
   held: {fileID: 702315557}
   rowSprite: {fileID: 21300000, guid: 5c697dc6a3714990b35c974c1575dfe3, type: 3}
-  font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
+  font: {fileID: 12800000, guid: c17daaa081679d24196451fd662cc83c, type: 3}
   rowColor: {r: 1, g: 1, b: 1, a: 1}
   buttonColor: {r: 1, g: 0.88, b: 0.66, a: 1}
   enoughColor: {r: 1, g: 0.94, b: 0.8, a: 1}
@@ -1679,7 +1681,7 @@ MonoBehaviour:
   controller: {fileID: 180521055}
   config: {fileID: 11400000, guid: d659cab264dabe0469168282653cdc59, type: 2}
   panel: {fileID: 619948479}
-  font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
+  font: {fileID: 12800000, guid: c17daaa081679d24196451fd662cc83c, type: 3}
   timeManager: {fileID: 180521058}
   dimColor: {r: 0, g: 0, b: 0, a: 0.75}
   buttonColor: {r: 0.55, g: 0.42, b: 0.28, a: 1}
@@ -2266,7 +2268,7 @@ MonoBehaviour:
   gameOver: {fileID: 180521055}
   workbenchUser: {fileID: 702315559}
   root: {fileID: 616086629}
-  font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
+  font: {fileID: 12800000, guid: c17daaa081679d24196451fd662cc83c, type: 3}
   disableWhileOpen:
   - {fileID: 702315546}
   - {fileID: 702315549}
@@ -2460,6 +2462,8 @@ GameObject:
   - component: {fileID: 702315559}
   - component: {fileID: 702315561}
   - component: {fileID: 702315560}
+  - component: {fileID: 702315562}
+  - component: {fileID: 702315563}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -2751,6 +2755,34 @@ MonoBehaviour:
   data: {fileID: 11400000, guid: c5d1d8d9106c92f46962a269d996693e, type: 2}
   equipment: {fileID: 702315553}
   torchLight: {fileID: 940285122}
+--- !u!114 &702315562
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 702315544}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3e0f8c7ced8e4ee4095175c0da5b1682, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FirstFindTracker
+  pickup: {fileID: 702315550}
+  crafter: {fileID: 702315552}
+--- !u!114 &702315563
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 702315544}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5f6037b9c8c9c2b4ebae0d047fe08529, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InteractionHighlighter
+  toolUse: {fileID: 702315549}
+  config: {fileID: 11400000, guid: db3df9a63c716b34f85b53cd93b20a8d, type: 2}
 --- !u!1 &713648333
 GameObject:
   m_ObjectHideFlags: 0
@@ -2841,7 +2873,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
+    m_Font: {fileID: 12800000, guid: c17daaa081679d24196451fd662cc83c, type: 3}
     m_FontSize: 30
     m_FontStyle: 0
     m_BestFit: 0
@@ -3312,6 +3344,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FloatingMessageUI
   pickup: {fileID: 702315550}
   config: {fileID: 11400000, guid: db3df9a63c716b34f85b53cd93b20a8d, type: 2}
+  speech: {fileID: 11400000, guid: a948679e70d53ef46b3e7ef4a7732e49, type: 2}
+  firstFind: {fileID: 702315562}
   crafter: {fileID: 702315552}
   craftingConfig: {fileID: 11400000, guid: 72a71d2ebdc30bc469176249a8673858, type: 2}
   worldCamera: {fileID: 550893129}
@@ -3322,7 +3356,6 @@ MonoBehaviour:
   survivalConfig: {fileID: 11400000, guid: d659cab264dabe0469168282653cdc59, type: 2}
   fueler: {fileID: 702315560}
   anchor: {fileID: 702315545}
-  heightAbove: 1.6
   label: {fileID: 917334501}
 --- !u!114 &917334500
 MonoBehaviour:
@@ -3360,7 +3393,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
+    m_Font: {fileID: 12800000, guid: 1b06f0bbaeb2b674a85865407351b0d5, type: 3}
     m_FontSize: 30
     m_FontStyle: 0
     m_BestFit: 0
@@ -4878,7 +4911,7 @@ MonoBehaviour:
   timeManager: {fileID: 180521058}
   gaugeConfig: {fileID: 11400000, guid: d659cab264dabe0469168282653cdc59, type: 2}
   root: {fileID: 1240002787}
-  font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
+  font: {fileID: 12800000, guid: 1b06f0bbaeb2b674a85865407351b0d5, type: 3}
   frameSprite: {fileID: 21300000, guid: b0e6a915b924479a8ac936437565f2ee, type: 3}
   handSprite: {fileID: 21300000, guid: 4d4cd5b25a0b40219fee35936232e66c, type: 3}
   phaseInlaySprite: {fileID: 21300000, guid: 0727ca84c4334448923b7504895bef1e, type: 3}
@@ -5351,7 +5384,7 @@ MonoBehaviour:
   gameSpeed: {fileID: 180521056}
   config: {fileID: 11400000, guid: d659cab264dabe0469168282653cdc59, type: 2}
   root: {fileID: 1478693888}
-  font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
+  font: {fileID: 12800000, guid: c17daaa081679d24196451fd662cc83c, type: 3}
   frameSprite: {fileID: 21300000, guid: 2cb897cbf3ac4b1ab1a75e7c48a80670, type: 3}
   hungerIcon: {fileID: 21300000, guid: aaf4c75db9fd40eeb31b9bca36050aed, type: 3}
   healthIcon: {fileID: 21300000, guid: ec8548194c3e4d6590dfa6b90ef69f2a, type: 3}
@@ -5359,6 +5392,58 @@ MonoBehaviour:
   backColor: {r: 0.1, g: 0.08, b: 0.06, a: 0.8}
   innerColor: {r: 0.16, g: 0.12, b: 0.09, a: 0.95}
   innerRatio: 0.7
+--- !u!1 &1490384142
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1490384143}
+  - component: {fileID: 1490384144}
+  m_Layer: 0
+  m_Name: ItemNameTooltip
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1490384143
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1490384142}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1614497891}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1490384144
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1490384142}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5c4c573376929ac4dbea37fec27d31ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ItemNameTooltipUI
+  held: {fileID: 702315557}
+  font: {fileID: 12800000, guid: c17daaa081679d24196451fd662cc83c, type: 3}
+  fontSize: 22
+  gap: 6
 --- !u!1001 &1537516422
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -5849,6 +5934,7 @@ RectTransform:
   - {fileID: 436098816}
   - {fileID: 616086629}
   - {fileID: 1956776538}
+  - {fileID: 1490384143}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -6569,7 +6655,7 @@ MonoBehaviour:
   held: {fileID: 702315557}
   config: {fileID: 11400000, guid: db3df9a63c716b34f85b53cd93b20a8d, type: 2}
   worldCamera: {fileID: 550893129}
-  font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
+  font: {fileID: 12800000, guid: c17daaa081679d24196451fd662cc83c, type: 3}
   playerRenderers:
   - {fileID: 817477674}
   - {fileID: 2132008611}
@@ -6629,7 +6715,7 @@ MonoBehaviour:
   window: {fileID: 318391426}
   panel: {fileID: 190250228}
   backgroundSprite: {fileID: 21300000, guid: 5c697dc6a3714990b35c974c1575dfe3, type: 3}
-  font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
+  font: {fileID: 12800000, guid: c17daaa081679d24196451fd662cc83c, type: 3}
   backgroundColor: {r: 0.1, g: 0.08, b: 0.06, a: 0.92}
   padding: 20
   titleHeight: 48
@@ -6872,7 +6958,8 @@ MonoBehaviour:
   slotFrame: {fileID: 21300000, guid: 96399334c8bc426a8e556737b4033d35, type: 3}
   frameColor: {r: 1, g: 1, b: 1, a: 1}
   flashColor: {r: 0.95, g: 0.85, b: 0.55, a: 1}
-  font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
+  font: {fileID: 12800000, guid: c17daaa081679d24196451fd662cc83c, type: 3}
+  nameTooltip: {fileID: 1490384144}
 --- !u!114 &2088433328
 MonoBehaviour:
   m_ObjectHideFlags: 0

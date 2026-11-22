@@ -78,6 +78,17 @@ public class PlayerPickup : MonoBehaviour
         Finish();
     }
 
+    // 지금 스페이스를 누르면 줍거나 뜯을 대상 (UX-01 대상 표시). 고르는 규칙은 TryPickupNearest와 같고, 계산만 한다
+    public Component PeekTarget()
+    {
+        WorldItem item = FindNearest();
+        if (item != null)
+        {
+            return item;
+        }
+        return FindNearestHarvestable();
+    }
+
     // 떨어진 아이템이 없을 때 맨손으로 뜯을 건초를 찾는다. 없으면 false(스페이스가 휘두르기로 넘어감)
     private bool TryGatherNearest()
     {

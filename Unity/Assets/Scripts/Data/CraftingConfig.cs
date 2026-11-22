@@ -38,8 +38,11 @@ public class CraftingConfig : ScriptableObject
     [Header("문구")]
     [SerializeField] private string craftButtonText = "만들기";
 
-    [Tooltip("{0} = 개수, {1} = 이름")]
-    [SerializeField] private string craftedFormat = "+{0} {1}";
+    [Tooltip("하나 만들었을 때 혼잣말 (UX-01). {0} = 개수, {1} = 이름")]
+    [SerializeField] private string craftedFormat = "{1} 완성!";
+
+    [Tooltip("2개 이상 만들었을 때 혼잣말 (UX-01). {0} = 개수, {1} = 이름")]
+    [SerializeField] private string craftedManyFormat = "{1} {0}개 완성!";
 
     public RecipeData[] HandRecipes => handRecipes;
     public RecipeData[] WorkbenchRecipes => workbenchRecipes;
@@ -53,6 +56,7 @@ public class CraftingConfig : ScriptableObject
     public float LeftMargin => leftMargin;
     public string CraftButtonText => craftButtonText;
     public string CraftedFormat => craftedFormat;
+    public string CraftedManyFormat => craftedManyFormat;
 
     private void OnValidate()
     {

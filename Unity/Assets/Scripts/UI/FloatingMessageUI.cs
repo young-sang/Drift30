@@ -1,12 +1,20 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
-// 플레이어 머리 위에 짧은 안내를 띄운다 (세부 기획서 INV-01 "인벤토리가 가득 찼다").
-// 줍기·제작 로직의 신호만 구독한다(가득 참, "+1 돌도끼"). 같은 안내가 연달아 오면 시간을 다시 잰다.
+// 플레이어 머리 위에 캐릭터의 혼잣말을 띄운다 (세부 기획서 UX-01, 처음은 INV-01 "인벤토리가 가득 찼다").
+// 로직의 신호만 구독한다. 두 종류로 나눈다:
+// - 대답: 방금 누른 것에 대한 말(가득 참·도구 필요·놓기 실패·연료·제작·먹기). 기다리지 않고 바로 끊고 들어간다.
+// - 처음 얻음: 아이템을 이번 판에서 처음 얻을 때의 말. 앞 말이 끝나면 차례로 한다(놓치지 않게).
+// 같은 말이 이미 떠 있으면 시간만 다시 잰다(연타해도 깜빡이지 않게).
 public class FloatingMessageUI : MonoBehaviour
 {
     [SerializeField] private PlayerPickup pickup;
     [SerializeField] private InventoryConfig config;
+    [SerializeField] private SpeechConfig speech;
+
+    [Tooltip("처음 얻은 아이템의 혼잣말(UX-01). 비우면 받지 않는다")]
+    [SerializeField] private FirstFindTracker firstFind;
 
     [Tooltip("제작 안내(CRF-01). 비우면 받지 않는다")]
     [SerializeField] private Crafter crafter;
@@ -29,19 +37,30 @@ public class FloatingMessageUI : MonoBehaviour
     [Tooltip("모닥불 연료 안내(LIT-01). 비우면 받지 않는다")]
     [SerializeField] private CampfireFueler fueler;
 
-    [Tooltip("안내를 띄울 기준(플레이어). 이 위치 위쪽에 띄운다")]
+    [Tooltip("말을 띄울 기준(플레이어). 이 위치 위쪽에 띄운다")]
     [SerializeField] private Transform anchor;
-
-    [Tooltip("기준점에서 위로 띄우는 높이 (칸). 머리 위")]
-    [SerializeField] private float heightAbove = 1.6f;
 
     [SerializeField] private Text label;
 
-    private float hideAt;
+    private readonly List<string> queued = new List<string>();
+    private string current;
+    private bool currentIsFirstFind;
+    private float shownAt;
+    private float duration;
+    private Color baseColor;
+
+    private void Awake()
+    {
+        baseColor = label.color;
+    }
 
     private void OnEnable()
     {
         pickup.Full += ShowFull;
+        if (firstFind != null)
+        {
+            firstFind.FirstFound += ShowFirstFound;
+        }
         if (crafter != null)
         {
             crafter.Full += ShowFull;
@@ -53,11 +72,11 @@ public class FloatingMessageUI : MonoBehaviour
         }
         if (placer != null)
         {
-            placer.Failed += Show;
+            placer.Failed += Reply;
         }
         if (toolUse != null)
         {
-            toolUse.ToolMissing += Show;
+            toolUse.ToolMissing += Reply;
         }
         if (held != null)
         {
@@ -65,8 +84,8 @@ public class FloatingMessageUI : MonoBehaviour
         }
         if (fueler != null)
         {
-            fueler.Fueled += Show;
-            fueler.Failed += Show;
+            fueler.Fueled += Reply;
+            fueler.Failed += Reply;
         }
         label.enabled = false;
     }
@@ -74,6 +93,10 @@ public class FloatingMessageUI : MonoBehaviour
     private void OnDisable()
     {
         pickup.Full -= ShowFull;
+        if (firstFind != null)
+        {
+            firstFind.FirstFound -= ShowFirstFound;
+        }
         if (crafter != null)
         {
             crafter.Full -= ShowFull;
@@ -85,11 +108,11 @@ public class FloatingMessageUI : MonoBehaviour
         }
         if (placer != null)
         {
-            placer.Failed -= Show;
+            placer.Failed -= Reply;
         }
         if (toolUse != null)
         {
-            toolUse.ToolMissing -= Show;
+            toolUse.ToolMissing -= Reply;
         }
         if (held != null)
         {
@@ -97,31 +120,84 @@ public class FloatingMessageUI : MonoBehaviour
         }
         if (fueler != null)
         {
-            fueler.Fueled -= Show;
-            fueler.Failed -= Show;
+            fueler.Fueled -= Reply;
+            fueler.Failed -= Reply;
         }
+    }
+
+    private void ShowFirstFound(ItemData item)
+    {
+        Say(item.FirstFindLine, false);
     }
 
     private void ShowCrafted(RecipeData recipe)
     {
-        Show(string.Format(craftingConfig.CraftedFormat, recipe.ResultCount, recipe.Result.DisplayName));
+        string format = recipe.ResultCount > 1 ? craftingConfig.CraftedManyFormat : craftingConfig.CraftedFormat;
+        Reply(string.Format(format, recipe.ResultCount, recipe.Result.DisplayName));
     }
 
     private void ShowAte(ItemData food, float amount)
     {
-        Show(string.Format(survivalConfig.AteFormat, Mathf.RoundToInt(amount)));
+        Reply(string.Format(survivalConfig.AteFormat, Mathf.RoundToInt(amount)));
     }
 
     private void ShowFull()
     {
-        Show(config.FullMessage);
+        Reply(config.FullMessage);
     }
 
-    private void Show(string text)
+    private void Reply(string text)
     {
+        Say(text, true);
+    }
+
+    // interrupt = 방금 누른 것에 대한 대답이면 true(바로 끊고 들어감), 처음 얻은 말이면 false(차례 기다림)
+    public void Say(string text, bool interrupt)
+    {
+        if (string.IsNullOrEmpty(text))
+        {
+            return;
+        }
+        if (label.enabled && text == current)
+        {
+            shownAt = Time.unscaledTime;
+            return;
+        }
+        if (interrupt || !label.enabled)
+        {
+            // 처음 얻을 때의 말이 대답에 끊기면 맨 앞에 다시 세운다(한 번뿐인 말이라 놓치지 않게)
+            if (interrupt && label.enabled && currentIsFirstFind)
+            {
+                queued.Insert(0, current);
+            }
+            Show(text, !interrupt);
+            return;
+        }
+        if (queued.Contains(text))
+        {
+            return;
+        }
+        queued.Add(text);
+        TrimQueue();
+    }
+
+    // 너무 많이 쌓인 말은 이미 상황이 지나간 말이라 가장 오래된 것부터 버린다
+    private void TrimQueue()
+    {
+        while (queued.Count > speech.MaxQueued)
+        {
+            queued.RemoveAt(0);
+        }
+    }
+
+    private void Show(string text, bool firstFind)
+    {
+        current = text;
+        currentIsFirstFind = firstFind;
         label.text = text;
         label.enabled = true;
-        hideAt = Time.unscaledTime + config.MessageSeconds;
+        shownAt = Time.unscaledTime;
+        duration = speech.DurationFor(text);
     }
 
     private void LateUpdate()
@@ -130,17 +206,27 @@ public class FloatingMessageUI : MonoBehaviour
         {
             return;
         }
-        float left = hideAt - Time.unscaledTime;
-        if (left <= 0f)
+        float elapsed = Time.unscaledTime - shownAt;
+        if (elapsed >= duration)
         {
             label.enabled = false;
+            current = null;
+            if (queued.Count > 0)
+            {
+                string next = queued[0];
+                queued.RemoveAt(0);
+                Show(next, true);
+            }
             return;
         }
-        // 마지막 0.3초는 흐려지며 사라진다
-        Color color = label.color;
-        color.a = Mathf.Clamp01(left / 0.3f);
+        // 마지막 순간에는 흐려지며 사라진다
+        Color color = baseColor;
+        float left = duration - elapsed;
+        color.a = baseColor.a * (speech.FadeSeconds > 0f ? Mathf.Clamp01(left / speech.FadeSeconds) : 1f);
         label.color = color;
-        Vector3 screen = worldCamera.WorldToScreenPoint(anchor.position + Vector3.up * heightAbove);
+        // 떠 있는 동안 조금씩 떠올라 "방금 한 말"로 보이게 한다
+        float rise = speech.RiseCells * Mathf.Clamp01(elapsed / duration);
+        Vector3 screen = worldCamera.WorldToScreenPoint(anchor.position + Vector3.up * (speech.HeightAbove + rise));
         label.rectTransform.position = screen;
     }
 }
