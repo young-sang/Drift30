@@ -2,7 +2,7 @@ using UnityEngine;
 
 // 손에 든 횃불을 태운다 (세부 기획서 LIT-01). 손 칸에 횃불이 있는 동안만 빛을 켜고 닳게 하며,
 // 다 타면 손 칸에서 없앤다. 인벤토리에 넣어 둔 횃불은 닳지 않는다(Q4).
-// 빛은 플레이어에 붙은 NightLight라 밤 덮개(NightOverlayUI)와 어둠 판정(DarknessDanger)이 그대로 읽는다.
+// 빛은 플레이어에 붙은 NightLight라 밤 덮개(NightOverlayUI)가 그대로 읽는다.
 public class TorchBurner : MonoBehaviour
 {
     [SerializeField] private TorchData data;
