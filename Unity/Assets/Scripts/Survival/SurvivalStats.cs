@@ -2,7 +2,7 @@ using System;
 using UnityEngine;
 
 // 플레이어의 배고픔·체력 (세부 기획서 SUR-01, GAME_SPEC 5-4).
-// 배고픔은 시간에 따라 줄고, 0이면 체력이 깎이며, 배고픔이 충분하면 체력이 조금씩 찬다.
+// 배고픔은 시간에 따라 줄고, 0이면 체력이 깎인다. 체력은 저절로 차지 않는다 (SUR-03).
 // 게임 시간(Time.deltaTime)으로 재므로 빨리 감기·게임 오버 멈춤을 그대로 따른다.
 public class SurvivalStats : MonoBehaviour
 {
@@ -40,17 +40,15 @@ public class SurvivalStats : MonoBehaviour
         }
         Hunger = Mathf.Max(0f, Hunger - config.HungerDecay * dt);
 
-        float healthChange = 0f;
+        // 자연 회복은 SUR-03에서 없앰. 배고픔이 남아 있으면 체력은 그대로다
         if (Hunger <= 0f)
         {
-            healthChange -= config.StarveDamage * dt;
+            ChangeHealth(-config.StarveDamage * dt);
         }
-        // 굶는 동안에는 회복하지 않는다. 어둠 속 회복 멈춤은 SUR-03에서 없앰
-        else if (Hunger >= config.RegenThreshold)
+        else
         {
-            healthChange += config.HealthRegen * dt;
+            Changed?.Invoke();
         }
-        ChangeHealth(healthChange);
     }
 
     private void ChangeHealth(float amount)

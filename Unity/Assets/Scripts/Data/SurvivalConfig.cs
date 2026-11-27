@@ -14,16 +14,11 @@ public class SurvivalConfig : ScriptableObject
     [Tooltip("배고픔이 0일 때 체력이 초당 줄어드는 양. GAME_SPEC 5-4: 1")]
     [SerializeField] private float starveDamage = 1f;
 
-    [Tooltip("체력 자연 회복 (초당). GAME_SPEC 5-4: 0.1")]
-    [SerializeField] private float healthRegen = 0.1f;
-
-    [Tooltip("배고픔이 이 값 이상일 때만 체력이 찬다. GAME_SPEC 5-4: 50")]
-    [SerializeField] private float regenThreshold = 50f;
+    // 체력 자연 회복은 SUR-03에서 없앰 (잃은 체력은 저절로 차지 않는다)
 
     [Header("배율 (난이도·재난이 바꾼다, 기본 1)")]
     [SerializeField] private float hungerMultiplier = 1f;
     [SerializeField] private float damageMultiplier = 1f;
-    [SerializeField] private float regenMultiplier = 1f;
 
     [Header("경고")]
     [Tooltip("이 값 이하면 게이지가 빨갛게 깜빡인다. GAME_SPEC 5-4: 20")]
@@ -59,8 +54,6 @@ public class SurvivalConfig : ScriptableObject
     public float MaxValue => maxValue;
     public float HungerDecay => hungerDecay * hungerMultiplier;
     public float StarveDamage => starveDamage * damageMultiplier;
-    public float HealthRegen => healthRegen * regenMultiplier;
-    public float RegenThreshold => regenThreshold;
     public float WarningThreshold => warningThreshold;
     public float WarningBlinkSeconds => warningBlinkSeconds;
     public float GaugeDiameter => gaugeDiameter;
@@ -82,13 +75,10 @@ public class SurvivalConfig : ScriptableObject
         maxValue = Mathf.Max(1f, maxValue);
         hungerDecay = Mathf.Max(0f, hungerDecay);
         starveDamage = Mathf.Max(0f, starveDamage);
-        healthRegen = Mathf.Max(0f, healthRegen);
-        regenThreshold = Mathf.Clamp(regenThreshold, 0f, maxValue);
         warningThreshold = Mathf.Clamp(warningThreshold, 0f, maxValue);
         warningBlinkSeconds = Mathf.Max(0.05f, warningBlinkSeconds);
         hungerMultiplier = Mathf.Max(0f, hungerMultiplier);
         damageMultiplier = Mathf.Max(0f, damageMultiplier);
-        regenMultiplier = Mathf.Max(0f, regenMultiplier);
         gaugeDiameter = Mathf.Max(16f, gaugeDiameter);
     }
 }

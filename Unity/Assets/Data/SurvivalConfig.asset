@@ -15,11 +15,8 @@ MonoBehaviour:
   maxValue: 100
   hungerDecay: 0.125
   starveDamage: 1
-  healthRegen: 0.1
-  regenThreshold: 50
   hungerMultiplier: 1
   damageMultiplier: 1
-  regenMultiplier: 1
   warningThreshold: 20
   warningBlinkSeconds: 0.5
   gaugeDiameter: 80
