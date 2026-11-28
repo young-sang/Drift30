@@ -71,6 +71,16 @@ public class SurvivalStats : MonoBehaviour
         Changed?.Invoke();
     }
 
+    // 바깥 위험(겨울 추위 등, WIN-01)이 체력을 깎는다
+    public void TakeDamage(float amount)
+    {
+        if (dead || amount <= 0f)
+        {
+            return;
+        }
+        ChangeHealth(-amount);
+    }
+
     // 테스트·이후 단계(음식)용: 배고픔을 바꾼다
     public void AddHunger(float amount)
     {

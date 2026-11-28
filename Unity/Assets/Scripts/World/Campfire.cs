@@ -4,7 +4,8 @@ using UnityEngine;
 // 땅에 놓인 모닥불 하나 (세부 기획서 CRF-03·LIT-01). 놓이는 순간 불이 붙어 정해진 시간 동안 탄다.
 // 연료(나뭇가지)를 넣으면 남은 시간이 늘고(최대까지), 남은 시간이 적어지면 불꽃·빛이 함께 줄어 연료 넣을 때를 알린다.
 // 나무로만 만든 모닥불이라 다 타면 그 자리에 재를 떨구고 사라진다(LIT-01 Q3).
-// 게임 시간(Time.time)으로 재므로 빨리 감기·게임 오버 멈춤을 그대로 따른다.
+// 게임 시간(Time.deltaTime)으로 남은 시간을 줄이므로 빨리 감기·게임 오버 멈춤을 그대로 따른다.
+// 겨울에는 바람 때문에 더 빨리 탄다(WIN-01, WinterCycle.CampfireBurnRate).
 public class Campfire : MonoBehaviour
 {
     [SerializeField] private CampfireData data;
@@ -26,7 +27,7 @@ public class Campfire : MonoBehaviour
 
     private static readonly System.Collections.Generic.List<Campfire> active = new System.Collections.Generic.List<Campfire>();
 
-    private float burnOutAt;
+    private float remaining;
     private bool restored;
     private Vector3 flameBaseScale;
 
@@ -52,7 +53,7 @@ public class Campfire : MonoBehaviour
     public event Action<Campfire> BurnedOut;
 
     // 남은 타는 시간 (초)
-    public float Remaining => IsBurning ? Mathf.Max(0f, burnOutAt - Time.time) : 0f;
+    public float Remaining => IsBurning ? Mathf.Max(0f, remaining) : 0f;
 
     private void Start()
     {
@@ -94,14 +95,14 @@ public class Campfire : MonoBehaviour
         {
             return false;
         }
-        burnOutAt += data.FuelSeconds;
+        remaining += data.FuelSeconds;
         return true;
     }
 
     private void Ignite(float seconds)
     {
         IsBurning = true;
-        burnOutAt = Time.time + seconds;
+        remaining = seconds;
         visual.sprite = data.BurningSprite;
         if (flameAnimator != null)
         {
@@ -116,7 +117,8 @@ public class Campfire : MonoBehaviour
         {
             return;
         }
-        if (Time.time >= burnOutAt)
+        remaining -= Time.deltaTime * WinterCycle.CampfireBurnRate;
+        if (remaining <= 0f)
         {
             BurnOut();
             return;
