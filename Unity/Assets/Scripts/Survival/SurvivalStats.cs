@@ -2,14 +2,11 @@ using System;
 using UnityEngine;
 
 // 플레이어의 배고픔·체력 (세부 기획서 SUR-01, GAME_SPEC 5-4).
-// 배고픔은 시간에 따라 줄고, 0이면 체력이 깎이며, 배고픔이 충분하면 체력이 조금씩 찬다.
+// 배고픔은 시간에 따라 줄고, 0이면 체력이 깎인다. 체력은 저절로 차지 않는다 (SUR-03).
 // 게임 시간(Time.deltaTime)으로 재므로 빨리 감기·게임 오버 멈춤을 그대로 따른다.
 public class SurvivalStats : MonoBehaviour
 {
     [SerializeField] private SurvivalConfig config;
-
-    [Tooltip("밤 불빛 밖 판정 (SUR-02). 비워 두면 어둠 피해 없음")]
-    [SerializeField] private DarknessDanger darkness;
 
     private bool dead;
 
@@ -43,42 +40,14 @@ public class SurvivalStats : MonoBehaviour
         }
         Hunger = Mathf.Max(0f, Hunger - config.HungerDecay * dt);
 
-        float healthChange = 0f;
-        bool inDarkness = darkness != null && darkness.InDanger;
+        // 자연 회복은 SUR-03에서 없앰. 배고픔이 남아 있으면 체력은 그대로다
         if (Hunger <= 0f)
         {
-            healthChange -= config.StarveDamage * dt;
+            ChangeHealth(-config.StarveDamage * dt);
         }
-        // 굶거나 어둠 속에 있는 동안에는 회복하지 않는다 (SUR-02)
-        else if (!inDarkness && Hunger >= config.RegenThreshold)
+        else
         {
-            healthChange += config.HealthRegen * dt;
-        }
-        ChangeHealth(healthChange);
-    }
-
-    private void OnEnable()
-    {
-        if (darkness != null)
-        {
-            darkness.Struck += HandleStruck;
-        }
-    }
-
-    private void OnDisable()
-    {
-        if (darkness != null)
-        {
-            darkness.Struck -= HandleStruck;
-        }
-    }
-
-    // 어둠 속 "무언가"의 타격 (SUR-02)
-    private void HandleStruck(float damage)
-    {
-        if (!dead)
-        {
-            ChangeHealth(-damage);
+            Changed?.Invoke();
         }
     }
 
