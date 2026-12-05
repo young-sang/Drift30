@@ -16,5 +16,6 @@ MonoBehaviour:
   yieldCount: 2
   regrowSeconds: 180
   regrows: 1
+  pausesInWinter: 1
   grownSprite: {fileID: 21300000, guid: 3728eefd702741b8adeae5145922e315, type: 3}
   harvestedSprite: {fileID: 21300000, guid: 5c2670c96505467194eaa687fde1be6d, type: 3}

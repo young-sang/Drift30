@@ -37,6 +37,9 @@ public class FloatingMessageUI : MonoBehaviour
     [Tooltip("모닥불 연료 안내(LIT-01). 비우면 받지 않는다")]
     [SerializeField] private CampfireFueler fueler;
 
+    [Tooltip("겨울 징조 혼잣말(WIN-01). 비우면 받지 않는다")]
+    [SerializeField] private WinterCycle winter;
+
     [Tooltip("말을 띄울 기준(플레이어). 이 위치 위쪽에 띄운다")]
     [SerializeField] private Transform anchor;
 
@@ -87,6 +90,10 @@ public class FloatingMessageUI : MonoBehaviour
             fueler.Fueled += Reply;
             fueler.Failed += Reply;
         }
+        if (winter != null)
+        {
+            winter.OmenDayStarted += SayOmen;
+        }
         label.enabled = false;
     }
 
@@ -123,6 +130,16 @@ public class FloatingMessageUI : MonoBehaviour
             fueler.Fueled -= Reply;
             fueler.Failed -= Reply;
         }
+        if (winter != null)
+        {
+            winter.OmenDayStarted -= SayOmen;
+        }
+    }
+
+    // 징조 날 새벽의 혼잣말. 누른 것에 대한 대답이 아니라 차례를 기다린다
+    private void SayOmen(int omenIndex)
+    {
+        Say(winter.Config.OmenLine(omenIndex), false);
     }
 
     private void ShowFirstFound(ItemData item)

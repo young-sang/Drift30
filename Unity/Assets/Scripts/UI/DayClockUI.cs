@@ -10,6 +10,9 @@ public class DayClockUI : MonoBehaviour
     [SerializeField] private RectTransform root;
     [SerializeField] private Font font;
 
+    [Tooltip("겨울 동안 시간대 글자 뒤에 \"· 겨울\"을 붙인다(WIN-01). 비우면 붙이지 않는다")]
+    [SerializeField] private WinterCycle winter;
+
     [Header("시계 그림")]
     [SerializeField] private Sprite frameSprite;
     [SerializeField] private Sprite handSprite;
@@ -96,12 +99,25 @@ public class DayClockUI : MonoBehaviour
     private void OnEnable()
     {
         timeManager.PhaseStarted += HighlightPhase;
+        if (winter != null)
+        {
+            winter.StageChanged += HandleStageChanged;
+        }
         HighlightPhase(timeManager.CurrentPhase);
     }
 
     private void OnDisable()
     {
         timeManager.PhaseStarted -= HighlightPhase;
+        if (winter != null)
+        {
+            winter.StageChanged -= HandleStageChanged;
+        }
+    }
+
+    private void HandleStageChanged(WinterCycle.Stage stage)
+    {
+        HighlightPhase(timeManager.CurrentPhase);
     }
 
     private void LateUpdate()
@@ -145,6 +161,10 @@ public class DayClockUI : MonoBehaviour
         TimeConfig config = timeManager.Config;
         // 글자는 다른 안내 문구처럼 TimeConfig에 둔다
         string label = config.PhaseLabel(phase);
+        if (winter != null && winter.IsWinter)
+        {
+            label += winter.Config.ClockSuffix;
+        }
         Color color = phase switch
         {
             TimeManager.Phase.Dawn => config.DawnColor,

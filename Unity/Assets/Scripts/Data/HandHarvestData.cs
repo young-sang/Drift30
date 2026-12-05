@@ -17,6 +17,9 @@ public class HandHarvestData : ScriptableObject
     [Tooltip("끄면 한 번 뜯은 뒤 다시 자라지 않는다 (FOD-01 열매 덤불: 재생성은 맵 생성 단계에서)")]
     [SerializeField] private bool regrows = true;
 
+    [Tooltip("겨울 동안 다시 자라기를 멈추는지. WIN-01: 열매·잔가지 덤불은 멈춤, 건초는 그대로")]
+    [SerializeField] private bool pausesInWinter;
+
     // 두 그림의 화면 크기는 Data/SpriteSizeTable(그림마다 가로 칸 수)에서 정한다. 여기서 배율을 따로 두지 않는다
     [Tooltip("다 자란 모습")]
     [SerializeField] private Sprite grownSprite;
@@ -28,6 +31,7 @@ public class HandHarvestData : ScriptableObject
     public int YieldCount => yieldCount;
     public float RegrowSeconds => regrowSeconds;
     public bool Regrows => regrows;
+    public bool PausesInWinter => pausesInWinter;
     public Sprite GrownSprite => grownSprite;
     public Sprite HarvestedSprite => harvestedSprite;
 

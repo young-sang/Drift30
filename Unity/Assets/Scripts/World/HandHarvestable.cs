@@ -18,7 +18,7 @@ public class HandHarvestable : MonoBehaviour
     // 켜져 있는 대상 전부. 장면 전체를 뒤지지 않고 가까운 것을 고르려고 둔다
     private static readonly List<HandHarvestable> active = new List<HandHarvestable>();
 
-    private float regrowAt;
+    private float regrowLeft;
 
     public static IReadOnlyList<HandHarvestable> Active => active;
     public HandHarvestData Data => data;
@@ -39,12 +39,12 @@ public class HandHarvestable : MonoBehaviour
     }
 
     // 다시 자라기까지 남은 시간 (저장용, SAV-01)
-    public float RegrowRemaining => IsReady ? 0f : Mathf.Max(0f, regrowAt - Time.time);
+    public float RegrowRemaining => IsReady ? 0f : Mathf.Max(0f, regrowLeft);
 
     public void RestoreState(bool ready, float regrowRemaining)
     {
         IsReady = ready;
-        regrowAt = Time.time + regrowRemaining;
+        regrowLeft = regrowRemaining;
         ShowGrown(ready);
     }
 
@@ -55,15 +55,25 @@ public class HandHarvestable : MonoBehaviour
             return;
         }
         IsReady = false;
-        // 게임 시간(배속·멈춤을 따름)으로 잰다
-        regrowAt = Time.time + data.RegrowSeconds * (regrowth != null ? regrowth.RegrowMultiplier : 1f);
+        // 게임 시간(배속·멈춤을 따름)으로 줄여 간다
+        regrowLeft = data.RegrowSeconds * (regrowth != null ? regrowth.RegrowMultiplier : 1f);
         ShowGrown(false);
         Harvested?.Invoke(this);
     }
 
     private void Update()
     {
-        if (!IsReady && data.Regrows && Time.time >= regrowAt)
+        if (IsReady || !data.Regrows)
+        {
+            return;
+        }
+        // 겨울에는 열매·잔가지 덤불이 자라지 않고 멈춰 있다가 겨울이 끝나면 이어서 자란다 (WIN-01)
+        if (WinterCycle.RegrowPaused && data.PausesInWinter)
+        {
+            return;
+        }
+        regrowLeft -= Time.deltaTime;
+        if (regrowLeft <= 0f)
         {
             IsReady = true;
             ShowGrown(true);
