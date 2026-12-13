@@ -1,0 +1,128 @@
+// CHAR-02 T006 — 리본 리그 서기·걷기 클립 6개 + 컨트롤러 (MCP execute_code 본문으로 실행한다)
+// 컷아웃 키프레임만 쓴다: 부위 뼈대의 회전(z)·이동(px, 시안 픽셀 단위)만 키로 넣는다. 그림 교체·코드 트윈 없음.
+// 값을 고치려면 아래 표를 고치고 다시 실행한다(클립을 덮어쓴다). Animation 창에서 직접 고쳐도 된다.
+// 서기: 2초 주기, 몸통 5px(화면 약 1.3px) 오르내림, 묶은 머리는 늦게 따라 흔들림 (기획서 4장 🆕)
+// 걷기: 0.8초 주기(발 두 번 디딤), 키 0.1초 간격 9개. 옆 걷기 재생 배율 1.33은 기존 코드가 Animator.speed로 준다
+const float PPU = 632f;
+const string DIR = "Assets/Art/Sprites/Player/Ribbon/Clips";
+var prefabPath = "Assets/Art/Sprites/Player/Ribbon/RibbonRig.prefab";
+var ctrlPath = "Assets/Art/Sprites/Player/Ribbon/RibbonRig.controller";
+if (!AssetDatabase.IsValidFolder(DIR)) AssetDatabase.CreateFolder("Assets/Art/Sprites/Player/Ribbon", "Clips");
+var root = PrefabUtility.LoadPrefabContents(prefabPath);
+string[] views = {"Front","Side","Back"};
+var sb = new System.Text.StringBuilder();
+
+// 부위 이름 → 경로, 기본 위치
+System.Func<string,string,Transform> find = (view, part) => {
+  foreach (var t in root.transform.Find(view).GetComponentsInChildren<Transform>(true)) if (t.name == part) return t;
+  return null; };
+System.Func<Transform,string> pathOf = t => AnimationUtility.CalculateTransformPath(t, root.transform);
+
+// 왼쪽 반 주기를 오른쪽에 반 주기 밀어 쓴다(9키 중 0과 8은 같은 값)
+System.Func<float[],float[]> half = a => { var r = new float[9]; for (int i=0;i<9;i++) r[i] = a[(i+4)%8]; return r; };
+System.Func<float[],float,float[]> mul = (a,k) => { var r = new float[a.Length]; for (int i=0;i<a.Length;i++) r[i]=a[i]*k; return r; };
+System.Func<float[],float[],float[]> add = (a,b) => { var r = new float[a.Length]; for (int i=0;i<a.Length;i++) r[i]=a[i]+b[i]; return r; };
+
+System.Action<AnimationClip,string,string,string,float[],float[]> key = (clip, view, part, ch, times, vals) => {
+  var t = find(view, part); if (t == null) { sb.AppendLine("no part " + view + "/" + part); return; }
+  string p = pathOf(t);
+  var curve = new AnimationCurve();
+  for (int i=0;i<times.Length;i++) curve.AddKey(new Keyframe(times[i], ch=="rz" ? vals[i] : (ch=="px" ? t.localPosition.x : t.localPosition.y) + vals[i]/PPU));
+  for (int i=0;i<curve.length;i++) { AnimationUtility.SetKeyLeftTangentMode(curve,i,AnimationUtility.TangentMode.ClampedAuto); AnimationUtility.SetKeyRightTangentMode(curve,i,AnimationUtility.TangentMode.ClampedAuto); }
+  if (ch == "rz") {
+    AnimationUtility.SetEditorCurve(clip, EditorCurveBinding.FloatCurve(p, typeof(Transform), "localEulerAnglesRaw.z"), curve);
+    AnimationUtility.SetEditorCurve(clip, EditorCurveBinding.FloatCurve(p, typeof(Transform), "localEulerAnglesRaw.x"), AnimationCurve.Constant(0, times[times.Length-1], 0));
+    AnimationUtility.SetEditorCurve(clip, EditorCurveBinding.FloatCurve(p, typeof(Transform), "localEulerAnglesRaw.y"), AnimationCurve.Constant(0, times[times.Length-1], 0));
+  } else {
+    // 위치는 x·y·z를 함께 넣는다(빠진 축이 0으로 튀지 않게)
+    string other = ch=="px" ? "y" : "x";
+    var oc = AnimationCurve.Constant(0, times[times.Length-1], ch=="px" ? t.localPosition.y : t.localPosition.x);
+    var prev = AnimationUtility.GetEditorCurve(clip, EditorCurveBinding.FloatCurve(p, typeof(Transform), "m_LocalPosition." + other));
+    AnimationUtility.SetEditorCurve(clip, EditorCurveBinding.FloatCurve(p, typeof(Transform), "m_LocalPosition." + ch.Substring(1)), curve);
+    if (prev == null) AnimationUtility.SetEditorCurve(clip, EditorCurveBinding.FloatCurve(p, typeof(Transform), "m_LocalPosition." + other), oc);
+    AnimationUtility.SetEditorCurve(clip, EditorCurveBinding.FloatCurve(p, typeof(Transform), "m_LocalPosition.z"), AnimationCurve.Constant(0, times[times.Length-1], 0));
+  }
+};
+
+System.Func<string,string,float,AnimationClip> newClip = (name, view, len) => {
+  var path = DIR + "/" + name + ".anim";
+  var clip = AssetDatabase.LoadAssetAtPath<AnimationClip>(path);
+  if (clip == null) { clip = new AnimationClip(); AssetDatabase.CreateAsset(clip, path); }
+  clip.ClearCurves(); clip.frameRate = 30;
+  var st = AnimationUtility.GetAnimationClipSettings(clip); st.loopTime = true; AnimationUtility.SetAnimationClipSettings(clip, st);
+  // 방향 = 켜진 모습 하나. 상태가 바뀌면 클립이 모습을 바꿔 켠다
+  foreach (var v in views) AnimationUtility.SetEditorCurve(clip, EditorCurveBinding.FloatCurve(v, typeof(GameObject), "m_IsActive"), AnimationCurve.Constant(0, len, v==view ? 1 : 0));
+  return clip; };
+
+float[] T5 = {0,0.5f,1,1.5f,2};
+float[] T9 = {0,0.1f,0.2f,0.3f,0.4f,0.5f,0.6f,0.7f,0.8f};
+
+// ── 서기 (2초) ──
+float[] breath   = {0,3,5,2,0};          // 몸통(머리·팔이 따라감) px
+float[] skirtB   = {0,1,1.5f,0.5f,0};
+float[] armOut   = {0,1,1.5f,0.6f,0};    // 팔이 숨 따라 살짝 벌어짐(도)
+float[] tailLag  = {-1,-0.6f,0.6f,1.2f,-1}; // 묶은 머리: 몸통보다 늦게
+foreach (var v in views) {
+  var c = newClip(v + "Idle", v, 2f);
+  key(c, v, "Torso", "py", T5, breath);
+  key(c, v, "Skirt", "py", T5, skirtB);
+  key(c, v, "Ponytail", "rz", T5, v=="Side" ? mul(tailLag,1.5f) : tailLag);
+  if (v == "Side") { key(c, v, "UpperArmL", "rz", T5, armOut); key(c, v, "UpperArmR", "rz", T5, armOut); }
+  else { key(c, v, "UpperArmL", "rz", T5, mul(armOut,-1)); key(c, v, "UpperArmR", "rz", T5, armOut); }
+}
+
+// ── 걷기 (0.8초): 0 = 왼다리 닿음, 0.2 = 오른다리 지나감, 0.4 = 오른다리 닿음 ──
+float[] bob = {0,-3,3,1,0,-3,3,1,0};     // 엉덩이: 닿을 때 내려가고 지나갈 때 올라감 px
+{ // 옆 (오른쪽을 봄, L = 가까운 쪽). 다리 회전 +는 앞으로
+  string v = "Side"; var c = newClip("SideWalk", v, 0.8f);
+  float[] thigh = {24,12,-2,-14,-22,-8,10,26,24};
+  float[] shin  = {0,-8,-4,-2,-12,-40,-50,-15,0};
+  float[] boot  = new float[9]; for (int i=0;i<9;i++) boot[i] = -0.7f*(thigh[i]+shin[i]); // 발바닥이 땅을 따라가게
+  key(c,v,"ThighL","rz",T9,thigh); key(c,v,"ShinL","rz",T9,shin); key(c,v,"BootL","rz",T9,boot);
+  key(c,v,"ThighR","rz",T9,half(thigh)); key(c,v,"ShinR","rz",T9,half(shin)); key(c,v,"BootR","rz",T9,half(boot));
+  float[] arm = mul(thigh,-0.75f);        // 팔은 같은 쪽 다리와 반대로
+  float[] fore = new float[9]; for (int i=0;i<9;i++) fore[i] = 4 + Mathf.Max(0, arm[i])*0.6f; // 앞으로 갈 때 팔꿈치 굽힘
+  key(c,v,"UpperArmL","rz",T9,arm); key(c,v,"ForearmL","rz",T9,fore);
+  key(c,v,"UpperArmR","rz",T9,half(arm)); key(c,v,"ForearmR","rz",T9,half(fore));
+  key(c,v,"Hips","py",T9,bob);
+  key(c,v,"Torso","rz",T9,new float[]{-2,-3,-2,-2,-2,-3,-2,-2,-2});
+  key(c,v,"Head","rz",T9,new float[]{0,1,-0.5f,0,0,1,-0.5f,0,0});
+  key(c,v,"Ponytail","rz",T9,new float[]{-1,1,3,1,-1,1,3,1,-1});
+}
+foreach (var v in new[]{"Front","Back"}) { // 앞·뒤: 다리를 들어 올리고 엉덩이가 디딘 쪽으로 쏠림
+  var c = newClip(v + "Walk", v, 0.8f);
+  float[] lift  = {0,0,0,0,0,8,14,6,0};    // 왼다리는 0.4~0.8에 떠서 앞으로
+  float[] knee  = {0,0,0,0,0,3,6,2,0};
+  key(c,v,"ThighL","py",T9,lift); key(c,v,"ShinL","py",T9,knee);
+  key(c,v,"ThighR","py",T9,half(lift)); key(c,v,"ShinR","py",T9,half(knee));
+  key(c,v,"Hips","py",T9,bob);
+  key(c,v,"Hips","px",T9,new float[]{0,-2,-3,-2,0,2,3,2,0});
+  key(c,v,"Torso","rz",T9,new float[]{0,1,1.5f,1,0,-1,-1.5f,-1,0});
+  key(c,v,"Head","rz",T9,new float[]{0,-0.8f,-1.2f,-0.8f,0,0.8f,1.2f,0.8f,0});
+  key(c,v,"Skirt","rz",T9,new float[]{0,0.8f,1.2f,0.8f,0,-0.8f,-1.2f,-0.8f,0});
+  float[] armL = {0,4,6,4,0,-2,-3,-2,0};
+  float[] armR = {0,2,3,2,0,-4,-6,-4,0};
+  key(c,v,"UpperArmL","rz",T9,armL); key(c,v,"ForearmL","rz",T9,mul(armL,0.5f));
+  key(c,v,"UpperArmR","rz",T9,armR); key(c,v,"ForearmR","rz",T9,mul(armR,0.5f));
+  key(c,v,"Ponytail","rz",T9,new float[]{1.5f,0,-1.5f,-2.5f,-1.5f,0,1.5f,2.5f,1.5f}); // 몸보다 한 키 늦게
+}
+AssetDatabase.SaveAssets();
+
+// ── 컨트롤러: 기존 코드의 상태 이름 그대로 ──
+var ctrl = AssetDatabase.LoadAssetAtPath<UnityEditor.Animations.AnimatorController>(ctrlPath);
+if (ctrl == null) ctrl = UnityEditor.Animations.AnimatorController.CreateAnimatorControllerAtPath(ctrlPath);
+var sm = ctrl.layers[0].stateMachine;
+foreach (var name in new[]{"FrontIdle","FrontWalk","SideIdle","SideWalk","BackIdle","BackWalk"}) {
+  UnityEditor.Animations.AnimatorState st = null;
+  foreach (var cs in sm.states) if (cs.state.name == name) st = cs.state;
+  if (st == null) st = sm.AddState(name);
+  st.motion = AssetDatabase.LoadAssetAtPath<AnimationClip>(DIR + "/" + name + ".anim");
+  if (name == "FrontIdle") sm.defaultState = st;
+}
+EditorUtility.SetDirty(ctrl); AssetDatabase.SaveAssets();
+
+var anim = root.GetComponent<Animator>(); if (anim == null) anim = root.AddComponent<Animator>();
+anim.runtimeAnimatorController = ctrl;
+PrefabUtility.SaveAsPrefabAsset(root, prefabPath);
+PrefabUtility.UnloadPrefabContents(root);
+return sb.ToString() + "clips 6, controller " + ctrlPath;
