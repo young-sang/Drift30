@@ -18,6 +18,12 @@ public class HeldItem : MonoBehaviour
     // 먹은 아이템과 실제로 더해 준 배고픔 양(넘쳐 버려진 몫 포함한 아이템 값)
     public event Action<ItemData, float> Ate;
 
+    // 붕대를 감은 아이템과 그 회복량 (SUR-04)
+    public event Action<ItemData, float> Healed;
+
+    // 체력이 가득이라 감지 않았을 때 (SUR-04)
+    public event Action HealRefused;
+
     public bool HasItem => !held.IsEmpty;
     public ItemData Item => held.Item;
     public int Count => held.Count;
@@ -158,6 +164,47 @@ public class HeldItem : MonoBehaviour
         stats.AddHunger(food.HungerRestore);
         held.Count--;
         Ate?.Invoke(food, food.HungerRestore);
+        if (held.Count <= 0)
+        {
+            Clear();
+        }
+        else
+        {
+            Changed?.Invoke();
+        }
+        return true;
+    }
+
+    // 플레이어를 클릭했을 때: 먹을 수 있으면 먹고(FOD-01), 감을 수 있으면 감는다(SUR-04)
+    public bool UseOnPlayer()
+    {
+        if (!HasItem)
+        {
+            return false;
+        }
+        if (held.Item.IsFood)
+        {
+            return EatOne();
+        }
+        return HealOne();
+    }
+
+    // 먹기와 달리 체력이 가득이면 쓰지 않는다. 붕대는 만들어 둔 준비물이라 헛되이 줄면 안 된다 (SUR-04)
+    public bool HealOne()
+    {
+        if (!HasItem || !held.Item.IsHealing || stats == null || stats.IsDead)
+        {
+            return false;
+        }
+        if (stats.IsHealthFull)
+        {
+            HealRefused?.Invoke();
+            return false;
+        }
+        ItemData bandage = held.Item;
+        stats.Heal(bandage.HealthRestore);
+        held.Count--;
+        Healed?.Invoke(bandage, bandage.HealthRestore);
         if (held.Count <= 0)
         {
             Clear();

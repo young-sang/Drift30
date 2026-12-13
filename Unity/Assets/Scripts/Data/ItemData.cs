@@ -31,6 +31,9 @@ public class ItemData : ScriptableObject
     [Tooltip("먹으면 차는 배고픔 (FOD-01). 0이면 먹을 수 없다. GAME_SPEC 5-4 열매: 12")]
     [SerializeField] private float hungerRestore;
 
+    [Tooltip("감으면 차는 체력 (SUR-04). 0이면 감을 수 없다. GAME_SPEC 5-3 붕대: 25")]
+    [SerializeField] private float healthRestore;
+
     [Tooltip("땅에 심을 수 있으면 심었을 때 놓일 프리팹 (RES-01 나무 씨앗 → 묘목). 비우면 심을 수 없음")]
     [SerializeField] private GameObject plantPrefab;
 
@@ -48,6 +51,8 @@ public class ItemData : ScriptableObject
     public bool IsPlantable => plantPrefab != null;
     public float HungerRestore => hungerRestore;
     public bool IsFood => hungerRestore > 0f;
+    public float HealthRestore => healthRestore;
+    public bool IsHealing => healthRestore > 0f;
     public EquipSlot EquipSlot => equipSlot;
     public PlayerToolCarry.Tool ToolKind => toolKind;
     public string DisplayName => displayName;
@@ -61,6 +66,7 @@ public class ItemData : ScriptableObject
         worldWidth = Mathf.Max(0.05f, worldWidth);
         maxStack = Mathf.Max(1, maxStack);
         burnSeconds = Mathf.Max(0f, burnSeconds);
+        healthRestore = Mathf.Max(0f, healthRestore);
         // 칸마다 닳은 시간을 하나만 기억하므로 닳는 아이템은 쌓지 않는다
         if (burnSeconds > 0f)
         {

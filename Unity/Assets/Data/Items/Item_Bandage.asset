@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0030a692b0189bb458a020934a65f9df, type: 3}
+  m_Name: Item_Bandage
+  m_EditorClassIdentifier: Assembly-CSharp::ItemData
+  id: bandage
+  displayName: "\uBD95\uB300"
+  worldSprite: {fileID: 21300000, guid: f1551a73e4f545c3800e78867216e907, type: 3}
+  worldWidth: 0.45
+  icon: {fileID: 0}
+  maxStack: 10
+  toolKind: 0
+  equipSlot: -1
+  hungerRestore: 0
+  healthRestore: 25
+  plantPrefab: {fileID: 0}
+  burnSeconds: 0
+  firstFindLine: 

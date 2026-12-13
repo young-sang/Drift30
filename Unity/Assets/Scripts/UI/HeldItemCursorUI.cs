@@ -103,8 +103,8 @@ public class HeldItemCursorUI : MonoBehaviour
             }
             if (IsOnPlayer(position))
             {
-                // 먹을 수 없는 것이면 아무 일도 없다
-                held.EatOne();
+                // 먹거나 감는다. 둘 다 아니면 아무 일도 없다 (FOD-01·SUR-04)
+                held.UseOnPlayer();
             }
             else
             {

@@ -21,6 +21,9 @@ public class SurvivalStats : MonoBehaviour
     public float Max => config.MaxValue;
     public bool IsDead => dead;
 
+    // 붕대가 거절할 때 본다 (SUR-04). 0.5 미만 차이는 게이지에서 보이지 않으므로 가득으로 친다
+    public bool IsHealthFull => Health >= config.MaxValue - 0.5f;
+
     private void Awake()
     {
         Hunger = config.MaxValue;
@@ -79,6 +82,16 @@ public class SurvivalStats : MonoBehaviour
             return;
         }
         ChangeHealth(-amount);
+    }
+
+    // 준비해 둔 회복 수단(붕대, SUR-04)이 체력을 채운다. 넘치는 몫은 버려진다
+    public void Heal(float amount)
+    {
+        if (dead || amount <= 0f)
+        {
+            return;
+        }
+        ChangeHealth(amount);
     }
 
     // 테스트·이후 단계(음식)용: 배고픔을 바꾼다

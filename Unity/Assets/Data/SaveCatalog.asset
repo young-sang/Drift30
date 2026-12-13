@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SaveCatalog
   items:
   - {fileID: 11400000, guid: 2ccb0a7e0e7415544bcf0c2c1a06dcf4, type: 2}
+  - {fileID: 11400000, guid: 718d878c59523e241855307d764eeda0, type: 2}
   - {fileID: 11400000, guid: e9860ba1fa7f7d14eb14d82516240b6b, type: 2}
   - {fileID: 11400000, guid: 92f4f0d4500c3f94b94d8330581f7b98, type: 2}
   - {fileID: 11400000, guid: e9e7b8324a53f004ab4cd52b6e9f96f7, type: 2}

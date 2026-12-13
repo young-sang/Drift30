@@ -84,6 +84,8 @@ public class FloatingMessageUI : MonoBehaviour
         if (held != null)
         {
             held.Ate += ShowAte;
+            held.Healed += ShowHealed;
+            held.HealRefused += ShowHealRefused;
         }
         if (fueler != null)
         {
@@ -124,6 +126,8 @@ public class FloatingMessageUI : MonoBehaviour
         if (held != null)
         {
             held.Ate -= ShowAte;
+            held.Healed -= ShowHealed;
+            held.HealRefused -= ShowHealRefused;
         }
         if (fueler != null)
         {
@@ -156,6 +160,16 @@ public class FloatingMessageUI : MonoBehaviour
     private void ShowAte(ItemData food, float amount)
     {
         Reply(string.Format(survivalConfig.AteFormat, Mathf.RoundToInt(amount)));
+    }
+
+    private void ShowHealed(ItemData bandage, float amount)
+    {
+        Reply(survivalConfig.HealedText);
+    }
+
+    private void ShowHealRefused()
+    {
+        Reply(survivalConfig.HealthFullText);
     }
 
     private void ShowFull()

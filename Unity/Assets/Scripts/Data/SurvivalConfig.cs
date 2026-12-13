@@ -45,6 +45,12 @@ public class SurvivalConfig : ScriptableObject
     [Tooltip("먹었을 때 머리 위 안내. {0}: 찬 배고픔")]
     [SerializeField] private string ateFormat = "배가 좀 찼어.";
 
+    [Header("붕대 (SUR-04)")]
+    [Tooltip("붕대를 감았을 때 머리 위 안내")]
+    [SerializeField] private string healedText = "좀 낫네.";
+    [Tooltip("체력이 가득이라 감지 않을 때")]
+    [SerializeField] private string healthFullText = "다친 데가 없어.";
+
     [Header("게임 오버")]
     [SerializeField] private string gameOverTitle = "쓰러졌다";
     [Tooltip("{0}: 분, {1}: 초")]
@@ -66,6 +72,8 @@ public class SurvivalConfig : ScriptableObject
     public string HealthLabel => healthLabel;
     public float[] Speeds => speeds;
     public string AteFormat => ateFormat;
+    public string HealedText => healedText;
+    public string HealthFullText => healthFullText;
     public string GameOverTitle => gameOverTitle;
     public string SurvivedFormat => survivedFormat;
     public string RestartText => restartText;
