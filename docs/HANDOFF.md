@@ -30,6 +30,9 @@ claude.ai 대화(2026-10-27 ~ 11-02)에서 정리한 내용을 Claude Code 세�
 
 ## 현재 상태
 
+- **2026-12-07 플레이어 캐릭터 다시 만들기(CHAR-02) 시작 — 브랜치 `char-02-cutout-character`(main에서).** 사용자 결정으로 `Unity/Assets/Art/Sprites/Player/` 안을 전부 지웠다(리본 프레임 그림·컷아웃·도구 자세표 `ToolCarryPoses`·옛 캐릭터 2종, 643파일 70MB, 커밋 전). 리본 원본 시트(`docs/images/Drift30_RibbonCastaway_*`, inbox 리본 시트), 리본 안내 시트·요청서도 지웠다. 디자인 기준 그림 `docs/images/Drift30_RibbonRig_Idle.png`·`Walk.png`는 남겼다. Codex의 `codex/ribbon-cutout-walk` 브랜치는 버리기로 함(브랜치 자체는 남아 있음). **지금 Island를 플레이하면 플레이어가 안 보이고 `PlayerToolCarry.Awake`에서 NullReference가 난다** — 새 리그를 붙이면 없어진다. 세부 기획서 `docs/design/CHAR-02-cutout-character.md` **확정**(2026-12-07), `specs/CHAR-02-cutout-character/`. 전신 시안 v1·v2 생성(`docs/images/inbox/Drift30_RibbonTurnaround_v*.png`, v2는 배경을 먹선 기준 채우기로 지운 `_v2_clean`) → v2 확정(2026-12-08, `docs/art/guides/Drift30_RibbonTurnaround_master.png`). 부위는 시안을 그대로 잘라 만든다: `tools/artloop/rig_cut.py parts`(경계 `ribbon_rig_cuts.json`, 결과 `Unity/Assets/Art/Sprites/Player/Ribbon/{Front,Side,Back}/` 15·15·14장 + 관절 `docs/art/guides/ribbon_rig_layout.json`), `stress`(시험 자세), `assemble`(재조립 확인). 옆모습 몸통·치마는 팔에 가려진 곳이 넓어 그 부위만 따로 받아(`docs/art/requests/Drift30_RibbonSideBody.md` → `docs/art/guides/Drift30_RibbonSideBody.png`) 윤곽과 몸통 뒤쪽 밑그림으로 쓴다(`ribbon_rig_cuts.json`의 `rig.underlay`). 다음: Unity 리그 프리팹 조립(MCP 재연결 필요).
+- 2026-12-07 아트 루프: `docs/art/ART_BIBLE.md`(그림 기준 확정)와 `tools/artloop/artloop.py`(요청서 → Codex `$imagegen` → `docs/images/inbox/`). 식물 그림 6장을 굵은 먹선으로 다시 그렸다(PNG만 교체, 미커밋). main의 `SpriteSizeTable` 방식에서 크기가 맞는지는 아직 확인 전. 바이블 11장 5번: 캐릭터 동작은 그림으로 그리지 않고 부위 키프레임으로만 만든다.
+
 - 나무 타격 시 수관의 여러 높이와 위치에서 잎이 시차를 두고 떨어진다. 돌 타격 시 앞쪽과 옆쪽 외곽의 여러 지점에서 작은 조각이 가까운 지면으로 튄다. 대상마다 전체 범위를 담은 256×256 프레임 6장의 시트를 한 번 재생한다.
 
 - Belisa Plumilla Manual의 고전적인 펜글씨를 참고해 일차·시간대용 한글 글꼴 `Unity/Assets/Art/Drift30-PenJournal-Regular.ttf`를 추가했다. Noto Serif KR 기반이며 1920×1080과 1279×719 미리보기에서 확인했다. Unity 화면 적용 전이다.
@@ -334,6 +337,8 @@ claude.ai 대화(2026-10-27 ~ 11-02)에서 정리한 내용을 Claude Code 세�
   - 측정: D·W 걷기(`Locomotion` 1, Walk), 멈추면 Idle, 콘솔 0건. 캡처 `Unity/Temp/McpShots/char01_*.png`
 
 ## 다음 할 일 (순서대로)
+
+- CHAR-02: 전신 시안 사용자 확인 → 부위 시트(15 × 3방향, 한 장)·색표 고정 → 리그 조립 → 걷기(사용자 확인) → 동작 → 코드·Island 연결 → 플레이 테스트.
 
 - Island에서 나무와 돌을 각각 타격해 수관 전체에서 잎이 흩어져 내려오고, 돌조각이 여러 외곽 지점에서 가까운 지면에 닿는지 확인한다.
 

@@ -1,0 +1,63 @@
+{
+ "_설명": "확정 시안(Drift30_RibbonTurnaround_master.png)의 세 모습을 부위로 나누는 다각형. 좌표는 각 모습의 불투명 상자 안 픽셀. 앞에 적은 부위가 먼저 픽셀을 가져간다. L/R은 화면 기준 왼쪽/오른쪽.",
+ "views": {
+  "front": {"x": [275, 645], "mirror_x": 394, "parts": {
+   "Ponytail": [[60,0],[320,0],[335,100],[335,245],[262,245],[222,168],[165,168],[122,245],[30,245],[30,100]],
+   "Bangs": [[100,165],[295,165],[295,250],[208,300],[198,300],[100,250]],
+   "ForearmL": [[110,514],[144,514],[152,560],[142,594],[86,594],[84,560],[98,540]],
+   "ForearmR": "mirror ForearmL",
+   "UpperArmL": [[122,442],[163,442],[163,495],[147,524],[115,522]],
+   "UpperArmR": "mirror UpperArmL",
+   "BootL": [[130,690],[200,690],[200,750],[130,750]],
+   "BootR": "mirror BootL",
+   "ShinL": [[148,655],[197,655],[197,692],[148,692]],
+   "ShinR": "mirror ShinL",
+   "ThighL": [[148,612],[197,612],[197,657],[148,657]],
+   "ThighR": "mirror ThighL",
+   "Head": [[0,140],[370,140],[370,462],[258,462],[250,440],[140,440],[132,462],[0,462]],
+   "Torso": [[156,436],[238,436],[240,524],[154,524]],
+   "Skirt": [[134,508],[260,508],[298,628],[96,628]]
+  }},
+  "side": {"x": [764, 1182], "parts": {
+   "Ponytail": [[0,0],[300,0],[300,110],[240,175],[205,290],[175,330],[150,460],[0,460]],
+   "Bangs": [[250,165],[400,165],[418,330],[385,395],[355,330],[300,240]],
+   "ForearmL": [[238,506],[270,506],[280,540],[280,576],[256,584],[234,572],[232,540]],
+   "UpperArmL": [[222,438],[272,438],[272,487],[266,512],[242,512],[238,487],[222,487]],
+   "BootL": [[215,680],[320,680],[320,750],[215,750]],
+   "ShinL": [[225,650],[285,650],[285,688],[225,688]],
+   "ThighL": [[225,612],[285,612],[285,652],[225,652]],
+   "Head": [[150,150],[418,150],[418,440],[290,440],[280,425],[230,425],[185,490],[150,490]],
+   "Torso": [[225,420],[305,420],[310,520],[225,520]],
+   "Skirt": [[225,505],[310,505],[365,628],[160,628]]
+  }},
+  "back": {"x": [1335, 1707], "mirror_x": 372, "parts": {
+   "Ponytail": [[95,0],[290,0],[290,180],[240,250],[150,250],[95,180]],
+   "ForearmL": [[96,514],[132,514],[140,560],[130,594],[74,594],[72,560],[86,540]],
+   "ForearmR": "mirror ForearmL",
+   "UpperArmL": [[110,456],[152,456],[152,495],[136,524],[102,522]],
+   "UpperArmR": "mirror UpperArmL",
+   "BootL": [[118,690],[185,690],[185,750],[118,750]],
+   "BootR": "mirror BootL",
+   "ShinL": [[135,655],[185,655],[185,692],[135,692]],
+   "ShinR": "mirror ShinL",
+   "ThighL": [[135,612],[185,612],[185,657],[135,657]],
+   "ThighR": "mirror ThighL",
+   "Head": [[0,0],[372,0],[372,455],[0,455]],
+   "Torso": [[150,436],[222,436],[226,524],[146,524]],
+   "Skirt": [[120,508],[252,508],[290,628],[82,628]]
+  }}
+ },
+ "rig": {
+  "underlay": {"side": {"src": "docs/art/guides/Drift30_RibbonSideBody.png", "segments": [[[333,95,700,620],[240,453,305,530]], [[123,620,857,1030],[188,530,336,612]], [[123,1030,857,1335],[188,612,336,632]]], "parts": {"Torso": [0,525], "Skirt": [519,800]}, "paint": {"Torso": true}}},
+  "parent": {"Torso": "Hips", "Skirt": "Hips", "Head": "Torso", "Bangs": "Head", "Ponytail": "Head", "UpperArmL": "Torso", "UpperArmR": "Torso", "ForearmL": "UpperArmL", "ForearmR": "UpperArmR", "ThighL": "Hips", "ThighR": "Hips", "ShinL": "ThighL", "ShinR": "ThighR", "BootL": "ShinL", "BootR": "ShinR"},
+  "keep_under": {"Bangs": "Head", "Ponytail": "Head"},
+  "fill": {"Torso": ["UpperArmL", "UpperArmR", "Head"], "Skirt": ["ForearmL", "ForearmR", "UpperArmL", "UpperArmR", "Torso"]},
+  "thigh_extend": 34,
+  "joint_overlap": 6,
+  "order": {"front": {"ThighL": 2, "ThighR": 2, "ShinL": 3, "ShinR": 3, "BootL": 4, "BootR": 4, "Torso": 5, "Skirt": 6, "UpperArmL": 7, "UpperArmR": 7, "ForearmL": 8, "ForearmR": 8, "Ponytail": 9, "Head": 10, "Bangs": 11}, "side": {"ForearmR": 0, "UpperArmR": 1, "ThighR": 2, "ShinR": 2, "BootR": 2, "ThighL": 3, "ShinL": 4, "BootL": 5, "Torso": 6, "Skirt": 7, "Ponytail": 9, "Head": 10, "Bangs": 11, "UpperArmL": 12, "ForearmL": 13}, "back": {"ThighL": 2, "ThighR": 2, "ShinL": 3, "ShinR": 3, "BootL": 4, "BootR": 4, "Torso": 5, "Skirt": 6, "UpperArmL": 7, "UpperArmR": 7, "ForearmL": 8, "ForearmR": 8, "Head": 10, "Ponytail": 11}},
+  "side_far_copy": {"ForearmR": "ForearmL", "UpperArmR": "UpperArmL", "ThighR": "ThighL", "ShinR": "ShinL", "BootR": "BootL"},
+  "side_far_shade": 0.72,
+  "side_far_offset": [-10, 0],
+  "arm_excludes_red": true
+ }
+}

@@ -1,0 +1,27 @@
+# 플레이어 캐릭터 다시 만들기 구현 태스크
+
+## 준비
+
+- [x] T001 확정 기획, 기존 플레이어 에셋 삭제, 브랜치 `docs/design/CHAR-02-cutout-character.md`
+
+## 그림
+
+- [x] T002 전신 시안(앞·옆·뒤) 요청·생성 → 사용자 확인(v2, 2026-12-08) `docs/art/requests/Drift30_RibbonTurnaround.md`
+- [x] T003 부위: 시트를 새로 받지 않고 확정 시안을 잘라 씀 `tools/artloop/rig_cut.py` (옆 몸통·치마만 따로 받아 가려진 곳 보강)
+- [x] T004 부위 자르기·관절 기준점(`docs/art/guides/ribbon_rig_layout.json`) `tools/artloop/` → `Unity/Assets/Art/Sprites/Player/Ribbon/`
+
+## US1 · 서기·걷기
+
+- [ ] T005 [US1] 리그 프리팹 조립(3방향) 및 서 있는 모습 확인
+- [ ] T006 [US1] 서기·걷기 클립 3방향 → 사용자 확인
+
+## US2 · 동작과 도구
+
+- [ ] T007 [US2] 줍기·채집·휘두르기 클립
+- [ ] T008 [US2] `PlayerDirectionalAnimation` 방향 반전·리그 전환, `PlayerToolCarry` 손 뼈대 도구
+- [ ] T009 [US2] Island `Player` 연결
+
+## 검증
+
+- [ ] T010 15상태 × 도구 조합, 1920×1080·홀수 창, 콘솔 에러 0건 `Unity/Temp/McpShots`
+- [ ] T011 작업 상태 기록 `docs/HANDOFF.md`
