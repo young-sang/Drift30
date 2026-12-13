@@ -248,6 +248,28 @@ def underlay(cfg, size, ref):
     return u
 
 
+def seal(vname, a, op, layers, order, steps=12):
+    """어느 부위에도 들지 않은 시안 픽셀을 한 겹씩 이웃 부위로 넘긴다(이웃이 여럿이면 가장 뒤 부위)."""
+    cover = np.zeros(op.shape, bool)
+    for _, mk, _ in layers.values():
+        cover |= mk
+    hole = (a[..., 3] > 128) & ~cover
+    names = sorted(layers, key=lambda n: order.get(n, 5))  # 뒤 부위부터
+    k = np.ones((3, 3), np.uint8)
+    total = int(hole.sum())
+    for _ in range(steps):
+        if not hole.any():
+            break
+        for n in names:
+            layer, mk, own = layers[n]
+            grab = hole & cv2.dilate(mk.astype(np.uint8), k).astype(bool)
+            if grab.any():
+                layer[grab] = a[grab]
+                mk |= grab
+                hole &= ~grab
+    print(vname, "빈틈", total, "→ 남음", int(hole.sum()))
+
+
 def parts():
     cfg = json.load(open(CUTS, encoding="utf-8")); rig = cfg["rig"]
     layout = {"ppu_hint": "시안 픽셀 기준. 리그 조립에서 PPU로 화면 키를 맞춘다", "views": {}}
@@ -337,6 +359,10 @@ def parts():
             if j is None:
                 ys, xs = np.where(own); j = [float(xs.mean()), float(ys.min())]
             joints[pname] = j
+        # 5) 빈틈 메우기: 시안에 칠해져 있는데 어느 부위에도 들지 않은 픽셀(다각형 경계 사이 1~8px 틈,
+        #    치마 바깥 먹선)을 맞닿은 부위 중 가장 뒤(그리는 순서가 낮은) 부위에 붙인다.
+        #    뒤 부위에 붙여야 팔이 움직일 때 몸통 조각이 팔을 따라가지 않는다 (CHAR-02 T005)
+        seal(vname, a, op, layers, rig["order"][vname])
         # 옆모습 먼 팔·다리 = 가까운 쪽을 어둡게 복제
         if vname == "side":
             dx, dy = rig["side_far_offset"]

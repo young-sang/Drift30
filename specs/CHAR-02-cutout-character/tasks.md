@@ -12,7 +12,7 @@
 
 ## US1 · 서기·걷기
 
-- [ ] T005 [US1] 리그 프리팹 조립(3방향) 및 서 있는 모습 확인
+- [x] T005 [US1] 리그 프리팹 조립(3방향) 및 서 있는 모습 확인 → 사용자 확인(2026-12-13) `Unity/Assets/Art/Sprites/Player/Ribbon/RibbonRig.prefab` (조립 본문 `tools/artloop/unity/ribbon_rig_build.cs.txt`, PPU 632 = 키 190px, 부위 사이 빈틈 메우기 `rig_cut.py` seal)
 - [ ] T006 [US1] 서기·걷기 클립 3방향 → 사용자 확인
 
 ## US2 · 동작과 도구

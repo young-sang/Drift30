@@ -1,0 +1,70 @@
+// CHAR-02 T005 — 리본 컷아웃 리그 프리팹 조립 (MCP execute_code 본문으로 실행한다)
+// 부위 PNG를 다시 자르면(rig_cut.py parts) 이 본문을 다시 실행해 기준점과 프리팹을 맞춘다.
+// 1) 부위 그림 가져오기: 단일 스프라이트, 기준점 = 관절(ribbon_rig_layout.json의 pivot), PPU 632
+//    PPU 632: 카메라(시야 30°, 가로 12칸)에서 1칸 ≈ 160px(1920 기준) → 시안 750px 키가 약 190px
+// 2) 프리팹: RibbonRig(SortingGroup) / Front·Side·Back / Hips / 부위 뼈대 계층. 부위 오브젝트 = 뼈대(기준점이 관절)
+AssetDatabase.Refresh();
+var json = System.IO.File.ReadAllText("../docs/art/guides/ribbon_rig_layout.json", System.Text.Encoding.UTF8);
+var IC = System.Globalization.CultureInfo.InvariantCulture;
+const float PPU = 632f;
+var mat = AssetDatabase.GetBuiltinExtraResource<Material>("Sprites-Default.mat");
+var views = new string[]{"front","side","back"}; var dirs = new string[]{"Front","Side","Back"};
+var rxNum = "([\\d.\\-]+)";
+var sb = new System.Text.StringBuilder();
+var scene = UnityEditor.SceneManagement.EditorSceneManager.NewPreviewScene();
+var rig = new GameObject("RibbonRig");
+UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(rig, scene);
+rig.AddComponent<UnityEngine.Rendering.SortingGroup>();
+for (int v=0; v<3; v++) {
+  int vi = json.IndexOf("\"" + views[v] + "\": {");
+  int end = v<2 ? json.IndexOf("\"" + views[v+1] + "\": {") : json.Length;
+  string block = json.Substring(vi, end-vi);
+  var mr = System.Text.RegularExpressions.Regex.Match(block, "\"root\": \\[\\s*"+rxNum+",\\s*"+rxNum);
+  var mh = System.Text.RegularExpressions.Regex.Match(block, "\"hips\": \\[\\s*"+rxNum+",\\s*"+rxNum);
+  var re = new System.Text.RegularExpressions.Regex("\"(\\w+)\": \\{\\s*\"parent\": \"(\\w+)\",\\s*\"order\": (\\d+),\\s*\"joint\": \\[\\s*"+rxNum+",\\s*"+rxNum+"\\s*\\],\\s*\"box\": \\[[^\\]]*\\],\\s*\"pivot\": \\[\\s*"+rxNum+",\\s*"+rxNum);
+  var parent = new System.Collections.Generic.Dictionary<string,string>();
+  var order = new System.Collections.Generic.Dictionary<string,int>();
+  var joint = new System.Collections.Generic.Dictionary<string,Vector2>();
+  foreach (System.Text.RegularExpressions.Match m in re.Matches(block)) {
+    string n = m.Groups[1].Value;
+    parent[n]=m.Groups[2].Value; order[n]=int.Parse(m.Groups[3].Value);
+    joint[n]=new Vector2(float.Parse(m.Groups[4].Value,IC), float.Parse(m.Groups[5].Value,IC));
+    var ti = (TextureImporter)AssetImporter.GetAtPath("Assets/Art/Sprites/Player/Ribbon/"+dirs[v]+"/"+n+".png");
+    ti.textureType = TextureImporterType.Sprite; ti.spriteImportMode = SpriteImportMode.Single;
+    var st = new TextureImporterSettings(); ti.ReadTextureSettings(st);
+    st.spriteAlignment = (int)SpriteAlignment.Custom;
+    st.spritePivot = new Vector2(float.Parse(m.Groups[6].Value,IC), float.Parse(m.Groups[7].Value,IC));
+    st.spritePixelsPerUnit = PPU; st.spriteMeshType = SpriteMeshType.FullRect; st.spriteExtrude = 1;
+    ti.SetTextureSettings(st);
+    ti.mipmapEnabled = false; ti.filterMode = FilterMode.Bilinear; ti.alphaIsTransparency = true;
+    ti.textureCompression = TextureImporterCompression.Uncompressed;
+    ti.SaveAndReimport();
+  }
+  joint["Hips"]=new Vector2(float.Parse(mh.Groups[1].Value,IC), float.Parse(mh.Groups[2].Value,IC));
+  joint["Root"]=new Vector2(float.Parse(mr.Groups[1].Value,IC), float.Parse(mr.Groups[2].Value,IC));
+  parent["Hips"]="Root";
+  var viewGo = new GameObject(dirs[v]); viewGo.transform.SetParent(rig.transform,false);
+  var go = new System.Collections.Generic.Dictionary<string,Transform>();
+  go["Root"]=viewGo.transform;
+  foreach (var k in joint.Keys) if (k!="Root") go[k]=new GameObject(k).transform;
+  // 부모가 먼저 오도록 뼈대 순서대로 붙인다
+  string[] seq = {"Hips","Torso","Skirt","Head","Bangs","Ponytail","UpperArmL","ForearmL","UpperArmR","ForearmR","ThighL","ShinL","BootL","ThighR","ShinR","BootR"};
+  foreach (var k in seq) {
+    if (!go.ContainsKey(k)) continue;
+    var t = go[k]; var p = parent[k];
+    t.SetParent(go[p], false);
+    var d = joint[k]-joint[p];
+    t.localPosition = new Vector3(d.x/PPU, -d.y/PPU, 0f);
+    if (k=="Hips") continue;
+    var sr = t.gameObject.AddComponent<SpriteRenderer>();
+    sr.sprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Art/Sprites/Player/Ribbon/"+dirs[v]+"/"+k+".png");
+    sr.sharedMaterial = mat; sr.sortingOrder = order[k];
+    if (sr.sprite==null) sb.AppendLine("no sprite "+dirs[v]+"/"+k);
+  }
+  viewGo.SetActive(v==0);
+  sb.AppendLine(dirs[v]+" parts="+order.Count);
+}
+var path="Assets/Art/Sprites/Player/Ribbon/RibbonRig.prefab";
+PrefabUtility.SaveAsPrefabAsset(rig, path);
+UnityEditor.SceneManagement.EditorSceneManager.ClosePreviewScene(scene);
+return sb.ToString()+" saved "+path;
