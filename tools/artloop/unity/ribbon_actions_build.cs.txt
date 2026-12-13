@@ -24,7 +24,7 @@ System.Action<string,string,float,float,float,int> slot = (view, hand, dx, dy, a
   t.localScale = Vector3.one * 0.616f; // 예전 Held Tool 2.2 × Ribbon Visual 0.28과 같은 화면 크기
   var sr = t.GetComponent<SpriteRenderer>(); if (sr == null) sr = t.gameObject.AddComponent<SpriteRenderer>();
   sr.sharedMaterial = mat; sr.sortingOrder = order; sr.sprite = axe; sr.enabled = false; };
-slot("Front","ForearmL",-24,54,150,9);
+slot("Front","ForearmL",-24,54,150,12); // 앞: 들어 올린 도끼가 큰 머리에 가리지 않게 머리(10)·앞머리(11) 위
 slot("Back","ForearmR",18,51,-150,9);
 slot("Side","ForearmL",2,58,-150,14);
 
@@ -103,12 +103,12 @@ foreach (var v in new[]{"Front","Back"}) {
 // ── 휘두르기 (진행도 0~1): 0.48 머리 위로 들어 올림 → 0.78 내려침(타격) → 1 제자리 ──
 float[] TS = {0,0.48f,0.78f,1};
 { string v = "Front"; var c = newClip("FrontToolSwing", v, 1f);   // 오른손(화면 왼쪽)
-  key(c,v,"UpperArmL","rz",TS,new float[]{0,-150,15,0}); key(c,v,"ForearmL","rz",TS,new float[]{0,-25,10,0});
+  key(c,v,"UpperArmL","rz",TS,new float[]{0,-100,15,0}); key(c,v,"ForearmL","rz",TS,new float[]{0,-25,10,0}); // 머리 위까지 들면 큰 머리에 팔·도구가 가려져 옆까지만
   key(c,v,"Torso","rz",TS,new float[]{0,-4,5,0}); key(c,v,"Hips","py",TS,new float[]{0,4,-6,0});
   key(c,v,"Head","rz",TS,new float[]{0,2,-2,0}); key(c,v,"Ponytail","rz",TS,new float[]{0,-3,4,0});
 }
 { string v = "Back"; var c = newClip("BackToolSwing", v, 1f);     // 오른손(화면 오른쪽)
-  key(c,v,"UpperArmR","rz",TS,new float[]{0,150,-15,0}); key(c,v,"ForearmR","rz",TS,new float[]{0,25,-10,0});
+  key(c,v,"UpperArmR","rz",TS,new float[]{0,100,-15,0}); key(c,v,"ForearmR","rz",TS,new float[]{0,25,-10,0});
   key(c,v,"Torso","rz",TS,new float[]{0,4,-5,0}); key(c,v,"Hips","py",TS,new float[]{0,4,-6,0});
   key(c,v,"Ponytail","rz",TS,new float[]{0,3,-4,0});
 }

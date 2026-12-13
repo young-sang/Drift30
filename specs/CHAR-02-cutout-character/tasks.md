@@ -19,9 +19,9 @@
 
 - [x] T007 [US2] 줍기·채집·휘두르기 클립 (2026-12-13, 키 값 `tools/artloop/unity/ribbon_actions_build.cs.txt`, 왼·오 뜯기는 같은 `SideGather`, 손 뼈대 `Tool` 칸)
 - [x] T008 [US2] `PlayerDirectionalAnimation` 방향 반전·리그 전환, `PlayerToolCarry` 손 뼈대 도구 (휘두르기는 3방향 모두 `HoldOverride`, `ToolCarryPoses` 삭제)
-- [ ] T009 [US2] Island `Player` 연결
+- [x] T009 [US2] Island `Player` 연결 (2026-12-13: `Ribbon Visual` 스케일 1, 옛 SpriteRenderer·Animator·`Carrying Body`·`Held Tool` 제거, `RibbonRig` 자식, `HeldCursor` 플레이어 판정 = 리그 몸통·치마·머리)
 
 ## 검증
 
-- [ ] T010 15상태 × 도구 조합, 1920×1080·홀수 창, 콘솔 에러 0건 `Unity/Temp/McpShots`
-- [ ] T011 작업 상태 기록 `docs/HANDOFF.md`
+- [ ] T010 15상태 × 도구 조합, 1920×1080·홀수 창, 콘솔 에러 0건 `Unity/Temp/McpShots` — 일부 확인(2026-12-13): 서기·옆 왼쪽 반전+도끼, 실제 휘두르기 흐름(옆), 앞 휘두르기·뒤 줍기 자세, 1279×719, 에러 0건. 남은 것: 사용자 플레이 테스트(피드백 ②)
+- [x] T011 작업 상태 기록 `docs/HANDOFF.md`
