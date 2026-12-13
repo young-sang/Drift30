@@ -2965,6 +2965,10 @@ MonoBehaviour:
   - {fileID: 1652877410}
   - {fileID: 1652877406}
   stoneAxe: {fileID: 21300000, guid: 2185ac23fb3745369fb955fcfe2edb8c, type: 3}
+  stoneAxeViews:
+  - {fileID: 21300000, guid: ff146a246478ca34fbf61c3310d8f3b2, type: 3}
+  - {fileID: 21300000, guid: f7ed8ce5e50fa98439eb1d31d6e3a13d, type: 3}
+  - {fileID: 21300000, guid: 3414156cccf25554ab94c157f1b89a8e, type: 3}
   pickaxe: {fileID: 21300000, guid: 270ca073ed6f4a3fb51591f9ce857db2, type: 3}
   torch: {fileID: 21300000, guid: b562543b4e8d4ae4b10c66cfa3ab109e, type: 3}
 --- !u!210 &817477676

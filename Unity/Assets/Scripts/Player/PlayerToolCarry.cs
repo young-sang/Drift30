@@ -22,41 +22,79 @@ public sealed class PlayerToolCarry : MonoBehaviour
     [SerializeField] private SpriteRenderer[] toolRenderers = new SpriteRenderer[0];
 
     [SerializeField] private Sprite stoneAxe;
+
+    [Tooltip("돌도끼 각도별 그림. 칸의 ToolView 값으로 고른다(0 옆, 1 날 쪽, 2 화면 쪽). 비어 있으면 위 한 장을 쓴다")]
+    [SerializeField] private Sprite[] stoneAxeViews = new Sprite[0];
+
     [SerializeField] private Sprite pickaxe;
 
     [Tooltip("손에 든 횃불 그림 (LIT-01)")]
     [SerializeField] private Sprite torch;
 
+    // 칸마다 붙은 각도 값. 칸 배열과 같은 순서
+    private ToolView[] slotViews = new ToolView[0];
+
     // 휘두르기(ACT-01)가 읽는 지금 든 도구. 손 칸(INV-02)을 따른다
     public Tool EquippedTool => equipment != null ? equipment.HandTool : Tool.EmptyHand;
 
+    private void Awake()
+    {
+        slotViews = new ToolView[toolRenderers.Length];
+        for (int i = 0; i < toolRenderers.Length; i++)
+        {
+            if (toolRenderers[i] != null)
+            {
+                slotViews[i] = toolRenderers[i].GetComponent<ToolView>();
+            }
+        }
+    }
+
+    // 애니메이터가 이번 프레임의 각도 값을 쓴 뒤에 그림을 고르려고 LateUpdate에서 한다
     private void LateUpdate()
     {
-        Sprite tool = EquippedTool switch
+        Tool tool = EquippedTool;
+        for (int i = 0; i < toolRenderers.Length; i++)
         {
-            Tool.StoneAxe => stoneAxe,
-            Tool.Pickaxe => pickaxe,
-            Tool.Torch => torch,
-            _ => null
-        };
-        Show(tool);
-    }
-
-    private void OnDisable()
-    {
-        Show(null);
-    }
-
-    private void Show(Sprite tool)
-    {
-        foreach (SpriteRenderer slot in toolRenderers)
-        {
+            SpriteRenderer slot = toolRenderers[i];
             if (slot == null)
             {
                 continue;
             }
-            slot.sprite = tool;
-            slot.enabled = tool != null;
+            int view = i < slotViews.Length && slotViews[i] != null ? slotViews[i].View : 0;
+            Sprite sprite = SpriteFor(tool, view);
+            slot.sprite = sprite;
+            slot.enabled = sprite != null;
+        }
+    }
+
+    private void OnDisable()
+    {
+        foreach (SpriteRenderer slot in toolRenderers)
+        {
+            if (slot != null)
+            {
+                slot.sprite = null;
+                slot.enabled = false;
+            }
+        }
+    }
+
+    private Sprite SpriteFor(Tool tool, int view)
+    {
+        switch (tool)
+        {
+            case Tool.StoneAxe:
+                if (view >= 0 && view < stoneAxeViews.Length && stoneAxeViews[view] != null)
+                {
+                    return stoneAxeViews[view];
+                }
+                return stoneAxe;
+            case Tool.Pickaxe:
+                return pickaxe;
+            case Tool.Torch:
+                return torch;
+            default:
+                return null;
         }
     }
 }
