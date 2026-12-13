@@ -3,7 +3,7 @@ using UnityEngine.UI;
 
 // 새벽마다 "N일째", 해질녘에 "해가 진다"를 화면 위쪽 가운데에 잠깐 띄운다 (세부 기획서 TIM-01).
 // 빨리 감기에서도 읽을 수 있게 화면 시간(unscaled)으로 보여 준다.
-// 겨울 첫날에는 "N일째"가 사라진 뒤 "겨울이 왔다"를 이어 띄운다 (WIN-01).
+// 겨울 첫날에는 "N일째"가 사라진 뒤 "겨울이 왔다"를, 겨울 다음 날에는 "겨울이 지나갔다"를 이어 띄운다 (WIN-01, JRN-01).
 public class DayBannerUI : MonoBehaviour
 {
     [SerializeField] private TimeManager timeManager;
@@ -22,6 +22,7 @@ public class DayBannerUI : MonoBehaviour
         if (winter != null)
         {
             winter.WinterStarted += QueueWinter;
+            winter.WinterEnded += QueueWinterEnd;
         }
         label.enabled = false;
     }
@@ -33,6 +34,7 @@ public class DayBannerUI : MonoBehaviour
         if (winter != null)
         {
             winter.WinterStarted -= QueueWinter;
+            winter.WinterEnded -= QueueWinterEnd;
         }
     }
 
@@ -40,6 +42,11 @@ public class DayBannerUI : MonoBehaviour
     private void QueueWinter()
     {
         pending = winter.Config.WinterBanner;
+    }
+
+    private void QueueWinterEnd()
+    {
+        pending = winter.Config.WinterEndBanner;
     }
 
     private void ShowDay(int day)

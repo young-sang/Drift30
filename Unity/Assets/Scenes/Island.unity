@@ -979,6 +979,7 @@ GameObject:
   - component: {fileID: 180521060}
   - component: {fileID: 180521061}
   - component: {fileID: 180521062}
+  - component: {fileID: 180521063}
   m_Layer: 0
   m_Name: Systems
   m_TagString: Untagged
@@ -1125,6 +1126,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WinterCycle
   timeManager: {fileID: 180521058}
   config: {fileID: 11400000, guid: 070611c231083704ab7cb5f13bd6fa1e, type: 2}
+--- !u!114 &180521063
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 180521054}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 192b8418c8044ce4b98a4942aa968164, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GroundShake
+  journey: {fileID: 180521062}
+  timeManager: {fileID: 180521058}
 --- !u!114 &182632786
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3194,6 +3209,7 @@ MonoBehaviour:
   survivalConfig: {fileID: 11400000, guid: d659cab264dabe0469168282653cdc59, type: 2}
   fueler: {fileID: 702315560}
   winter: {fileID: 180521062}
+  groundShake: {fileID: 180521063}
   anchor: {fileID: 702315545}
   label: {fileID: 917334501}
 --- !u!114 &917334500

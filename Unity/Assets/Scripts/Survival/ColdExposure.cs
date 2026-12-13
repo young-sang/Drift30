@@ -29,6 +29,8 @@ public class ColdExposure : MonoBehaviour
         }
         WinterConfig config = winter.Config;
         float rate = timeManager.CurrentPhase == TimeManager.Phase.Night ? config.ColdNightDamage : config.ColdDamage;
+        // 뒤 바퀴의 겨울일수록 춥다 (JRN-01)
+        rate *= winter.ColdMultiplier;
         stats.TakeDamage(rate * Time.deltaTime);
     }
 

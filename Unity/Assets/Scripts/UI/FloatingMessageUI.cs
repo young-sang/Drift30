@@ -37,8 +37,11 @@ public class FloatingMessageUI : MonoBehaviour
     [Tooltip("모닥불 연료 안내(LIT-01). 비우면 받지 않는다")]
     [SerializeField] private CampfireFueler fueler;
 
-    [Tooltip("겨울 징조 혼잣말(WIN-01). 비우면 받지 않는다")]
+    [Tooltip("여정 새벽 혼잣말(WIN-01·JRN-01). 비우면 받지 않는다")]
     [SerializeField] private WinterCycle winter;
+
+    [Tooltip("이동 날 흔들림 예고(JRN-01). 비우면 받지 않는다")]
+    [SerializeField] private GroundShake groundShake;
 
     [Tooltip("말을 띄울 기준(플레이어). 이 위치 위쪽에 띄운다")]
     [SerializeField] private Transform anchor;
@@ -94,7 +97,11 @@ public class FloatingMessageUI : MonoBehaviour
         }
         if (winter != null)
         {
-            winter.OmenDayStarted += SayOmen;
+            winter.DawnLineSpoken += SayDawnLine;
+        }
+        if (groundShake != null)
+        {
+            groundShake.Warned += Reply;
         }
         label.enabled = false;
     }
@@ -136,14 +143,18 @@ public class FloatingMessageUI : MonoBehaviour
         }
         if (winter != null)
         {
-            winter.OmenDayStarted -= SayOmen;
+            winter.DawnLineSpoken -= SayDawnLine;
+        }
+        if (groundShake != null)
+        {
+            groundShake.Warned -= Reply;
         }
     }
 
-    // 징조 날 새벽의 혼잣말. 누른 것에 대한 대답이 아니라 차례를 기다린다
-    private void SayOmen(int omenIndex)
+    // 여정 새벽의 혼잣말(징조·이동·조용한 곳). 누른 것에 대한 대답이 아니라 차례를 기다린다
+    private void SayDawnLine(string line)
     {
-        Say(winter.Config.OmenLine(omenIndex), false);
+        Say(line, false);
     }
 
     private void ShowFirstFound(ItemData item)
