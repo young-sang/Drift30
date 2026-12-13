@@ -17,8 +17,8 @@
 
 ## US2 · 동작과 도구
 
-- [ ] T007 [US2] 줍기·채집·휘두르기 클립
-- [ ] T008 [US2] `PlayerDirectionalAnimation` 방향 반전·리그 전환, `PlayerToolCarry` 손 뼈대 도구
+- [x] T007 [US2] 줍기·채집·휘두르기 클립 (2026-12-13, 키 값 `tools/artloop/unity/ribbon_actions_build.cs.txt`, 왼·오 뜯기는 같은 `SideGather`, 손 뼈대 `Tool` 칸)
+- [x] T008 [US2] `PlayerDirectionalAnimation` 방향 반전·리그 전환, `PlayerToolCarry` 손 뼈대 도구 (휘두르기는 3방향 모두 `HoldOverride`, `ToolCarryPoses` 삭제)
 - [ ] T009 [US2] Island `Player` 연결
 
 ## 검증

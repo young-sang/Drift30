@@ -22,10 +22,7 @@ public class PlayerToolUse : MonoBehaviour
 
     private static readonly int FrontSwingState = Animator.StringToHash("Base Layer.FrontToolSwing");
     private static readonly int BackSwingState = Animator.StringToHash("Base Layer.BackToolSwing");
-
-    // 옆이면 측면 휘두르기 클립(PlayerToolCarry), 앞·뒤면 몸 클립을 쓴다.
-    // 앞·뒤 몸 프레임은 PlayerToolCarry가 빈손 그림으로 바꾸고 든 도구를 얹는다 (FIX-01)
-    private bool bodySwing;
+    private static readonly int SideSwingState = Animator.StringToHash("Base Layer.SideToolSwing");
 
     public event Action<Choppable> SwingStarted;
     public event Action<Choppable> Hit;
@@ -127,8 +124,6 @@ public class PlayerToolUse : MonoBehaviour
         IsSwinging = true;
         mover.enabled = false;
         directionalAnimation.Face(target.transform.position - transform.position);
-        bodySwing = !directionalAnimation.IsFacingSide;
-        toolCarry.BeginSwing(!bodySwing);
         SwingStarted?.Invoke(target);
 
         // 들어 올림 → 내려침(끝 = 타격) → 들던 자세로 복귀.
@@ -156,25 +151,16 @@ public class PlayerToolUse : MonoBehaviour
         ShowPose(clipTo, to);
     }
 
+    // 컷아웃 리그의 휘두르기 클립(앞·뒤·옆)에서 진행도에 맞는 자세를 고른다. 도구는 손 뼈대에 붙어 함께 돈다 (CHAR-02).
+    // angle은 예전 그림 방식에서 도구를 따로 돌리던 값이라 지금은 쓰지 않는다(각도는 클립 키에 들어 있다)
     private void ShowPose(float clipTime, float angle)
     {
-        if (bodySwing)
-        {
-            // 몸 프레임만 고르면 도구 자세 목록(ToolCarryPoses)이 빈손 그림과 든 도구의 손잡이·각도를 맞춘다
-            directionalAnimation.HoldOverride(FrontSwingState, BackSwingState, FrontSwingState, clipTime);
-            return;
-        }
-        toolCarry.SetSwingPose(clipTime, angle);
+        directionalAnimation.HoldOverride(FrontSwingState, BackSwingState, SideSwingState, clipTime);
     }
 
     private void Finish()
     {
-        toolCarry.EndSwing();
-        if (bodySwing)
-        {
-            directionalAnimation.EndOverride();
-            bodySwing = false;
-        }
+        directionalAnimation.EndOverride();
         mover.enabled = true;
         IsSwinging = false;
         SwingEnded?.Invoke();

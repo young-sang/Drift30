@@ -1,11 +1,11 @@
-using System.Collections.Generic;
 using UnityEngine;
 
+// 손 칸의 도구를 컷아웃 리그의 손 뼈대에 얹어 보여 준다 (CHAR-02).
+// 도구 그림 칸은 방향(앞·옆·뒤)마다 손 뼈대의 자식으로 리그에 들어 있어 팔이 움직이면 함께 움직인다.
+// 예전의 자세별 도구 위치표(ToolCarryPoses)는 쓰지 않는다. 이 스크립트는 그림만 바꿔 끼운다
 [DisallowMultipleComponent]
 public sealed class PlayerToolCarry : MonoBehaviour
 {
-    private static readonly int SideSwingState = Animator.StringToHash("Base Layer.SideToolSwing");
-
     public enum Tool
     {
         EmptyHand,
@@ -15,63 +15,20 @@ public sealed class PlayerToolCarry : MonoBehaviour
         Torch
     }
 
-    [Tooltip("손 칸이 든 도구를 정한다 (INV-02). 인스펙터로 바꾸던 테스트 칸은 없앴다")]
+    [Tooltip("손 칸이 든 도구를 정한다 (INV-02)")]
     [SerializeField] private PlayerEquipment equipment;
-    [SerializeField] private ToolCarryPoses poses;
-    [SerializeField] private ToolCarryPoses swingPoses;
-    [SerializeField] private Animator swingAnimator;
-    [SerializeField] private SpriteRenderer animatedBody;
-    [SerializeField] private SpriteRenderer carryBody;
-    [SerializeField] private SpriteRenderer toolRenderer;
+
+    [Tooltip("리그의 손 뼈대 아래 도구 그림 칸 (앞·옆·뒤). 켜진 방향의 것만 보인다")]
+    [SerializeField] private SpriteRenderer[] toolRenderers = new SpriteRenderer[0];
+
     [SerializeField] private Sprite stoneAxe;
     [SerializeField] private Sprite pickaxe;
 
-    [Tooltip("손에 든 횃불 그림 (LIT-01). 도끼와 같은 손잡이 기준점·자세 데이터로 얹는다")]
+    [Tooltip("손에 든 횃불 그림 (LIT-01)")]
     [SerializeField] private Sprite torch;
-
-    private readonly Dictionary<Sprite, ToolCarryPoses.Frame> frames = new();
-    private bool useSideSwing;
-    private float swingProgress;
-    private float swingAngle;
 
     // 휘두르기(ACT-01)가 읽는 지금 든 도구. 손 칸(INV-02)을 따른다
     public Tool EquippedTool => equipment != null ? equipment.HandTool : Tool.EmptyHand;
-
-    public void BeginSwing(bool facingSide)
-    {
-        useSideSwing = facingSide && swingAnimator != null && swingPoses != null;
-    }
-
-    public void SetSwingPose(float progress, float angle)
-    {
-        swingProgress = progress;
-        swingAngle = angle;
-    }
-
-    public void EndSwing()
-    {
-        useSideSwing = false;
-        SetSwingPose(0f, 0f);
-    }
-
-    private void Awake()
-    {
-        if (swingAnimator != null)
-        {
-            swingAnimator.speed = 0f;
-        }
-        foreach (ToolCarryPoses.Frame frame in poses.Frames)
-        {
-            frames.Add(frame.Source, frame);
-        }
-        if (swingPoses != null)
-        {
-            foreach (ToolCarryPoses.Frame frame in swingPoses.Frames)
-            {
-                frames.Add(frame.Source, frame);
-            }
-        }
-    }
 
     private void LateUpdate()
     {
@@ -82,47 +39,24 @@ public sealed class PlayerToolCarry : MonoBehaviour
             Tool.Torch => torch,
             _ => null
         };
-
-        // 타격 시간은 도구 사용 로직이 정하고, 클립은 그 시간에 해당하는 자세를 표시한다.
-        Sprite source = animatedBody.sprite;
-        if (tool != null && useSideSwing)
-        {
-            swingAnimator.Play(SideSwingState, 0, swingProgress);
-            swingAnimator.Update(0f);
-            source = carryBody.sprite;
-        }
-        if (tool == null || source == null ||
-            !frames.TryGetValue(source, out ToolCarryPoses.Frame frame))
-        {
-            ShowEmptyHand();
-            return;
-        }
-
-        bool mirrored = animatedBody.flipX;
-        float side = mirrored ? -1f : 1f;
-        carryBody.sprite = frame.Pose;
-        carryBody.flipX = mirrored;
-        toolRenderer.sprite = tool;
-        toolRenderer.flipX = frame.FlipTool ^ mirrored;
-        toolRenderer.sortingOrder = carryBody.sortingOrder + (frame.ToolInFront ? 1 : -1);
-        toolRenderer.transform.SetLocalPositionAndRotation(
-            new Vector3(frame.Grip.x * side, frame.Grip.y, 0f),
-            Quaternion.Euler(0f, 0f, (frame.Angle + (useSideSwing ? 0f : swingAngle)) * side));
-
-        animatedBody.forceRenderingOff = true;
-        carryBody.enabled = true;
-        toolRenderer.enabled = true;
+        Show(tool);
     }
 
     private void OnDisable()
     {
-        ShowEmptyHand();
+        Show(null);
     }
 
-    private void ShowEmptyHand()
+    private void Show(Sprite tool)
     {
-        animatedBody.forceRenderingOff = false;
-        carryBody.enabled = false;
-        toolRenderer.enabled = false;
+        foreach (SpriteRenderer slot in toolRenderers)
+        {
+            if (slot == null)
+            {
+                continue;
+            }
+            slot.sprite = tool;
+            slot.enabled = tool != null;
+        }
     }
 }
