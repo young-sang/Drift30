@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   id: bandage
   displayName: "\uBD95\uB300"
-  worldSprite: {fileID: 21300000, guid: f1551a73e4f545c3800e78867216e907, type: 3}
+  worldSprite: {fileID: 21300000, guid: e0aabe8e7ed04e246bfea4bcfbd76866, type: 3}
   worldWidth: 0.45
   icon: {fileID: 0}
   maxStack: 10
