@@ -17,14 +17,17 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 718d878c59523e241855307d764eeda0, type: 2}
   - {fileID: 11400000, guid: e9860ba1fa7f7d14eb14d82516240b6b, type: 2}
   - {fileID: 11400000, guid: 92f4f0d4500c3f94b94d8330581f7b98, type: 2}
+  - {fileID: 11400000, guid: 1dde7dbba3295b947ad49cfc9b20d13a, type: 2}
   - {fileID: 11400000, guid: e9e7b8324a53f004ab4cd52b6e9f96f7, type: 2}
   - {fileID: 11400000, guid: b745a237a614c4d4e9a3be6feca29de0, type: 2}
+  - {fileID: 11400000, guid: 344f7b1a54c34f84b989da2c8799206a, type: 2}
   - {fileID: 11400000, guid: cafc464afb77e194d8cc130bfd508a46, type: 2}
   - {fileID: 11400000, guid: 8b20a10981def414a9194747b38320ce, type: 2}
   - {fileID: 11400000, guid: d7147e65225bd614cac15a60411e7378, type: 2}
   - {fileID: 11400000, guid: 306e54f01c95c294b9c1326263471862, type: 2}
   - {fileID: 11400000, guid: 049bcfa47a1b58d499a0b3817dcb20cf, type: 2}
   - {fileID: 11400000, guid: 688b4f34815749d09cc7b303229b0601, type: 2}
+  - {fileID: 11400000, guid: b38dca66a1f183d46bbc3664b94ff29d, type: 2}
   - {fileID: 11400000, guid: 2f82f02bc71b47043b5156ae0e470311, type: 2}
   - {fileID: 11400000, guid: 2ea92187e7bae6a4fa2be912800d7052, type: 2}
   - {fileID: 11400000, guid: 4d51afad5ae8a4349b8fc54f6d23af95, type: 2}
@@ -38,6 +41,8 @@ MonoBehaviour:
     Prefab: {fileID: 6218735963229115854, guid: 90309dab5bfcebf4cbd0ea92c1391974, type: 3}
   - Id: CoastalTree
     Prefab: {fileID: 3289369542398814948, guid: cd954824df79f5440a73cccfa524ddf8, type: 3}
+  - Id: Loom
+    Prefab: {fileID: 6985627044561573849, guid: 5f51225150a1a5c469812a0d359e773e, type: 3}
   - Id: Sapling
     Prefab: {fileID: 6487878870437499169, guid: 109f8d4234c2b5541b322facaed9a18c, type: 3}
   - Id: Shelter

@@ -54,6 +54,9 @@ public class PlayerPlacer : MonoBehaviour
     // 방금 커서에서 펼친 것의 닳은 값 (NOM-01 은신처의 잔 횟수). Placed를 받는 쪽이 읽는다
     public float LastPlacedUsed { get; private set; }
 
+    // 방금 놓은 것의 아이템 (커서에서 펼친 것이면 그 아이템, 제작법으로 놓았으면 결과). 처음 놓음 혼잣말(NOM-03)이 읽는다
+    public ItemData LastPlacedItem { get; private set; }
+
     // 지금의 우클릭을 다른 곳(인벤토리·전용 칸)이 쓰면 안 되는지. 놓는 중이거나, 놓기를 취소한 그 우클릭일 때
     public bool BlocksRightClick => IsPlacing || swallowRightClick;
 
@@ -300,6 +303,7 @@ public class PlayerPlacer : MonoBehaviour
         placed.name = prefab.name;
         Cancel();
         LastPlacedUsed = used;
+        LastPlacedItem = seed != null ? seed : placingRecipe.Result;
         Placed?.Invoke(placed);
         // 씨앗이 커서에 남았으면 이어서 심을 수 있게 다시 미리보기
         if (seed != null && held.HasItem && held.Item == seed)

@@ -25,8 +25,14 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 674b749bf535a78409f37ca672b87353, type: 2}
   - {fileID: 11400000, guid: d943f683ee7f971459208319fa305788, type: 2}
   - {fileID: 11400000, guid: dc5ee3583e3a4c3eb12ae9ca989e1a72, type: 2}
+  - {fileID: 11400000, guid: ed5526bd34b2359438ed9dac0f70e00f, type: 2}
+  - {fileID: 11400000, guid: f571fcead75232a4d8588934d106b046, type: 2}
   workbenchReach: 2
   workbenchTitle: "\uC81C\uC791\uB300"
+  loomRecipes:
+  - {fileID: 11400000, guid: 6adf4f1a42726494886ee01812e18880, type: 2}
+  loomReach: 2
+  loomTitle: "\uBCA0\uD2C0"
   workbenchPrompt: E
   panelWidth: 320
   rowHeight: 72

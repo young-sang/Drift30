@@ -17,6 +17,15 @@ public class CraftingConfig : ScriptableObject
 
     [SerializeField] private string workbenchTitle = "제작대";
 
+    [Header("베틀 (NOM-03)")]
+    [Tooltip("베틀 창에 보일 제작법, 위에서부터 이 순서. 베틀 창에서만 만든다 (천)")]
+    [SerializeField] private RecipeData[] loomRecipes = new RecipeData[0];
+
+    [Tooltip("베틀 창을 열 수 있는 거리 (칸). NOM-03: 2 (제작대와 같음)")]
+    [SerializeField] private float loomReach = 2f;
+
+    [SerializeField] private string loomTitle = "베틀";
+
     [Tooltip("가까운 제작대 위에 뜨는 안내")]
     [SerializeField] private string workbenchPrompt = "E";
 
@@ -47,6 +56,28 @@ public class CraftingConfig : ScriptableObject
     public RecipeData[] HandRecipes => handRecipes;
     public RecipeData[] WorkbenchRecipes => workbenchRecipes;
     public float WorkbenchReach => workbenchReach;
+    public RecipeData[] LoomRecipes => loomRecipes;
+
+    // 시설 종류별 제작법 목록·거리·창 제목. 제작대 창과 베틀 창이 같은 코드를 쓰게 한곳에서 고른다 (NOM-03)
+    public RecipeData[] RecipesFor(CraftingPanelUI.RecipeSource source)
+    {
+        switch (source)
+        {
+            case CraftingPanelUI.RecipeSource.Workbench: return workbenchRecipes;
+            case CraftingPanelUI.RecipeSource.Loom: return loomRecipes;
+            default: return handRecipes;
+        }
+    }
+
+    public float ReachFor(CraftingPanelUI.RecipeSource source)
+    {
+        return source == CraftingPanelUI.RecipeSource.Loom ? loomReach : workbenchReach;
+    }
+
+    public string TitleFor(CraftingPanelUI.RecipeSource source)
+    {
+        return source == CraftingPanelUI.RecipeSource.Loom ? loomTitle : workbenchTitle;
+    }
     public string WorkbenchTitle => workbenchTitle;
     public string WorkbenchPrompt => workbenchPrompt;
     public float PanelWidth => panelWidth;
@@ -65,5 +96,6 @@ public class CraftingConfig : ScriptableObject
         rowSpacing = Mathf.Max(0f, rowSpacing);
         expandSeconds = Mathf.Max(0f, expandSeconds);
         workbenchReach = Mathf.Max(0.5f, workbenchReach);
+        loomReach = Mathf.Max(0.5f, loomReach);
     }
 }

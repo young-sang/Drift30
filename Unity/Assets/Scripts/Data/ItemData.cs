@@ -51,6 +51,10 @@ public class ItemData : ScriptableObject
     [Tooltip("이번 판에서 처음 만들 때 \"완성!\" 대답 뒤에 하는 혼잣말 (NOM-02 실). 비우면 말하지 않는다")]
     [SerializeField] private string firstCraftLine;
 
+    [Tooltip("이번 판에서 처음 땅에 놓을 때 하는 혼잣말 (NOM-03 베틀). 비우면 말하지 않는다")]
+    [SerializeField] private string firstPlaceLine;
+
+    public string FirstPlaceLine => firstPlaceLine;
     public string FirstFindLine => firstFindLine;
     public string FirstCraftLine => firstCraftLine;
     public float BurnSeconds => burnSeconds;

@@ -14,11 +14,13 @@ public class CraftingPanelUI : MonoBehaviour
     {
         Hand,
         Workbench,
+        // 베틀 창 (NOM-03). 씬에 저장된 숫자가 바뀌지 않게 맨 끝에 더한다
+        Loom,
     }
 
     [SerializeField] private CraftingConfig config;
 
-    [Tooltip("어느 제작법 목록을 보일지. 왼쪽 목록 = Hand, 제작대 창 = Workbench")]
+    [Tooltip("어느 제작법 목록을 보일지. 왼쪽 목록 = Hand, 제작대 창 = Workbench, 베틀 창 = Loom")]
     [SerializeField] private RecipeSource source = RecipeSource.Hand;
 
     [Tooltip("켜면 마우스를 올리지 않아도 모든 줄이 펼쳐져 있고, 칸 위치는 바꾸지 않는다 (제작대 창 안)")]
@@ -152,7 +154,7 @@ public class CraftingPanelUI : MonoBehaviour
 
     public static RecipeData[] Recipes(CraftingConfig config, RecipeSource source)
     {
-        return source == RecipeSource.Workbench ? config.WorkbenchRecipes : config.HandRecipes;
+        return config.RecipesFor(source);
     }
 
     private RowView BuildRow(RecipeData recipe, int index)

@@ -70,6 +70,7 @@ public class FloatingMessageUI : MonoBehaviour
         {
             firstFind.FirstFound += ShowFirstFound;
             firstFind.FirstCrafted += ShowFirstCrafted;
+            firstFind.FirstPlaced += ShowFirstPlaced;
         }
         if (crafter != null)
         {
@@ -121,6 +122,7 @@ public class FloatingMessageUI : MonoBehaviour
         {
             firstFind.FirstFound -= ShowFirstFound;
             firstFind.FirstCrafted -= ShowFirstCrafted;
+            firstFind.FirstPlaced -= ShowFirstPlaced;
         }
         if (crafter != null)
         {
@@ -179,6 +181,12 @@ public class FloatingMessageUI : MonoBehaviour
     private void ShowFirstCrafted(ItemData item)
     {
         Say(item.FirstCraftLine, false);
+    }
+
+    // 처음 놓은 시설의 혼잣말(NOM-03 베틀). 놓기 실패 등 대답과 겹치지 않게 차례를 기다린다
+    private void ShowFirstPlaced(ItemData item)
+    {
+        Say(item.FirstPlaceLine, false);
     }
 
     private void ShowCrafted(RecipeData recipe)
