@@ -1,0 +1,13 @@
+# NOM-04 tasks
+
+- [x] T001 에셋: Item_ClothTent, Recipe_ClothTent, CraftingConfig.workbenchRecipes 한 줄, ShelterData_ClothTent, Prefabs/ClothTent.prefab, SaveCatalog 자동 등록 확인
+- [x] T002 콘솔 에러 0건
+- [x] T003 측정(2026-12-14, 플레이 모드 상태 값, `Application.runInBackground = true`):
+  - 기준 1: 제작대 목록 6줄(맨 아래 Recipe_ClothTent). 천 5면 제작 불가, 6이면 제작 → 칸 0에 cloth_tent 1(닳은 값 0), 재료 0
+  - 기준 2: 칸 → 커서 → 놓기 미리보기 → 놓기 → ClothTent(data = ShelterData_ClothTent) 펼침, 혼잣말 "이건 오래 쓰겠어.". 새벽 [E] "거두기" → "텐트를 챙겼어."·인벤토리 1. 다시 펼쳐 밤 [E] "자기" → 잠(timeScale 20, SleepingData = 천 텐트) → 2일째 새벽 깸("잘 잤다."), 닳은 값 1, 펼친 막대 14/15(0.933)
+  - 기준 3: 닳은 값 14(막대 1/15)에서 자면 3일째 새벽 "잘 잤다." → "텐트가 해졌어.", 텐트 사라짐. 펼친 천 텐트(7)·접은 천 텐트(5)·펼친 임시 은신처(2) Capture → JSON → PendingSave로 씬 다시 불러오기 뒤 셋 다 그대로(`Temp/McpShots/NOM04_capture.json`)
+  - 회귀: 이어서 임시 은신처(닳은 2)에서 자면 4일째 새벽 "은신처가 무너졌어."(3밤), 천 텐트 7 그대로
+  - 캡처: `Temp/McpShots/NOM04_tent_1920x1080.png`·`NOM04_tent_1279x719.png`(카메라 렌더), `NOM04_tent_gameview_ui.png`(UI 포함 — [E] 거두기·막대 8/15·인벤토리 칸 막대)
+  - save.json은 `Temp/McpShots/save_backup_NOM04.json`으로 백업 후 되돌림. 콘솔 에러 0건
+- [ ] T004 그림 요청서 2장 + artloop 요청
+- [ ] T005 HANDOFF 갱신, 커밋

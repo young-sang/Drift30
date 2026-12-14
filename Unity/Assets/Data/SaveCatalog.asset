@@ -18,6 +18,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: e9860ba1fa7f7d14eb14d82516240b6b, type: 2}
   - {fileID: 11400000, guid: 92f4f0d4500c3f94b94d8330581f7b98, type: 2}
   - {fileID: 11400000, guid: 1dde7dbba3295b947ad49cfc9b20d13a, type: 2}
+  - {fileID: 11400000, guid: ad0b488c65e6c4244a08bbaf92e17bd0, type: 2}
   - {fileID: 11400000, guid: e9e7b8324a53f004ab4cd52b6e9f96f7, type: 2}
   - {fileID: 11400000, guid: b745a237a614c4d4e9a3be6feca29de0, type: 2}
   - {fileID: 11400000, guid: 344f7b1a54c34f84b989da2c8799206a, type: 2}
@@ -39,6 +40,8 @@ MonoBehaviour:
   prefabs:
   - Id: Campfire
     Prefab: {fileID: 6218735963229115854, guid: 90309dab5bfcebf4cbd0ea92c1391974, type: 3}
+  - Id: ClothTent
+    Prefab: {fileID: 6985627044561573849, guid: 0fe69091f19a1334b864b783e8e0d6af, type: 3}
   - Id: CoastalTree
     Prefab: {fileID: 3289369542398814948, guid: cd954824df79f5440a73cccfa524ddf8, type: 3}
   - Id: Loom

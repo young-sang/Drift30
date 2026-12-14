@@ -27,6 +27,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: dc5ee3583e3a4c3eb12ae9ca989e1a72, type: 2}
   - {fileID: 11400000, guid: ed5526bd34b2359438ed9dac0f70e00f, type: 2}
   - {fileID: 11400000, guid: f571fcead75232a4d8588934d106b046, type: 2}
+  - {fileID: 11400000, guid: de246bf2c015fad4d815a52a37a38c13, type: 2}
   workbenchReach: 2
   workbenchTitle: "\uC81C\uC791\uB300"
   loomRecipes:
