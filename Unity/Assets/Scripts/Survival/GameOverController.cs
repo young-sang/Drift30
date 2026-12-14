@@ -17,6 +17,9 @@ public class GameOverController : MonoBehaviour
 
     public bool IsOver { get; private set; }
 
+    // 쓰러진 원인 (UX-04). 게임 오버 화면이 읽는다
+    public SurvivalStats.DamageCause Cause => stats.LastDamageCause;
+
     private void OnEnable()
     {
         stats.Died += HandleDied;

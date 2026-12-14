@@ -57,6 +57,10 @@ public class SurvivalConfig : ScriptableObject
     [SerializeField] private string survivedFormat = "{0}분 {1}초 버팀";
     [SerializeField] private string restartText = "다시 하기";
 
+    [Header("쓰러진 이유 (UX-04, 도움말 없이 이유만)")]
+    [SerializeField] private string fellHungerText = "배고픔에 쓰러졌다.";
+    [SerializeField] private string fellColdText = "추위에 쓰러졌다.";
+
     public float MaxValue => maxValue;
     public float HungerDecay => hungerDecay * hungerMultiplier;
     public float StarveDamage => starveDamage * damageMultiplier;
@@ -77,6 +81,20 @@ public class SurvivalConfig : ScriptableObject
     public string GameOverTitle => gameOverTitle;
     public string SurvivedFormat => survivedFormat;
     public string RestartText => restartText;
+
+    // 원인을 모르면(None) 빈 줄
+    public string CauseText(SurvivalStats.DamageCause cause)
+    {
+        switch (cause)
+        {
+            case SurvivalStats.DamageCause.Hunger:
+                return fellHungerText;
+            case SurvivalStats.DamageCause.Cold:
+                return fellColdText;
+            default:
+                return string.Empty;
+        }
+    }
 
     private void OnValidate()
     {

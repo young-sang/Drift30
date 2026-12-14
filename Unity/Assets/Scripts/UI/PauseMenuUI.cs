@@ -14,6 +14,9 @@ public class PauseMenuUI : MonoBehaviour
     [Tooltip("제작대 창이 열려 있으면 Esc는 멈춤 메뉴 대신 창만 닫는다 (CRF-04 Q3)")]
     [SerializeField] private WorkbenchUser workbenchUser;
     [SerializeField] private RectTransform root;
+
+    [Tooltip("[조작법]이 띄울 카드 (UX-04). 카드가 열려 있으면 Esc는 카드만 닫는다")]
+    [SerializeField] private GuideCardUI guideCard;
     [SerializeField] private Font font;
 
     [Tooltip("메뉴가 열린 동안 끌 조작 (이동·휘두르기·줍기·놓기·빨리 감기)")]
@@ -28,9 +31,11 @@ public class PauseMenuUI : MonoBehaviour
     private void Awake()
     {
         panel = MenuWidgets.Panel("PauseMenu", root, MenuWidgets.DimColor);
-        MenuWidgets.Button("Resume", panel, font, new Vector2(0f, 80f), config.ResumeText, Close);
-        MenuWidgets.Button("Save", panel, font, new Vector2(0f, 0f), config.SaveText, () => saveManager.Save());
-        MenuWidgets.Button("ToTitle", panel, font, new Vector2(0f, -80f), config.ToTitleText, () => confirm.gameObject.SetActive(true));
+        MenuWidgets.Button("Resume", panel, font, new Vector2(0f, 120f), config.ResumeText, Close);
+        MenuWidgets.Button("Save", panel, font, new Vector2(0f, 40f), config.SaveText, () => saveManager.Save());
+        // 메뉴가 이미 시간을 멈췄으므로 카드는 시간을 건드리지 않는다. 닫으면 이 메뉴가 그대로 보인다
+        MenuWidgets.Button("Guide", panel, font, new Vector2(0f, -40f), config.GuideButtonText, () => guideCard.Show(false));
+        MenuWidgets.Button("ToTitle", panel, font, new Vector2(0f, -120f), config.ToTitleText, () => confirm.gameObject.SetActive(true));
 
         confirm = MenuWidgets.Panel("Confirm", panel, MenuWidgets.DimColor);
         MenuWidgets.Label("Message", confirm, font, 34, new Vector2(0f, 60f), new Vector2(900f, 60f), config.ConfirmToTitle);
@@ -47,7 +52,11 @@ public class PauseMenuUI : MonoBehaviour
         {
             return;
         }
-        if (IsOpen)
+        if (guideCard != null && guideCard.IsOpen)
+        {
+            guideCard.Close();
+        }
+        else if (IsOpen)
         {
             if (confirm.gameObject.activeSelf)
             {

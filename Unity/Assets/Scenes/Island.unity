@@ -2241,6 +2241,7 @@ GameObject:
   m_Component:
   - component: {fileID: 616086629}
   - component: {fileID: 616086630}
+  - component: {fileID: 616086631}
   m_Layer: 0
   m_Name: Pause
   m_TagString: Untagged
@@ -2283,6 +2284,29 @@ MonoBehaviour:
   saveManager: {fileID: 180521061}
   gameOver: {fileID: 180521055}
   workbenchUser: {fileID: 702315559}
+  root: {fileID: 616086629}
+  guideCard: {fileID: 616086631}
+  font: {fileID: 12800000, guid: c17daaa081679d24196451fd662cc83c, type: 3}
+  disableWhileOpen:
+  - {fileID: 702315546}
+  - {fileID: 702315549}
+  - {fileID: 702315550}
+  - {fileID: 702315554}
+  - {fileID: 180521056}
+  - {fileID: 702315559}
+--- !u!114 &616086631
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 616086628}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f7067ee5da3dea14f9f7cc73d4ebbfc0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GuideCardUI
+  config: {fileID: 11400000, guid: b6ff9a1944ea29b4ca7588303b034ce0, type: 2}
   root: {fileID: 616086629}
   font: {fileID: 12800000, guid: c17daaa081679d24196451fd662cc83c, type: 3}
   disableWhileOpen:
@@ -6884,7 +6908,6 @@ MonoBehaviour:
   backgroundColor: {r: 0.1, g: 0.08, b: 0.06, a: 0.92}
   padding: 20
   titleHeight: 48
-  offset: {x: 0, y: 310}
 --- !u!114 &1887618634
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7224,7 +7247,6 @@ MonoBehaviour:
   backgroundColor: {r: 0.1, g: 0.08, b: 0.06, a: 0.92}
   padding: 20
   titleHeight: 48
-  offset: {x: 0, y: 310}
 --- !u!1 &1976562834
 GameObject:
   m_ObjectHideFlags: 0

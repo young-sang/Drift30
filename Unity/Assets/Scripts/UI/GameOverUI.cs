@@ -51,9 +51,9 @@ public class GameOverUI : MonoBehaviour
     {
         if (timeManager != null)
         {
-            // "N일째에 쓰러졌다" 한 줄로 보여 준다
+            // "N일째에 쓰러졌다" 아래에 쓰러진 이유 한 줄 (UX-04)
             titleLabel.text = string.Format(timeManager.Config.FellFormat, timeManager.Day);
-            survivedLabel.text = string.Empty;
+            survivedLabel.text = config.CauseText(controller.Cause);
         }
         else
         {

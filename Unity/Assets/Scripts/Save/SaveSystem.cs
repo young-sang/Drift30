@@ -49,4 +49,7 @@ public static class GameSession
 {
     // 이어할 저장. null이면 새 섬
     public static SaveData PendingSave;
+
+    // 제목 화면 [새로 시작]으로 들어왔는지. 켜져 있으면 섬에서 조작법 카드를 한 번 띄우고 끈다 (UX-04)
+    public static bool ShowGuide;
 }
