@@ -10,5 +10,5 @@
   - 기준 4: 섬유 3·실 3·뜯은 섬유풀(남은 82.3초) Capture → JSON → PendingSave로 씬 다시 불러오기 → 섬유 3·실 3·섬유풀 6곳·뜯은 것 남은 77.6초(불러오는 동안 흐른 시간)·처음 얻은 목록에 `plant_fiber`·`thread`
   - 캡처: `Unity/Temp/McpShots/NOM02_fibergrass_1920-1.png`(1920×1080), `NOM02_fibergrass_1279x719.png`(홀수 창)
   - save.json은 `Unity/Temp/McpShots/save_backup_NOM02.json`으로 백업 후 되돌림(측정 중 파일이 사라져 있었음 — 30배속 중 쓰러져 지워진 것으로 보임)
-- [x] T005 그림 요청서 `Drift30_FiberGrassCut.md`·`Drift30_ItemPlantFiber.md`·`Drift30_ItemThread.md` + artloop → 후보 `FiberGrassCut_v2`·`ItemPlantFiber_v2`·`ItemThread_v4`(`docs/images/inbox/`), 시트 `Unity/Temp/McpShots/NOM02_art_v1_sheet.png` — **사용자 확인 대기**(확인 전까지 임시 그림). 같은 이름의 다른 v(캐릭터 그림)는 같은 시각 다른 곳에서 생성된 그림이 섞여 회수된 것으로 쓰지 않음
+- [x] T005 그림 요청서 `Drift30_FiberGrassCut.md`·`Drift30_ItemPlantFiber.md`·`Drift30_ItemThread.md` + artloop → 후보 `FiberGrassCut_v2`·`ItemPlantFiber_v2`·`ItemThread_v4`(`docs/images/inbox/`), 시트 `Unity/Temp/McpShots/NOM02_art_v1_sheet.png` → 사용자 승인(2026-12-14) → `Art/Sprites/Drift30_FiberGrassCut.png`(0.45칸, `Node_FiberGrass` 밑동)·`Drift30_ItemPlantFiber.png`·`Drift30_ItemThread.png`(아이템 `worldSprite`)로 교체. 게임 안 캡처 `Unity/Temp/McpShots/NOM02_art_ingame.png`(인벤토리 섬유·실·마른 풀·밧줄 구분, 제작 목록 실 아이콘)·`NOM02_art_ingame_1920.png`(밑동·섬유풀)·`NOM02_art_ingame_1279x719.png`. 같은 이름의 다른 v(캐릭터 그림)는 같은 시각 다른 곳에서 생성된 그림이 섞여 회수된 것으로 쓰지 않음
 - [x] T006 HANDOFF 갱신, 커밋

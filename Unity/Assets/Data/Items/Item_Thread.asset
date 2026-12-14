@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   id: thread
   displayName: "\uC2E4"
-  worldSprite: {fileID: 21300000, guid: f1551a73e4f545c3800e78867216e907, type: 3}
+  worldSprite: {fileID: 21300000, guid: 96f0c27b08997764886c31ee2361d11a, type: 3}
   worldWidth: 0.45
   icon: {fileID: 0}
   maxStack: 20
@@ -27,3 +27,4 @@ MonoBehaviour:
   useCount: 0
   firstFindLine: 
   firstCraftLine: "\uC774\uAC78\uB85C \uBB58 \uC9E4 \uC218 \uC788\uC744 \uD150\uB370\u2026"
+  firstPlaceLine: 
