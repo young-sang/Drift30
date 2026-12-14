@@ -23,6 +23,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 8b20a10981def414a9194747b38320ce, type: 2}
   - {fileID: 11400000, guid: d7147e65225bd614cac15a60411e7378, type: 2}
   - {fileID: 11400000, guid: 049bcfa47a1b58d499a0b3817dcb20cf, type: 2}
+  - {fileID: 11400000, guid: 688b4f34815749d09cc7b303229b0601, type: 2}
   - {fileID: 11400000, guid: 2f82f02bc71b47043b5156ae0e470311, type: 2}
   - {fileID: 11400000, guid: 2ea92187e7bae6a4fa2be912800d7052, type: 2}
   - {fileID: 11400000, guid: 4d51afad5ae8a4349b8fc54f6d23af95, type: 2}
@@ -37,5 +38,7 @@ MonoBehaviour:
     Prefab: {fileID: 3289369542398814948, guid: cd954824df79f5440a73cccfa524ddf8, type: 3}
   - Id: Sapling
     Prefab: {fileID: 6487878870437499169, guid: 109f8d4234c2b5541b322facaed9a18c, type: 3}
+  - Id: Shelter
+    Prefab: {fileID: 6985627044561573849, guid: 47c9c6fc233e433f8f2a19089d5600ee, type: 3}
   - Id: Workbench
     Prefab: {fileID: 6985627044561573849, guid: 164abef514d73984facd62af3683c2eb, type: 3}

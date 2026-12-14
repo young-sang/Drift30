@@ -43,6 +43,9 @@ public class FloatingMessageUI : MonoBehaviour
     [Tooltip("이동 날 흔들림 예고(JRN-01). 비우면 받지 않는다")]
     [SerializeField] private GroundShake groundShake;
 
+    [Tooltip("은신처 자기·거두기 혼잣말(NOM-01). 비우면 받지 않는다")]
+    [SerializeField] private ShelterUser shelterUser;
+
     [Tooltip("말을 띄울 기준(플레이어). 이 위치 위쪽에 띄운다")]
     [SerializeField] private Transform anchor;
 
@@ -103,6 +106,10 @@ public class FloatingMessageUI : MonoBehaviour
         {
             groundShake.Warned += Reply;
         }
+        if (shelterUser != null)
+        {
+            shelterUser.Said += Say;
+        }
         label.enabled = false;
     }
 
@@ -148,6 +155,10 @@ public class FloatingMessageUI : MonoBehaviour
         if (groundShake != null)
         {
             groundShake.Warned -= Reply;
+        }
+        if (shelterUser != null)
+        {
+            shelterUser.Said -= Say;
         }
     }
 

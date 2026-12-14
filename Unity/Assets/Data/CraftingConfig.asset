@@ -23,6 +23,7 @@ MonoBehaviour:
   workbenchRecipes:
   - {fileID: 11400000, guid: 674b749bf535a78409f37ca672b87353, type: 2}
   - {fileID: 11400000, guid: d943f683ee7f971459208319fa305788, type: 2}
+  - {fileID: 11400000, guid: dc5ee3583e3a4c3eb12ae9ca989e1a72, type: 2}
   workbenchReach: 2
   workbenchTitle: "\uC81C\uC791\uB300"
   workbenchPrompt: E

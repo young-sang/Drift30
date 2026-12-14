@@ -166,6 +166,11 @@ public class SaveManager : MonoBehaviour
         {
             save.Days = sapling.DaysPassed;
         }
+        Shelter shelter = tag.GetComponent<Shelter>();
+        if (shelter != null)
+        {
+            save.Used = shelter.Used;
+        }
         ResourceNode node = tag.GetComponent<ResourceNode>();
         if (node != null)
         {
@@ -274,6 +279,11 @@ public class SaveManager : MonoBehaviour
             if (node != null)
             {
                 node.RestoreState(save.Hits, save.Depleted);
+            }
+            Shelter shelter = placed.GetComponent<Shelter>();
+            if (shelter != null)
+            {
+                shelter.SetUsed(save.Used);
             }
         }
     }

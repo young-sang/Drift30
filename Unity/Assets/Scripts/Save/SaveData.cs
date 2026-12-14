@@ -76,4 +76,7 @@ public struct PlacedSave
     public int Days;
     public int Hits;
     public bool Depleted;
+
+    // 펼친 은신처: 잔 횟수 (NOM-01). 예전 저장에는 없어 0으로 읽힌다
+    public float Used;
 }

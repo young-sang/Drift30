@@ -40,12 +40,22 @@ public class ItemData : ScriptableObject
     [Tooltip("손에 들고 있으면 닳아 없어지는 시간 (초, LIT-01 횃불: 240). 0이면 닳지 않는다. 닳는 아이템은 한 칸에 1개")]
     [SerializeField] private float burnSeconds;
 
+    [Tooltip("쓸 수 있는 횟수 (NOM-01 임시 은신처: 3밤). 0이면 횟수로 닳지 않는다. 닳는 아이템은 한 칸에 1개")]
+    [SerializeField] private int useCount;
+
     [Tooltip("이번 판에서 줍기·뜯기로 처음 얻을 때 캐릭터가 하는 혼잣말 (UX-01). 비우면 말하지 않는다")]
     [SerializeField] private string firstFindLine;
 
     public string FirstFindLine => firstFindLine;
     public float BurnSeconds => burnSeconds;
     public bool Burns => burnSeconds > 0f;
+    public int UseCount => useCount;
+
+    // 닳는 아이템인지 (횃불은 시간, 은신처는 횟수). 칸의 Used가 닳은 양이다
+    public bool HasWear => Burns || useCount > 0;
+
+    // 다 닳는 양. 시간으로 닳으면 초, 아니면 횟수
+    public float WearMax => Burns ? burnSeconds : useCount;
     public string Id => id;
     public GameObject PlantPrefab => plantPrefab;
     public bool IsPlantable => plantPrefab != null;
@@ -67,8 +77,9 @@ public class ItemData : ScriptableObject
         maxStack = Mathf.Max(1, maxStack);
         burnSeconds = Mathf.Max(0f, burnSeconds);
         healthRestore = Mathf.Max(0f, healthRestore);
-        // 칸마다 닳은 시간을 하나만 기억하므로 닳는 아이템은 쌓지 않는다
-        if (burnSeconds > 0f)
+        useCount = Mathf.Max(0, useCount);
+        // 칸마다 닳은 값을 하나만 기억하므로 닳는 아이템은 쌓지 않는다
+        if (burnSeconds > 0f || useCount > 0)
         {
             maxStack = 1;
         }

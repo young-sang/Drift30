@@ -2404,6 +2404,7 @@ GameObject:
   - component: {fileID: 702315562}
   - component: {fileID: 702315563}
   - component: {fileID: 702315564}
+  - component: {fileID: 702315565}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -2650,6 +2651,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WorkbenchUser
   config: {fileID: 11400000, guid: 72a71d2ebdc30bc469176249a8673858, type: 2}
   stats: {fileID: 702315556}
+  shelterUser: {fileID: 702315565}
 --- !u!114 &702315560
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2723,6 +2725,26 @@ MonoBehaviour:
   winter: {fileID: 180521062}
   timeManager: {fileID: 180521058}
   stats: {fileID: 702315556}
+  sleeper: {fileID: 702315565}
+--- !u!114 &702315565
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 702315544}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b637ae417751403c8861f2b2c3f1f704, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ShelterUser
+  config: {fileID: 11400000, guid: 72a71d2ebdc30bc469176249a8673858, type: 2}
+  timeManager: {fileID: 180521058}
+  inventory: {fileID: 702315551}
+  stats: {fileID: 702315556}
+  mover: {fileID: 702315546}
+  placer: {fileID: 702315554}
+  gameSpeed: {fileID: 180521056}
 --- !u!1 &713648333
 GameObject:
   m_ObjectHideFlags: 0
@@ -3214,6 +3236,7 @@ MonoBehaviour:
   fueler: {fileID: 702315560}
   winter: {fileID: 180521062}
   groundShake: {fileID: 180521063}
+  shelterUser: {fileID: 702315565}
   anchor: {fileID: 702315545}
   label: {fileID: 917334501}
 --- !u!114 &917334500
@@ -3793,6 +3816,58 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CameraFacingSprite
   cameraConfig: {fileID: 11400000, guid: fde2d0cc95f721647b9005ccfc3c5a72, type: 2}
+--- !u!1 &1049698782
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1049698783}
+  - component: {fileID: 1049698784}
+  m_Layer: 0
+  m_Name: SleepOverlay
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1049698783
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1049698782}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1614497891}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 100, y: 100}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1049698784
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1049698782}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: de498196e2d444ba9126cf135f90e24a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SleepOverlayUI
+  sleeper: {fileID: 702315565}
+  font: {fileID: 12800000, guid: c17daaa081679d24196451fd662cc83c, type: 3}
+  fontSize: 44
+  textColor: {r: 0.86, g: 0.84, b: 0.78, a: 1}
 --- !u!1 &1127099696
 GameObject:
   m_ObjectHideFlags: 0
@@ -5146,6 +5221,57 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!1 &1448054761
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1448054762}
+  - component: {fileID: 1448054763}
+  m_Layer: 0
+  m_Name: ShelterWear
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1448054762
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1448054761}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1614497891}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1448054763
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1448054761}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2f13e7789aa046bfa6effa905c67dc0e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ShelterWearUI
+  worldCamera: {fileID: 550893129}
+  holderSize: {x: 120, y: 100}
+  sleeper: {fileID: 702315565}
 --- !u!1 &1449201116
 GameObject:
   m_ObjectHideFlags: 0
@@ -5875,6 +6001,7 @@ RectTransform:
   - {fileID: 2081053253}
   - {fileID: 93350699}
   - {fileID: 917334498}
+  - {fileID: 1448054762}
   - {fileID: 2089859067}
   - {fileID: 172126694}
   - {fileID: 1478693888}
@@ -5882,6 +6009,7 @@ RectTransform:
   - {fileID: 1240002787}
   - {fileID: 93216487}
   - {fileID: 713648334}
+  - {fileID: 1049698783}
   - {fileID: 436098816}
   - {fileID: 616086629}
   - {fileID: 1956776538}
@@ -7113,6 +7241,7 @@ MonoBehaviour:
   worldCamera: {fileID: 550893129}
   prompt: {fileID: 1007563447}
   label: {fileID: 255780}
+  actionGap: 8
 --- !u!1 &2093728050
 GameObject:
   m_ObjectHideFlags: 0

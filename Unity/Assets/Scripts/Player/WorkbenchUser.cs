@@ -5,10 +5,15 @@ using UnityEngine.InputSystem;
 // 제작대 곁에서 E로 제작대 창을 여닫는다 (세부 기획서 CRF-04).
 // 창이 열려 있어도 시간이 흐르고 움직일 수 있다. 열린 제작대에서 멀어지거나 쓰러지면 저절로 닫힌다.
 // Esc로 닫기는 Esc를 함께 쓰는 PauseMenuUI가 Close()를 불러 처리한다 (멈춤 메뉴보다 창 닫기가 먼저).
+// 펼친 은신처(NOM-01)도 같은 E를 쓴다. 둘 다 손 닿는 거리 안이면 더 가까운 쪽을 고르고, 은신처면 ShelterUser에 넘긴다.
+// 자는 동안에는 E를 받지 않는다.
 public class WorkbenchUser : MonoBehaviour
 {
     [SerializeField] private CraftingConfig config;
     [SerializeField] private SurvivalStats stats;
+
+    [Tooltip("펼친 은신처 자기·거두기 (NOM-01). 비우면 제작대만 본다")]
+    [SerializeField] private ShelterUser shelterUser;
 
     private Workbench nearest;
     private Workbench current;
@@ -16,6 +21,11 @@ public class WorkbenchUser : MonoBehaviour
     // 손 닿는 거리 안의 가장 가까운 제작대 ([E] 안내)
     public Workbench Nearest => nearest;
     public bool IsOpen => current != null;
+    public ShelterUser ShelterUser => shelterUser;
+
+    // E를 누르면 은신처를 쓸지 (제작대보다 은신처가 가깝거나 제작대가 없을 때)
+    public bool ShelterIsTarget => shelterUser != null && !shelterUser.IsSleeping && shelterUser.Nearest != null
+        && (nearest == null || shelterUser.NearestDistance < FlatDistance(nearest));
 
     public event Action<Workbench> NearestChanged;
     public event Action<bool> OpenChanged;
@@ -30,13 +40,18 @@ public class WorkbenchUser : MonoBehaviour
         }
 
         Keyboard keyboard = Keyboard.current;
-        if (keyboard == null || !keyboard.eKey.wasPressedThisFrame || stats.IsDead)
+        if (keyboard == null || !keyboard.eKey.wasPressedThisFrame || stats.IsDead
+            || (shelterUser != null && shelterUser.IsSleeping))
         {
             return;
         }
         if (current != null)
         {
             Close();
+        }
+        else if (ShelterIsTarget)
+        {
+            shelterUser.Use(shelterUser.Nearest);
         }
         else if (nearest != null)
         {
