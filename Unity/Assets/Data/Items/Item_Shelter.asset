@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: Item_Shelter
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   id: shelter
-  displayName: "임시 은신처"
-  worldSprite: {fileID: 21300000, guid: f1551a73e4f545c3800e78867216e907, type: 3}
+  displayName: "\uC784\uC2DC \uC740\uC2E0\uCC98"
+  worldSprite: {fileID: 21300000, guid: bf3d76e54a12f4a4cab5a5cafbca803a, type: 3}
   worldWidth: 0.45
   icon: {fileID: 0}
   maxStack: 1

@@ -73,3 +73,7 @@ MonoBehaviour:
     WidthInCells: 1.1924
     KeepPivot: 1
     Pivot: {x: 0.5, y: 0.1}
+  - Texture: {fileID: 2800000, guid: c3de30afbfbad164ca01f1e6b5a7a684, type: 3}
+    WidthInCells: 1.3
+    KeepPivot: 0
+    Pivot: {x: 0.5, y: 0}

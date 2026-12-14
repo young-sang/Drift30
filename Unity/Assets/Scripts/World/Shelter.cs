@@ -12,10 +12,10 @@ public class Shelter : MonoBehaviour
     [SerializeField] private ShelterData data;
 
     [Tooltip("[E] 안내가 뜨는 높이 (발밑 기준, 유닛). 그림 꼭대기 조금 위")]
-    [SerializeField] private float promptHeight = 1.3f;
+    [SerializeField] private float promptHeight = 1.62f;
 
     [Tooltip("남은 횟수 막대가 뜨는 높이 (발밑 기준, 유닛). [E] 안내보다 조금 아래")]
-    [SerializeField] private float barHeight = 1.18f;
+    [SerializeField] private float barHeight = 1.38f;
 
     public ShelterData Data => data;
 

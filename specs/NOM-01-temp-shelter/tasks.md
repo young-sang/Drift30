@@ -15,5 +15,5 @@
   - 기준 5: 닳은 값 2에서 자면 9일째 새벽 "잘 잤다."(바로) → "은신처가 무너졌어."(이어서), 은신처 사라짐. 펼친 것(닳은 2)·접은 것(닳은 1) Capture → JSON → PendingSave로 씬 다시 불러오기 뒤 둘 다 그대로
   - 캡처: `Temp/McpShots/NOM01_shelter_1920.png`(1920×1080, [E] 거두기·인벤토리 막대 2/3·펼친 막대 1/3), `NOM01_shelter_1279x719.png`(홀수 창), `NOM01_sleep_1920.png`(카메라 렌더라 덮개 UI 없음 — 덮개는 상태 값으로 확인). 펼친 막대가 제작대 임시 그림 윗면에 겹쳐 얇아 보여 칸 120×100·높이 1.18로 키움
   - save.json은 `Temp/McpShots/save_backup_NOM01.json`으로 백업 후 되돌림. 콘솔 에러 0건
-- [x] T008 그림 요청서 `docs/art/requests/Drift30_TempShelter.md`·`Drift30_ItemTempShelter.md` + artloop 요청 → v1 두 장(`docs/images/inbox/`), 격자 시트 `Unity/Temp/McpShots/NOM01_art_v1_sheet.png` — **사용자 확인 대기**(확인 전까지 임시 그림)
+- [x] T008 그림 요청서 `docs/art/requests/Drift30_TempShelter.md`·`Drift30_ItemTempShelter.md` + artloop 요청 → v1 두 장(`docs/images/inbox/`), 격자 시트 `Unity/Temp/McpShots/NOM01_art_v1_sheet.png` → v1 사용자 승인(2026-12-14) → `Art/Sprites/Drift30_TempShelter.png`(크기 표 1.3칸, 기준점 자동 = 밑동 가운데)·`Drift30_ItemTempShelter.png`(자동 1칸, `Item_Shelter` 땅 그림 = 아이콘). `Shelter.prefab` Visual 교체, [E] 높이 1.3 → 1.62·막대 1.18 → 1.38(지붕 위로). 캡처 `Temp/McpShots/NOM01_art_v1_ingame2_1920.png`·`NOM01_art_v1_ingame_1279x719.png`, 콘솔 0건
 - [x] T009 HANDOFF 갱신, 커밋
