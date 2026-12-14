@@ -343,7 +343,7 @@ claude.ai 대화(2026-10-27 ~ 11-02)에서 정리한 내용을 Claude Code 세�
 
 ## 다음 할 일 (순서대로)
 
-- NOM-03 베틀·천·말뚝: 그림 후보(`docs/images/inbox/Drift30_Loom_v*`·`ItemLoom`·`ItemCloth`·`ItemStake`) 격자 시트 사용자 확인 → 승인되면 `Art/Sprites/`로 옮겨 교체(놓인 베틀 1.2칸, 크기 표 규칙) → 제작대 창이 플레이어를 가리는 문제 결정(창을 옆으로/줄 압축 등) → 플레이 테스트 → retro → 병합. 다음 단계 NOM-04 천 텐트(판자 4 + 천 6 + 밧줄 3 + 말뚝 4).
+- NOM-03 베틀·천·말뚝: 그림 후보(`docs/images/inbox/Drift30_Loom_v1`·`ItemLoom_v1`·`ItemCloth_v3`·`ItemStake_v1`, 시트 `Unity/Temp/McpShots/NOM03_art_v1_sheet.png`) 사용자 확인 — `ItemCloth_v1·v2`는 섞여 들어온 남의 그림 → 승인되면 `Art/Sprites/`로 옮겨 교체(놓인 베틀 1.2칸, 크기 표 규칙) → 제작대 창이 플레이어를 가리는 문제 결정(창을 옆으로/줄 압축 등) → 플레이 테스트 → retro → 병합. 다음 단계 NOM-04 천 텐트(판자 4 + 천 6 + 밧줄 3 + 말뚝 4).
 - NOM-02 식물 섬유·실: 그림 후보(밑동 v2·섬유 v2·실 v4) 사용자 확인 → 승인되면 `Art/Sprites/`로 옮겨 교체 → 플레이 테스트(섬유풀 찾기 → 뜯기 → 실 꼬기 → 저장·이어하기) → retro → 병합.
 - NOM-01 임시 은신처: 플레이 테스트(제작 → 펼치기 → 밤에 자기 → 낮에 거두기 → 3밤째 무너짐) → retro → 병합. 자는 중 Esc [저장]은 깨어 있는 상태로 저장된다(이어하면 밤에 깨어 있음, 기획서에 없던 경우라 그대로 둠).
 

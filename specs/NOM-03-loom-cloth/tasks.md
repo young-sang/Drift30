@@ -12,5 +12,5 @@
   - 발견: 제작대 창이 5줄(472px)로 늘어 제목이 화면 위로 6px 잘림 → `topMargin` 16px로 화면 안으로 내림. 대신 창이 플레이어를 거의 가린다(사용자 확인 필요)
   - 캡처: `Unity/Temp/McpShots/NOM03_loom_window.png`(1920×1080 베틀 창), `NOM03_workbench_1920-1.png`(1920×1080 제작대 창, 고친 뒤), `NOM03_loom_1279x719.png`(홀수 창, 카메라 렌더라 UI 없음). 덤불·건초 Visual 스케일 1.0 정상
   - save.json은 `Unity/Temp/McpShots/save_backup_NOM03.json`으로 백업 후 되돌림
-- [ ] T005 그림 요청서 `Drift30_Loom.md`·`Drift30_ItemLoom.md`·`Drift30_ItemCloth.md`·`Drift30_ItemStake.md` + artloop → 격자 시트 사용자 확인
-- [ ] T006 HANDOFF 갱신, 커밋
+- [x] T005 그림 요청서 `Drift30_Loom.md`·`Drift30_ItemLoom.md`·`Drift30_ItemCloth.md`·`Drift30_ItemStake.md` + artloop(하나씩 차례로) → 후보 `Loom_v1`·`ItemLoom_v1`·`ItemCloth_v3`·`ItemStake_v1`(`docs/images/inbox/`), 격자 시트 `Unity/Temp/McpShots/NOM03_art_v1_sheet.png`(제작대 참고 포함) — **사용자 확인 대기**(확인 전까지 임시 그림). `ItemCloth_v1`(캐릭터 걷기)·`v2`(장화)는 같은 시각 다른 곳에서 생성된 그림이 섞여 회수된 것으로 쓰지 않음(파일은 지우지 않음)
+- [x] T006 HANDOFF 갱신, 커밋
