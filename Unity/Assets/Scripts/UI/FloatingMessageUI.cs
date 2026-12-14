@@ -46,6 +46,9 @@ public class FloatingMessageUI : MonoBehaviour
     [Tooltip("은신처 자기·거두기 혼잣말(NOM-01). 비우면 받지 않는다")]
     [SerializeField] private ShelterUser shelterUser;
 
+    [Tooltip("깊은 곳 틈이 열리는 새벽 혼잣말 (END-01)")]
+    [SerializeField] private DeepRift deepRift;
+
     [Tooltip("말을 띄울 기준(플레이어). 이 위치 위쪽에 띄운다")]
     [SerializeField] private Transform anchor;
 
@@ -112,6 +115,10 @@ public class FloatingMessageUI : MonoBehaviour
         {
             shelterUser.Said += Say;
         }
+        if (deepRift != null)
+        {
+            deepRift.Opened += SayDawnLine;
+        }
         label.enabled = false;
     }
 
@@ -163,6 +170,10 @@ public class FloatingMessageUI : MonoBehaviour
         if (shelterUser != null)
         {
             shelterUser.Said -= Say;
+        }
+        if (deepRift != null)
+        {
+            deepRift.Opened -= SayDawnLine;
         }
     }
 

@@ -7,6 +7,7 @@ using UnityEngine.InputSystem;
 // Esc로 닫기는 Esc를 함께 쓰는 PauseMenuUI가 Close()를 불러 처리한다 (멈춤 메뉴보다 창 닫기가 먼저).
 // 펼친 은신처(NOM-01)도 같은 E를 쓴다. 둘 다 손 닿는 거리 안이면 더 가까운 쪽을 고르고, 은신처면 ShelterUser에 넘긴다.
 // 자는 동안에는 E를 받지 않는다.
+// 깊은 곳 틈(END-01)도 같은 E를 쓴다. 틈이 제작대·은신처보다 가까우면 EndingController에 확인 창을 맡긴다.
 // 베틀(NOM-03)도 Workbench 컴포넌트라 같은 규칙으로 찾고 연다. 시설마다 거리는 config.ReachFor로 다르게 둘 수 있다.
 public class WorkbenchUser : MonoBehaviour
 {
@@ -15,6 +16,10 @@ public class WorkbenchUser : MonoBehaviour
 
     [Tooltip("펼친 은신처 자기·거두기 (NOM-01). 비우면 제작대만 본다")]
     [SerializeField] private ShelterUser shelterUser;
+
+    [Tooltip("깊은 곳 틈 (END-01). 비우면 틈을 보지 않는다")]
+    [SerializeField] private DeepRift rift;
+    [SerializeField] private EndingController ending;
 
     private Workbench nearest;
     private Workbench current;
@@ -30,6 +35,24 @@ public class WorkbenchUser : MonoBehaviour
     // E를 누르면 은신처를 쓸지 (제작대보다 은신처가 가깝거나 제작대가 없을 때)
     public bool ShelterIsTarget => shelterUser != null && !shelterUser.IsSleeping && shelterUser.Nearest != null
         && (nearest == null || shelterUser.NearestDistance < FlatDistance(nearest));
+
+    public DeepRift Rift => rift;
+
+    // E를 누르면 틈에 무언가를 할지 (틈이 열렸고 손 거리 안이며, 제작대·은신처보다 가까울 때)
+    public bool RiftIsTarget
+    {
+        get
+        {
+            if (rift == null || ending == null || !rift.InReach(transform.position))
+            {
+                return false;
+            }
+            float distance = rift.DistanceTo(transform.position);
+            bool benchCloser = nearest != null && FlatDistance(nearest) < distance;
+            bool shelterCloser = shelterUser != null && shelterUser.Nearest != null && shelterUser.NearestDistance < distance;
+            return !benchCloser && !shelterCloser;
+        }
+    }
 
     public event Action<Workbench> NearestChanged;
     public event Action<bool> OpenChanged;
@@ -52,6 +75,10 @@ public class WorkbenchUser : MonoBehaviour
         if (current != null)
         {
             Close();
+        }
+        else if (RiftIsTarget)
+        {
+            ending.RequestConfirm();
         }
         else if (ShelterIsTarget)
         {

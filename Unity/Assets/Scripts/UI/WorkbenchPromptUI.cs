@@ -3,6 +3,7 @@ using UnityEngine.UI;
 
 // 손 닿는 거리 안의 가장 가까운 제작대 머리 위에 작은 [E]를 띄운다 (세부 기획서 CRF-04 Q2). 창이 열리면 숨긴다.
 // 펼친 은신처가 더 가까우면 그 위에 [E]를 띄우고 칸 오른쪽에 "자기"/"거두기"를 붙인다 (NOM-01). 자는 동안은 숨긴다.
+// 깊은 곳 틈(END-01)이 대상이면 틈 위에 [E] "재우기"를 띄운다.
 // [E] 칸은 정사각이라 동작 글자는 칸 밖 오른쪽에 실행 때 만든 글자로 둔다.
 public class WorkbenchPromptUI : MonoBehaviour
 {
@@ -34,9 +35,10 @@ public class WorkbenchPromptUI : MonoBehaviour
     {
         ShelterUser shelters = user.ShelterUser;
         bool sleeping = shelters != null && shelters.IsSleeping;
-        bool toShelter = user.ShelterIsTarget;
+        bool toRift = user.RiftIsTarget;
+        bool toShelter = !toRift && user.ShelterIsTarget;
         Workbench bench = user.Nearest;
-        bool show = !sleeping && !user.IsOpen && (toShelter || bench != null);
+        bool show = !sleeping && !user.IsOpen && (toRift || toShelter || bench != null);
         if (prompt.gameObject.activeSelf != show)
         {
             prompt.gameObject.SetActive(show);
@@ -47,7 +49,12 @@ public class WorkbenchPromptUI : MonoBehaviour
         }
         Vector3 point;
         string action;
-        if (toShelter)
+        if (toRift)
+        {
+            point = user.Rift.PromptPoint;
+            action = user.Rift.Config.PromptAction;
+        }
+        else if (toShelter)
         {
             Shelter shelter = shelters.Nearest;
             point = shelter.PromptPoint;
