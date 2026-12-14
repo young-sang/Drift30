@@ -44,8 +44,13 @@ public class CraftingPanelUI : MonoBehaviour
     [Tooltip("재료가 모자란 줄의 투명도")]
     [SerializeField] private float dimAlpha = 0.45f;
 
-    // 한 줄에 놓는 재료 수. 넘어가는 재료는 다음 줄로 내려가고 그 칸만 아래로 길어진다 (NOM-04 천 텐트 재료 4개)
-    private const int IngredientsPerLine = 3;
+    // [만들기] 단추 크기·오른쪽 틈. 재료 줄은 단추 왼쪽까지만 쓴다
+    private const float ButtonWidth = 80f;
+    private const float ButtonRightMargin = 12f;
+    // 재료 줄 끝과 단추 사이 틈
+    private const float ButtonGap = 6f;
+    // 재료 하나(아이콘 오른쪽)의 가진/필요 숫자 칸 폭
+    private const float CountWidth = 44f;
 
     private readonly List<RowView> rows = new List<RowView>();
 
@@ -128,7 +133,7 @@ public class CraftingPanelUI : MonoBehaviour
     private void Build()
     {
         RecipeData[] recipes = Recipes(config, source);
-        float height = ListHeight(config, source);
+        float height = ListHeight(config, source, alwaysExpanded);
         if (alwaysExpanded)
         {
             // 자리는 감싸는 창이 정한다. 크기만 펼친 폭으로
@@ -146,7 +151,7 @@ public class CraftingPanelUI : MonoBehaviour
         for (int i = 0; i < recipes.Length; i++)
         {
             RowView view = BuildRow(recipes[i], top);
-            top += RowHeightOf(config, recipes[i]) + config.RowSpacing;
+            top += RowHeightOf(config, recipes[i], alwaysExpanded) + config.RowSpacing;
             if (alwaysExpanded)
             {
                 view.Rect.sizeDelta = new Vector2(config.PanelWidth, view.Rect.sizeDelta.y);
@@ -162,27 +167,52 @@ public class CraftingPanelUI : MonoBehaviour
         return config.RecipesFor(source);
     }
 
+    private static float IngredientIconSize(CraftingConfig config)
+    {
+        return config.RowHeight * 0.34f;
+    }
+
+    // 재료 하나가 차지하는 가로 간격 (아이콘 + 숫자)
+    private static float IngredientStep(CraftingConfig config)
+    {
+        return IngredientIconSize(config) + 2f + CountWidth;
+    }
+
+    // 한 줄에 놓는 재료 수. 재료 칸이 [만들기] 단추와 겹치지 않는 만큼만 놓고,
+    // 넘어가는 재료는 다음 줄로 내려가며 그 칸만 아래로 길어진다 (NOM-04).
+    // 줄바꿈은 항상 펼친 창(제작대·베틀)에만 한다. 왼쪽 손 목록은 접힌 칸이 정사각이어야 해서 한 줄 그대로 둔다(CRF-01)
+    private static int IngredientsPerLine(CraftingConfig config, bool wrap)
+    {
+        if (!wrap)
+        {
+            return int.MaxValue;
+        }
+        float room = config.PanelWidth - config.RowHeight - ButtonRightMargin - ButtonWidth - ButtonGap;
+        return Mathf.Max(1, Mathf.FloorToInt(room / IngredientStep(config)));
+    }
+
     // 재료 한 줄의 높이 (재료 아이콘 + 위아래 틈)
     private static float IngredientLineHeight(CraftingConfig config)
     {
-        return config.RowHeight * 0.34f + 8f;
+        return IngredientIconSize(config) + 8f;
     }
 
     // 칸 하나의 높이. 재료가 한 줄을 넘으면 넘는 줄만큼 아래로 길어진다
-    public static float RowHeightOf(CraftingConfig config, RecipeData recipe)
+    public static float RowHeightOf(CraftingConfig config, RecipeData recipe, bool wrap)
     {
-        int lines = Mathf.Max(1, Mathf.CeilToInt(recipe.Ingredients.Length / (float)IngredientsPerLine));
+        int perLine = IngredientsPerLine(config, wrap);
+        int lines = Mathf.Max(1, Mathf.CeilToInt(recipe.Ingredients.Length / (float)perLine));
         return config.RowHeight + (lines - 1) * IngredientLineHeight(config);
     }
 
-    // 목록 전체 높이 (제작대·베틀 창이 크기를 정할 때도 쓴다)
-    public static float ListHeight(CraftingConfig config, RecipeSource source)
+    // 목록 전체 높이 (제작대·베틀 창이 크기를 정할 때도 쓴다). wrap = 항상 펼친 창인지
+    public static float ListHeight(CraftingConfig config, RecipeSource source, bool wrap = true)
     {
         RecipeData[] recipes = Recipes(config, source);
         float height = Mathf.Max(0, recipes.Length - 1) * config.RowSpacing;
         foreach (RecipeData recipe in recipes)
         {
-            height += RowHeightOf(config, recipe);
+            height += RowHeightOf(config, recipe, wrap);
         }
         return height;
     }
@@ -190,7 +220,7 @@ public class CraftingPanelUI : MonoBehaviour
     private RowView BuildRow(RecipeData recipe, float top)
     {
         float h = config.RowHeight;
-        float rowHeight = RowHeightOf(config, recipe);
+        float rowHeight = RowHeightOf(config, recipe, alwaysExpanded);
         // 늘어난 높이. 위쪽 h 만큼은 보통 칸과 똑같이 놓고, 넘친 재료 줄만 그 아래에 붙인다
         float extra = rowHeight - h;
         RectTransform row = NewRect("Row_" + recipe.name, panel);
@@ -229,12 +259,13 @@ public class CraftingPanelUI : MonoBehaviour
         nameRect.offsetMax = new Vector2(-96f, -9f);
         name.text = recipe.Result.DisplayName;
 
-        float iconSize = h * 0.34f;
+        float iconSize = IngredientIconSize(config);
+        int perLine = IngredientsPerLine(config, alwaysExpanded);
         var counts = new Text[recipe.Ingredients.Length];
         for (int i = 0; i < recipe.Ingredients.Length; i++)
         {
-            float x = (i % IngredientsPerLine) * (iconSize + 46f);
-            float y = 8f + extra - (i / IngredientsPerLine) * IngredientLineHeight(config);
+            float x = (i % perLine) * IngredientStep(config);
+            float y = 8f + extra - (i / perLine) * IngredientLineHeight(config);
             Image ingredientIcon = NewImage("Ingredient" + i, detailsRect, new Vector2(x, y), new Vector2(iconSize, iconSize));
             ingredientIcon.sprite = recipe.Ingredients[i].Item.Icon;
             Text count = NewText("Count" + i, detailsRect, Mathf.RoundToInt(h * 0.24f), TextAnchor.MiddleLeft);
@@ -242,7 +273,7 @@ public class CraftingPanelUI : MonoBehaviour
             countRect.anchorMin = countRect.anchorMax = new Vector2(0f, 0f);
             countRect.pivot = new Vector2(0f, 0f);
             countRect.anchoredPosition = new Vector2(x + iconSize + 2f, y);
-            countRect.sizeDelta = new Vector2(44f, iconSize);
+            countRect.sizeDelta = new Vector2(CountWidth, iconSize);
             counts[i] = count;
         }
 
@@ -250,8 +281,8 @@ public class CraftingPanelUI : MonoBehaviour
         // 위쪽 h 칸의 세로 가운데 (길어진 칸에서도 보통 칸과 같은 자리)
         buttonRect.anchorMin = buttonRect.anchorMax = new Vector2(1f, 1f);
         buttonRect.pivot = new Vector2(1f, 0.5f);
-        buttonRect.sizeDelta = new Vector2(80f, h * 0.55f);
-        buttonRect.anchoredPosition = new Vector2(-12f, -h * 0.5f);
+        buttonRect.sizeDelta = new Vector2(ButtonWidth, h * 0.55f);
+        buttonRect.anchoredPosition = new Vector2(-ButtonRightMargin, -h * 0.5f);
         Image buttonImage = buttonRect.gameObject.AddComponent<Image>();
         Sliced(buttonImage, buttonColor);
         Button button = buttonRect.gameObject.AddComponent<Button>();
