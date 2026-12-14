@@ -10,7 +10,9 @@ public enum ResourceKind
     TwigBush,
     Hay,
     Twig,
-    Pebble
+    Pebble,
+    // NOM-02 섬유풀. 저장된 에셋은 enum을 숫자로 적으므로 새 종류는 맨 끝에만 더한다
+    FiberGrass
 }
 
 // 섬의 구역 (세부 기획서 MAP-01)

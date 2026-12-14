@@ -69,6 +69,7 @@ public class FloatingMessageUI : MonoBehaviour
         if (firstFind != null)
         {
             firstFind.FirstFound += ShowFirstFound;
+            firstFind.FirstCrafted += ShowFirstCrafted;
         }
         if (crafter != null)
         {
@@ -119,6 +120,7 @@ public class FloatingMessageUI : MonoBehaviour
         if (firstFind != null)
         {
             firstFind.FirstFound -= ShowFirstFound;
+            firstFind.FirstCrafted -= ShowFirstCrafted;
         }
         if (crafter != null)
         {
@@ -171,6 +173,12 @@ public class FloatingMessageUI : MonoBehaviour
     private void ShowFirstFound(ItemData item)
     {
         Say(item.FirstFindLine, false);
+    }
+
+    // 처음 만든 것의 혼잣말(NOM-02 실). "완성!" 대답이 끊고 들어가므로 차례를 기다려 그 뒤에 뜬다
+    private void ShowFirstCrafted(ItemData item)
+    {
+        Say(item.FirstCraftLine, false);
     }
 
     private void ShowCrafted(RecipeData recipe)

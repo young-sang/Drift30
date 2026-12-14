@@ -16,6 +16,9 @@ public class FirstFindTracker : MonoBehaviour
     // 줍기·뜯기로 처음 얻었고, 그 아이템에 할 말이 있을 때
     public event Action<ItemData> FirstFound;
 
+    // 제작으로 처음 얻었고, 처음 만들 때 할 말(firstCraftLine)이 있을 때 (NOM-02)
+    public event Action<ItemData> FirstCrafted;
+
     public IEnumerable<string> Found => found;
 
     private void OnEnable()
@@ -63,7 +66,10 @@ public class FirstFindTracker : MonoBehaviour
 
     private void HandleCrafted(RecipeData recipe)
     {
-        Mark(recipe.Result);
+        if (Mark(recipe.Result) && !string.IsNullOrEmpty(recipe.Result.FirstCraftLine))
+        {
+            FirstCrafted?.Invoke(recipe.Result);
+        }
     }
 
     // 처음이면 기억하고 true

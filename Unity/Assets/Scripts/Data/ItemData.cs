@@ -46,7 +46,13 @@ public class ItemData : ScriptableObject
     [Tooltip("이번 판에서 줍기·뜯기로 처음 얻을 때 캐릭터가 하는 혼잣말 (UX-01). 비우면 말하지 않는다")]
     [SerializeField] private string firstFindLine;
 
+    // UX-01은 제작으로 얻은 것에 혼잣말을 하지 않는다(제작은 "완성!"으로 대답하므로). 실처럼 처음 만들 때
+    // 따로 할 말이 있는 것만 이 칸을 쓴다. 대답 뒤 차례로 뜬다 (NOM-02)
+    [Tooltip("이번 판에서 처음 만들 때 \"완성!\" 대답 뒤에 하는 혼잣말 (NOM-02 실). 비우면 말하지 않는다")]
+    [SerializeField] private string firstCraftLine;
+
     public string FirstFindLine => firstFindLine;
+    public string FirstCraftLine => firstCraftLine;
     public float BurnSeconds => burnSeconds;
     public bool Burns => burnSeconds > 0f;
     public int UseCount => useCount;
