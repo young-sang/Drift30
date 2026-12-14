@@ -14,3 +14,4 @@
   - save.json은 `Unity/Temp/McpShots/save_backup_NOM03.json`으로 백업 후 되돌림
 - [x] T005 그림 요청서 `Drift30_Loom.md`·`Drift30_ItemLoom.md`·`Drift30_ItemCloth.md`·`Drift30_ItemStake.md` + artloop(하나씩 차례로) → 후보 `Loom_v1`·`ItemLoom_v1`·`ItemCloth_v3`·`ItemStake_v1`(`docs/images/inbox/`), 격자 시트 `Unity/Temp/McpShots/NOM03_art_v1_sheet.png`(제작대 참고 포함) — **사용자 확인 대기**(확인 전까지 임시 그림). `ItemCloth_v1`(캐릭터 걷기)·`v2`(장화)는 같은 시각 다른 곳에서 생성된 그림이 섞여 회수된 것으로 쓰지 않음(파일은 지우지 않음)
 - [x] T006 HANDOFF 갱신, 커밋
+- [x] T007 (사용자 결정 2026-12-14) 제작대·베틀 창을 화면 오른쪽 가운데로: `CraftingConfig` 자리 값 3개(오른쪽 여백 24, 위 예약 170, 아래 예약 130), 남은 세로 공간 가운데·넘치면 줄임. 6줄(천 텐트 포함) 창 550px이 1920×1080에서 x 1536~1896, y 245~795(아래 기준)로 HUD·인벤토리·캐릭터와 안 겹침. 1279×719에서도 확인. 캡처 `NOM03_window_right_1920.png`·`NOM03_window_right_1279x719.png`(Game 뷰 해상도는 1920×1080으로 되돌림). 콘솔 0건, save.json 되돌림

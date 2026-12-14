@@ -3,6 +3,8 @@ using UnityEngine.UI;
 
 // 화면 가운데 제작대 창 (세부 기획서 CRF-04). 바탕·제목만 만들고, 줄은 안쪽 CraftingPanelUI(제작대 목록, 항상 펼침)가 그린다.
 // WorkbenchUser가 창을 열고 닫는 것을 구독해 보이고 숨긴다. 창이 열려도 게임 시간은 흐른다.
+// 창 자리는 화면 오른쪽 가운데다. 가운데 선 플레이어 위에 두면 줄이 늘수록 플레이어를 가려서 옮겼다 (NOM-03 사용자 결정).
+// 위치·여백 값은 CraftingConfig에 있다. 위 HUD·아래 인벤토리 줄을 뺀 세로 공간보다 창이 크면 창을 줄여 넣는다.
 // 베틀 창(NOM-03)은 이 컴포넌트를 하나 더 두고 source = Loom으로 한다. 연 시설의 목록이 같을 때만 보인다.
 public class WorkbenchWindowUI : MonoBehaviour
 {
@@ -26,11 +28,6 @@ public class WorkbenchWindowUI : MonoBehaviour
     [SerializeField] private float padding = 20f;
     [SerializeField] private float titleHeight = 48f;
 
-    [Tooltip("화면 가운데에서 창 가운데까지. 가운데 서 있는 플레이어를 가리지 않게 위로 올린다")]
-    [SerializeField] private Vector2 offset = new Vector2(0f, 310f);
-
-    [Tooltip("창 윗변과 화면 위 끝 사이 최소 여백 (1920×1080 기준 픽셀). 줄이 늘어 창이 커지면 그만큼 아래로 내린다 (NOM-03)")]
-    [SerializeField] private float topMargin = 16f;
 
     private void Awake()
     {
@@ -58,17 +55,24 @@ public class WorkbenchWindowUI : MonoBehaviour
     {
         int count = CraftingPanelUI.Recipes(config, source).Length;
         float rowsHeight = count * config.RowHeight + Mathf.Max(0, count - 1) * config.RowSpacing;
-        window.anchorMin = window.anchorMax = window.pivot = new Vector2(0.5f, 0.5f);
+        // 오른쪽 가운데를 기준으로, 창 오른쪽 가운데를 맞춘다
+        window.anchorMin = window.anchorMax = window.pivot = new Vector2(1f, 0.5f);
         Vector2 size = new Vector2(config.PanelWidth + padding * 2f, rowsHeight + titleHeight + padding * 2f);
         window.sizeDelta = size;
-        // 화면 높이의 절반에서 여백·창 반 높이를 뺀 곳보다 위로 가면 윗부분(제목)이 잘린다
-        float canvasHalfHeight = ((RectTransform)window.parent).rect.height * 0.5f;
-        Vector2 position = offset;
-        if (canvasHalfHeight > 0f)
+        window.anchoredPosition = new Vector2(-config.StationWindowRightMargin, 0f);
+        float canvasHeight = ((RectTransform)window.parent).rect.height;
+        float top = config.StationWindowTopReserve;
+        float bottom = config.StationWindowBottomReserve;
+        float room = canvasHeight - top - bottom;
+        float scale = 1f;
+        if (room > 0f)
         {
-            position.y = Mathf.Min(position.y, canvasHalfHeight - topMargin - size.y * 0.5f);
+            // 남은 세로 공간 안에 들어오게 줄이고, 그 공간의 가운데에 둔다 (위·아래 예약 높이가 달라도 겹치지 않게)
+            scale = Mathf.Min(1f, room / size.y);
+            float y = (bottom - top) * 0.5f;
+            window.anchoredPosition = new Vector2(-config.StationWindowRightMargin, y);
         }
-        window.anchoredPosition = position;
+        window.localScale = new Vector3(scale, scale, 1f);
 
         Image background = window.GetComponent<Image>();
         if (background == null)

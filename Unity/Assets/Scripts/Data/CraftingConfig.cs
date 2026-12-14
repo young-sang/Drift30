@@ -29,6 +29,16 @@ public class CraftingConfig : ScriptableObject
     [Tooltip("가까운 제작대 위에 뜨는 안내")]
     [SerializeField] private string workbenchPrompt = "E";
 
+    [Header("제작대·베틀 창 자리 (1920×1080 기준 픽셀, NOM-03 사용자 결정: 화면 오른쪽 가운데)")]
+    [Tooltip("창 오른쪽 끝과 화면 오른쪽 끝 사이")]
+    [SerializeField] private float stationWindowRightMargin = 24f;
+
+    [Tooltip("화면 위에서 비워 둘 높이. 오른쪽 위 시계·배고픔·체력 HUD를 가리지 않게")]
+    [SerializeField] private float stationWindowTopReserve = 170f;
+
+    [Tooltip("화면 아래에서 비워 둘 높이. 인벤토리 줄을 가리지 않게. 창이 이 사이에 안 들어가면 줄여서 넣는다")]
+    [SerializeField] private float stationWindowBottomReserve = 130f;
+
     [Header("화면 (1920×1080 기준 픽셀)")]
     [Tooltip("마우스를 올려 펼쳤을 때 칸 폭. 접혀 있을 때는 줄 높이와 같은 정사각. CRF-01: 320")]
     [SerializeField] private float panelWidth = 320f;
@@ -80,6 +90,9 @@ public class CraftingConfig : ScriptableObject
     }
     public string WorkbenchTitle => workbenchTitle;
     public string WorkbenchPrompt => workbenchPrompt;
+    public float StationWindowRightMargin => stationWindowRightMargin;
+    public float StationWindowTopReserve => stationWindowTopReserve;
+    public float StationWindowBottomReserve => stationWindowBottomReserve;
     public float PanelWidth => panelWidth;
     public float RowHeight => rowHeight;
     public float RowSpacing => rowSpacing;
@@ -97,5 +110,8 @@ public class CraftingConfig : ScriptableObject
         expandSeconds = Mathf.Max(0f, expandSeconds);
         workbenchReach = Mathf.Max(0.5f, workbenchReach);
         loomReach = Mathf.Max(0.5f, loomReach);
+        stationWindowRightMargin = Mathf.Max(0f, stationWindowRightMargin);
+        stationWindowTopReserve = Mathf.Max(0f, stationWindowTopReserve);
+        stationWindowBottomReserve = Mathf.Max(0f, stationWindowBottomReserve);
     }
 }
