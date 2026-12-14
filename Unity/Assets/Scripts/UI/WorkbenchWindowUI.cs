@@ -53,8 +53,8 @@ public class WorkbenchWindowUI : MonoBehaviour
     // 제작법 수에 맞춰 창 크기를 정하고 바탕·제목을 놓는다
     private void Layout()
     {
-        int count = CraftingPanelUI.Recipes(config, source).Length;
-        float rowsHeight = count * config.RowHeight + Mathf.Max(0, count - 1) * config.RowSpacing;
+        // 재료가 많아 길어진 칸까지 더한 높이 (NOM-04)
+        float rowsHeight = CraftingPanelUI.ListHeight(config, source);
         // 오른쪽 가운데를 기준으로, 창 오른쪽 가운데를 맞춘다
         window.anchorMin = window.anchorMax = window.pivot = new Vector2(1f, 0.5f);
         Vector2 size = new Vector2(config.PanelWidth + padding * 2f, rowsHeight + titleHeight + padding * 2f);

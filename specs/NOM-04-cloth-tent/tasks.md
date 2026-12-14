@@ -11,3 +11,4 @@
   - save.json은 `Temp/McpShots/save_backup_NOM04.json`으로 백업 후 되돌림. 콘솔 에러 0건
 - [x] T004 그림 요청서 `docs/art/requests/Drift30_ClothTent.md`·`Drift30_ItemClothTent.md` + artloop 요청 → v1 두 장(`docs/images/inbox/Drift30_ClothTent_v1.png`·`Drift30_ItemClothTent_v1.png`), 격자 시트 `Unity/Temp/McpShots/NOM04_art_v1_sheet.png`(임시 은신처와 나란히, 160px = 1칸) → **사용자 확인 대기**. 승인되면 `Art/Sprites/`로 옮겨 교체, [E]·막대 높이 맞춤
 - [x] T005 HANDOFF 갱신, 커밋
+- [x] T006 제작대 창 재료 4개 잘림(NOM-03 세션 발견) → 사용자 결정 "넘어가는 것은 창을 아래로 넓히기": `CraftingPanelUI` 한 줄에 재료 3개, 4개째부터 다음 줄 → 그 칸만 재료 한 줄(약 32px)만큼 아래로 길어짐(아이콘·이름·[만들기]는 위쪽 72px에 그대로). `RowHeightOf`·`ListHeight`(static), `WorkbenchWindowUI.Layout` 높이를 `ListHeight`로. 제작대 창 높이 582. 캡처 `Temp/McpShots/NOM04_window_4ingredients_ui.png`(1920×1080)·`_crop.png`. 콘솔 에러 0건(MCP 캡처 때 난 PlayerLoop 재귀 경고는 Unity 내부, 지운 뒤 다시 컴파일해 0건)
