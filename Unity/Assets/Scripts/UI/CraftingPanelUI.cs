@@ -63,6 +63,8 @@ public class CraftingPanelUI : MonoBehaviour
         public Button Button;
         public Text[] Counts;
         public bool Hovered;
+        // 펼쳤을 때의 높이. 재료가 단추 왼쪽 폭을 넘으면 접힌 높이보다 길다
+        public float ExpandedHeight;
     }
 
     // 마우스가 칸에 들어오고 나가는 것만 알려 준다
@@ -73,6 +75,8 @@ public class CraftingPanelUI : MonoBehaviour
         public void OnPointerEnter(PointerEventData eventData)
         {
             View.Hovered = true;
+            // 아래로 길어진 칸이 다음 칸 위에 그려지게 맨 뒤 형제로 옮긴다 (손 목록)
+            View.Rect.SetAsLastSibling();
         }
 
         public void OnPointerExit(PointerEventData eventData)
@@ -116,7 +120,8 @@ public class CraftingPanelUI : MonoBehaviour
         {
             return;
         }
-        // 접힌 폭(정사각)과 펼친 폭 사이를 짧게 오간다. 게임 배속과 상관없이 같은 빠르기로
+        // 접힌 크기(정사각)와 펼친 크기 사이를 짧게 오간다. 게임 배속과 상관없이 같은 빠르기로.
+        // 재료가 넘치는 칸은 펼칠 때 아래로도 길어져 다음 칸 위에 겹친다(접힌 목록 자리는 그대로)
         float step = config.ExpandSeconds > 0f ? Time.unscaledDeltaTime / config.ExpandSeconds : 1f;
         foreach (RowView row in rows)
         {
@@ -124,9 +129,9 @@ public class CraftingPanelUI : MonoBehaviour
             float t = Mathf.MoveTowards(row.Details.alpha, target, step);
             row.Details.alpha = t;
             row.Details.interactable = row.Details.blocksRaycasts = row.Hovered;
-            Vector2 size = row.Rect.sizeDelta;
-            size.x = Mathf.Lerp(config.RowHeight, config.PanelWidth, Mathf.SmoothStep(0f, 1f, t));
-            row.Rect.sizeDelta = size;
+            float eased = Mathf.SmoothStep(0f, 1f, t);
+            row.Rect.sizeDelta = new Vector2(Mathf.Lerp(config.RowHeight, config.PanelWidth, eased),
+                Mathf.Lerp(config.RowHeight, row.ExpandedHeight, eased));
         }
     }
 
@@ -180,7 +185,7 @@ public class CraftingPanelUI : MonoBehaviour
 
     // 한 줄에 놓는 재료 수. 재료 칸이 [만들기] 단추와 겹치지 않는 만큼만 놓고,
     // 넘어가는 재료는 다음 줄로 내려가며 그 칸만 아래로 길어진다 (NOM-04).
-    // 줄바꿈은 항상 펼친 창(제작대·베틀)에만 한다. 왼쪽 손 목록은 접힌 칸이 정사각이어야 해서 한 줄 그대로 둔다(CRF-01)
+    // wrap = false는 접힌 손 목록 칸(정사각, CRF-01)의 높이를 잴 때만 쓴다. 펼친 내용은 늘 줄바꿈한다
     private static int IngredientsPerLine(CraftingConfig config, bool wrap)
     {
         if (!wrap)
@@ -220,9 +225,10 @@ public class CraftingPanelUI : MonoBehaviour
     private RowView BuildRow(RecipeData recipe, float top)
     {
         float h = config.RowHeight;
-        float rowHeight = RowHeightOf(config, recipe, alwaysExpanded);
-        // 늘어난 높이. 위쪽 h 만큼은 보통 칸과 똑같이 놓고, 넘친 재료 줄만 그 아래에 붙인다
-        float extra = rowHeight - h;
+        // 펼친 높이. 위쪽 h 만큼은 보통 칸과 똑같이 놓고, 넘친 재료 줄만 그 아래에 붙인다.
+        // 내용은 위를 기준으로 놓아 칸 높이가 바뀌어도(손 목록 펼침) 자리가 그대로다
+        float expandedHeight = RowHeightOf(config, recipe, true);
+        float rowHeight = alwaysExpanded ? expandedHeight : h;
         RectTransform row = NewRect("Row_" + recipe.name, panel);
         row.anchorMin = row.anchorMax = new Vector2(0f, 1f);
         row.pivot = new Vector2(0f, 1f);
@@ -237,7 +243,7 @@ public class CraftingPanelUI : MonoBehaviour
         CanvasGroup group = row.gameObject.AddComponent<CanvasGroup>();
 
         // 결과 아이콘: 접힌 칸에서도 보이는 유일한 내용
-        Image icon = NewImage("Icon", row, new Vector2(8f, 8f + extra), new Vector2(h - 16f, h - 16f));
+        Image icon = NewImageTop("Icon", row, new Vector2(8f, 8f), new Vector2(h - 16f, h - 16f));
         icon.sprite = recipe.Result.Icon;
 
         // 펼쳤을 때만 보이는 내용
@@ -260,19 +266,20 @@ public class CraftingPanelUI : MonoBehaviour
         name.text = recipe.Result.DisplayName;
 
         float iconSize = IngredientIconSize(config);
-        int perLine = IngredientsPerLine(config, alwaysExpanded);
+        int perLine = IngredientsPerLine(config, true);
         var counts = new Text[recipe.Ingredients.Length];
         for (int i = 0; i < recipe.Ingredients.Length; i++)
         {
             float x = (i % perLine) * IngredientStep(config);
-            float y = 8f + extra - (i / perLine) * IngredientLineHeight(config);
-            Image ingredientIcon = NewImage("Ingredient" + i, detailsRect, new Vector2(x, y), new Vector2(iconSize, iconSize));
+            // 위에서부터 잰 거리. 첫 줄은 보통 칸의 바닥 8px 위, 다음 줄은 그 아래
+            float y = h - 8f - iconSize + (i / perLine) * IngredientLineHeight(config);
+            Image ingredientIcon = NewImageTop("Ingredient" + i, detailsRect, new Vector2(x, y), new Vector2(iconSize, iconSize));
             ingredientIcon.sprite = recipe.Ingredients[i].Item.Icon;
             Text count = NewText("Count" + i, detailsRect, Mathf.RoundToInt(h * 0.24f), TextAnchor.MiddleLeft);
             RectTransform countRect = count.rectTransform;
-            countRect.anchorMin = countRect.anchorMax = new Vector2(0f, 0f);
-            countRect.pivot = new Vector2(0f, 0f);
-            countRect.anchoredPosition = new Vector2(x + iconSize + 2f, y);
+            countRect.anchorMin = countRect.anchorMax = new Vector2(0f, 1f);
+            countRect.pivot = new Vector2(0f, 1f);
+            countRect.anchoredPosition = new Vector2(x + iconSize + 2f, -y);
             countRect.sizeDelta = new Vector2(CountWidth, iconSize);
             counts[i] = count;
         }
@@ -294,7 +301,7 @@ public class CraftingPanelUI : MonoBehaviour
         label.text = config.CraftButtonText;
         button.onClick.AddListener(() => crafter.TryCraft(recipe));
 
-        var view = new RowView { Recipe = recipe, Rect = row, Group = group, Details = details, Button = button, Counts = counts };
+        var view = new RowView { Recipe = recipe, Rect = row, Group = group, Details = details, Button = button, Counts = counts, ExpandedHeight = expandedHeight };
         row.gameObject.AddComponent<RowHover>().View = view;
         return view;
     }
@@ -333,6 +340,17 @@ public class CraftingPanelUI : MonoBehaviour
         Image image = rect.gameObject.AddComponent<Image>();
         image.preserveAspect = true;
         image.raycastTarget = false;
+        return image;
+    }
+
+    // 위 왼쪽 기준으로 놓는 그림. topLeft.y = 위에서 잰 거리
+    private Image NewImageTop(string name, RectTransform parent, Vector2 topLeft, Vector2 size)
+    {
+        Image image = NewImage(name, parent, Vector2.zero, size);
+        RectTransform rect = image.rectTransform;
+        rect.anchorMin = rect.anchorMax = new Vector2(0f, 1f);
+        rect.pivot = new Vector2(0f, 1f);
+        rect.anchoredPosition = new Vector2(topLeft.x, -topLeft.y);
         return image;
     }
 
