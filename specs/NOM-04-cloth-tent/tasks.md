@@ -9,5 +9,5 @@
   - 회귀: 이어서 임시 은신처(닳은 2)에서 자면 4일째 새벽 "은신처가 무너졌어."(3밤), 천 텐트 7 그대로
   - 캡처: `Temp/McpShots/NOM04_tent_1920x1080.png`·`NOM04_tent_1279x719.png`(카메라 렌더), `NOM04_tent_gameview_ui.png`(UI 포함 — [E] 거두기·막대 8/15·인벤토리 칸 막대)
   - save.json은 `Temp/McpShots/save_backup_NOM04.json`으로 백업 후 되돌림. 콘솔 에러 0건
-- [ ] T004 그림 요청서 2장 + artloop 요청
-- [ ] T005 HANDOFF 갱신, 커밋
+- [x] T004 그림 요청서 `docs/art/requests/Drift30_ClothTent.md`·`Drift30_ItemClothTent.md` + artloop 요청 → v1 두 장(`docs/images/inbox/Drift30_ClothTent_v1.png`·`Drift30_ItemClothTent_v1.png`), 격자 시트 `Unity/Temp/McpShots/NOM04_art_v1_sheet.png`(임시 은신처와 나란히, 160px = 1칸) → **사용자 확인 대기**. 승인되면 `Art/Sprites/`로 옮겨 교체, [E]·막대 높이 맞춤
+- [x] T005 HANDOFF 갱신, 커밋
