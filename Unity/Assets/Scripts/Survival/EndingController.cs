@@ -2,8 +2,8 @@ using System;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-// 생물을 재우는 엔딩의 흐름 (세부 기획서 END-01). 화면은 EndingUI가 이 신호를 받아 그린다.
-// 틈 곁 E → 확인 창(시간 멈춤) → [그만둔다]면 되돌리고, [재운다]면 저장을 지우고 엔딩을 알린다.
+// 구조선 엔딩의 흐름 (세부 기획서 END-01 → SYS-04). 화면은 EndingUI가 이 신호를 받아 그린다.
+// 구조 표식 곁 E → 확인 창(시간 멈춤) → [그만둔다]면 되돌리고, [배를 부른다]면 저장을 지우고 엔딩을 알린다.
 // 게임 오버(GameOverController)와 같은 방식으로 시간을 멈추고 조작을 끈다.
 // Esc 메뉴(PauseMenuUI)도 끌 목록에 넣어, 확인 창·엔딩 동안 Esc가 메뉴를 열지 않게 한다.
 public class EndingController : MonoBehaviour
@@ -21,7 +21,7 @@ public class EndingController : MonoBehaviour
     // 확인 창이 떴다 / 닫혔다
     public event Action<bool> ConfirmChanged;
 
-    // 재웠다. 떠난 날짜를 알린다
+    // 배를 불렀다. 떠난 날짜를 알린다
     public event Action<int> Ended;
 
     public bool IsConfirming { get; private set; }

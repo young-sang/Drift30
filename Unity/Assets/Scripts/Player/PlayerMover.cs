@@ -69,7 +69,6 @@ public class PlayerMover : MonoBehaviour
     {
         // 가감속 없이 바로 최고 속도·바로 정지 (세부 기획서 001)
         Vector2 move = autoMove ?? input;
-        // 이동 날 땅이 흔들리는 동안은 비틀거려 느리다 (JRN-01)
-        body.linearVelocity = new Vector3(move.x, 0f, move.y) * (config.MoveSpeed * GroundShake.MoveSpeedFactor);
+        body.linearVelocity = new Vector3(move.x, 0f, move.y) * config.MoveSpeed;
     }
 }

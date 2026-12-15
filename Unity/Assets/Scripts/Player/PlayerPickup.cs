@@ -31,8 +31,7 @@ public class PlayerPickup : MonoBehaviour
     // 주울 것이 있으면 줍기를 시작하고 true. 줍는 중이거나 가득 차서 못 주워도 true(스페이스가 휘두르기로 넘어가지 않게)
     public bool TryPickupNearest()
     {
-        // 땅이 흔들리는 동안은 줍기·뜯기를 못 한다 (JRN-01). true라 휘두르기로도 넘어가지 않는다
-        if (IsPicking || GroundShake.IsShaking)
+        if (IsPicking)
         {
             return true;
         }

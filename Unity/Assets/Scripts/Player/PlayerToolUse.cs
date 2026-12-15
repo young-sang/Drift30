@@ -56,8 +56,7 @@ public class PlayerToolUse : MonoBehaviour
     private void Update()
     {
         // 누른 순간만 본다. 누르고 있어도 한 번, 휘두르는 중에 누른 것은 버린다
-        // 땅이 흔들리는 동안은 휘두르기·줍기·뜯기를 못 한다 (JRN-01). 누른 것은 버린다
-        if (IsSwinging || GroundShake.IsShaking || !useAction.WasPressedThisFrame())
+        if (IsSwinging || !useAction.WasPressedThisFrame())
         {
             return;
         }

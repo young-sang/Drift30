@@ -1,14 +1,16 @@
 using System;
 using UnityEngine;
 
-// 생물 여정의 단계 종류 (세부 기획서 JRN-01). Quiet(조용한 곳)는 엑스트라 자리라 나중에 폭풍 등 새 종류로 바꿀 수 있다
+// 날씨 주기의 단계 종류 (세부 기획서 JRN-01 → SYS-04에서 생물 설정·이동 날을 덜어냄).
+// 이름은 그대로 둔다. Asleep = 잠잠, Quiet = 겨울 없이 지나가는 바퀴의 끝 자리(나중에 폭풍 등으로 바꿀 수 있다).
+// 숫자를 고정해 둔 것은 WinterConfig 에셋이 단계 종류를 정수로 저장하기 때문이다.
+// 지운 이동(2)을 비워 두지 않으면 겨울이 조용한 곳으로 밀린다.
 public enum JourneyStage
 {
-    Asleep,
-    Omen,
-    Moving,
-    Winter,
-    Quiet
+    Asleep = 0,
+    Omen = 1,
+    Winter = 3,
+    Quiet = 4
 }
 
 // 여정 한 칸: 단계 종류와 바퀴마다의 날 수, 새벽 혼잣말
@@ -60,27 +62,25 @@ public class JourneyLeg
     }
 }
 
-// 생물의 여정과 겨울 수치 (세부 기획서 WIN-01 → JRN-01에서 여정 전체로 넓힘).
+// 날씨 주기와 겨울 수치 (세부 기획서 WIN-01 → JRN-01에서 주기 전체로 넓힘 → SYS-04에서 생물 설정을 덜어냄).
 // 에셋 이름은 장면 참조를 그대로 쓰려고 WinterConfig로 둔다. 난이도는 이 에셋을 바꿔 끼우거나 배율로 바꾼다.
 [CreateAssetMenu(fileName = "WinterConfig", menuName = "Drift30/Winter Config")]
 public class WinterConfig : ScriptableObject
 {
-    [Header("여정 한 바퀴 (JRN-01 4장)")]
+    [Header("날씨 주기 한 바퀴 (JRN-01 4장, SYS-04)")]
     [Tooltip("1일째부터 차례로 지나가고, 끝나면 처음부터 되풀이한다. 마지막 단계 뒤가 다시 첫 단계")]
     [SerializeField] private JourneyLeg[] legs =
     {
         new JourneyLeg(JourneyStage.Asleep, new[] { 3 }, false),
-        new JourneyLeg(JourneyStage.Omen, new[] { 2 }, true,
-            "땅이 울려… 뭔가 움직이기 시작했어.",
+        new JourneyLeg(JourneyStage.Omen, new[] { 3 }, true,
+            "바람 냄새가 달라졌어.",
             "바람이 차가워졌어. 추워지겠어."),
-        new JourneyLeg(JourneyStage.Moving, new[] { 1 }, false, "땅이 걷기 시작했어."),
         new JourneyLeg(JourneyStage.Winter, new[] { 2, 3, 4 }, false),
         new JourneyLeg(JourneyStage.Asleep, new[] { 3 }, false),
-        new JourneyLeg(JourneyStage.Omen, new[] { 2 }, false,
-            "땅이 또 울려… 이번엔 어디로 가는 걸까.",
+        new JourneyLeg(JourneyStage.Omen, new[] { 3 }, false,
+            "하늘이 낮아졌어… 또 추워지려나.",
             "바람이 잔잔해. 춥지는 않을 것 같아."),
-        new JourneyLeg(JourneyStage.Moving, new[] { 1 }, false, "땅이 걷기 시작했어."),
-        new JourneyLeg(JourneyStage.Quiet, new[] { 2 }, false, "…조용하네. 잠깐 쉬어 가는 걸까.")
+        new JourneyLeg(JourneyStage.Quiet, new[] { 2 }, false, "…바람이 잦아들었어.")
     };
 
     [Header("추위 (WIN-01 4장)")]
@@ -101,21 +101,6 @@ public class WinterConfig : ScriptableObject
 
     [Tooltip("겨울에 모닥불이 타는 빠르기 배율. WIN-01: 2")]
     [SerializeField] private float campfireBurnRate = 2f;
-
-    [Header("이동 날 흔들림 (JRN-01 4장)")]
-    [Tooltip("하루 시각 기준 몇 초마다 흔들리는지. JRN-01: 45")]
-    [SerializeField] private float shakeInterval = 45f;
-
-    [Tooltip("한 번 흔들리는 초. JRN-01: 4")]
-    [SerializeField] private float shakeSeconds = 4f;
-
-    [Tooltip("흔들리기 몇 초 전에 혼잣말로 알리는지. JRN-01: 2")]
-    [SerializeField] private float shakeWarnSeconds = 2f;
-
-    [Tooltip("흔들리는 동안 이동 속도 배율. JRN-01: 0.4")]
-    [SerializeField] private float shakeMoveFactor = 0.4f;
-
-    [SerializeField] private string shakeWarnLine = "또 온다…";
 
     [Header("화면")]
     [Tooltip("징조·겨울 색조의 색")]
@@ -145,11 +130,6 @@ public class WinterConfig : ScriptableObject
     public float ColdNightDamage => coldNightDamage * coldMultiplier;
     public float ProtectionRadius => protectionRadius;
     public float CampfireBurnRate => campfireBurnRate;
-    public float ShakeInterval => shakeInterval;
-    public float ShakeSeconds => shakeSeconds;
-    public float ShakeWarnSeconds => shakeWarnSeconds;
-    public float ShakeMoveFactor => shakeMoveFactor;
-    public string ShakeWarnLine => shakeWarnLine;
     public Color TintColor => tintColor;
     public float WinterTintAlpha => winterTintAlpha;
     public Color ColdEdgeColor => coldEdgeColor;
@@ -195,10 +175,6 @@ public class WinterConfig : ScriptableObject
         coldMultiplier = Mathf.Max(0f, coldMultiplier);
         protectionRadius = Mathf.Max(0f, protectionRadius);
         campfireBurnRate = Mathf.Max(0.01f, campfireBurnRate);
-        shakeInterval = Mathf.Max(1f, shakeInterval);
-        shakeSeconds = Mathf.Clamp(shakeSeconds, 0f, shakeInterval);
-        shakeWarnSeconds = Mathf.Clamp(shakeWarnSeconds, 0f, shakeInterval - shakeSeconds);
-        shakeMoveFactor = Mathf.Clamp01(shakeMoveFactor);
         winterTintAlpha = Mathf.Clamp01(winterTintAlpha);
     }
 }

@@ -1,8 +1,9 @@
 using System;
 using UnityEngine;
 
-// 깊은 곳 입구 '틈' (세부 기획서 END-01). 생물 살갗의 숨구멍이다.
-// 열리는 날 새벽이 되면 시작 자리에서 가장 먼 땅에 틈을 놓고 C# event로 알린다.
+// 구조 표식 (세부 기획서 END-01 → SYS-04 구조선 엔딩). 막대에 천 조각을 묶은 깃발로, 곁에서 E로 배를 부른다.
+// 열리는 날 새벽이 되면 시작 자리에서 가장 먼 해변 칸(바다와 맞닿은 땅)에 표식을 놓고 C# event로 알린다.
+// 이름(DeepRift·Rift)은 END-01의 틈에서 고쳐 쓴 것이다. 장면·프리팹·에셋 참조를 그대로 쓰려고 바꾸지 않았다.
 // 열렸는지는 날짜만으로 다시 계산하고 자리는 섬 시드(IslandBuilder.Layout)에서 다시 계산하므로 따로 저장하지 않는다.
 // 이어하기·열린 뒤 시작이면 첫 DayStarted에서 혼잣말 없이 조용히 놓는다(그 새벽 말은 이미 들었으니까).
 public class DeepRift : MonoBehaviour
@@ -13,7 +14,7 @@ public class DeepRift : MonoBehaviour
     [Tooltip("섬 배치(시드로 다시 만들어짐)에서 자리를 계산한다")]
     [SerializeField] private IslandBuilder builder;
 
-    [Tooltip("틈을 담을 부모")]
+    [Tooltip("표식을 담을 부모")]
     [SerializeField] private Transform parent;
 
     private GameObject rift;
@@ -27,7 +28,7 @@ public class DeepRift : MonoBehaviour
     public bool IsOpen => rift != null;
     public EndingConfig Config => config;
 
-    // 틈 한가운데 (땅 높이)
+    // 표식 한가운데 (땅 높이)
     public Vector3 Center => (spanStart + spanEnd) * 0.5f;
     public Vector3 PromptPoint => Center + Vector3.up * config.PromptHeight;
 
@@ -60,7 +61,7 @@ public class DeepRift : MonoBehaviour
         }
     }
 
-    // 틈이 차지한 칸들의 가운데선(선분)까지 땅 위 거리. 2칸 폭이라 한 점보다 선분이 곁을 고르게 잰다
+    // 표식이 차지한 칸들의 가운데선(선분)까지 땅 위 거리. 폭이 1칸이면 한 점까지 거리와 같다
     public float DistanceTo(Vector3 point)
     {
         if (!IsOpen)
@@ -84,13 +85,13 @@ public class DeepRift : MonoBehaviour
     {
         if (builder == null || builder.Layout == null || config.RiftPrefab == null)
         {
-            Debug.LogWarning("틈을 놓을 수 없다: 생성 섬 배치나 틈 프리팹이 없다");
+            Debug.LogWarning("구조 표식을 놓을 수 없다: 생성 섬 배치나 표식 프리팹이 없다");
             return false;
         }
         Vector2Int cell;
         if (!FindSpot(builder.Layout, config.RiftWidth, config.ResourceGap, config.ClearSouth, out cell))
         {
-            Debug.LogWarning("틈을 놓을 땅을 찾지 못했다");
+            Debug.LogWarning("구조 표식을 놓을 땅을 찾지 못했다");
             return false;
         }
         int width = config.RiftWidth;
@@ -102,19 +103,17 @@ public class DeepRift : MonoBehaviour
         return true;
     }
 
-    // 가로로 width칸 붙은 땅 중 시작 칸에서 가장 먼 것. 왼쪽 칸 좌표를 돌려준다.
-    // 자원과 gap 이상 떨어지고 남쪽 clearSouth칸 안에 나무가 없는 자리가 없으면 조건 없이 가장 먼 자리.
+    // 가로로 width칸 붙은 땅 중 바다와 맞닿은(해변) 자리 가운데 시작 칸에서 가장 먼 것. 왼쪽 칸 좌표를 돌려준다.
+    // 자원과 gap 이상 떨어지고 남쪽 clearSouth칸 안에 나무가 없는 해변이 없으면 → 조건 없이 가장 먼 해변 → 그래도 없으면 가장 먼 땅.
     // 같은 배치면 늘 같은 답이다
     public static bool FindSpot(IslandLayout layout, int width, float gap, float clearSouth, out Vector2Int best)
     {
-        if (FindSpot(layout, width, gap, clearSouth, true, out best))
-        {
-            return true;
-        }
-        return FindSpot(layout, width, gap, clearSouth, false, out best);
+        return FindSpot(layout, width, gap, clearSouth, true, true, out best)
+            || FindSpot(layout, width, gap, clearSouth, false, true, out best)
+            || FindSpot(layout, width, gap, clearSouth, false, false, out best);
     }
 
-    private static bool FindSpot(IslandLayout layout, int width, float gap, float clearSouth, bool keepRules, out Vector2Int best)
+    private static bool FindSpot(IslandLayout layout, int width, float gap, float clearSouth, bool keepRules, bool coastOnly, out Vector2Int best)
     {
         best = default;
         float bestDistance = -1f;
@@ -130,6 +129,10 @@ public class DeepRift : MonoBehaviour
                 Vector2 center = new Vector2(x + width * 0.5f, z + 0.5f);
                 float distance = Vector2.Distance(center, start);
                 if (distance <= bestDistance)
+                {
+                    continue;
+                }
+                if (coastOnly && !TouchesSea(layout, x, z, width))
                 {
                     continue;
                 }
@@ -156,7 +159,21 @@ public class DeepRift : MonoBehaviour
         return true;
     }
 
-    // 카메라는 남쪽에서 북쪽을 본다. 틈 폭(양옆 반 칸 더) 안에서 남쪽 clearSouth칸 안에 나무가 있으면 가린다
+    // 차지한 칸 중 하나라도 위·아래·옆(4방향)이 바다(섬 밖 포함)면 해변이다. 배를 부르려면 바다 곁이어야 하니까
+    private static bool TouchesSea(IslandLayout layout, int x, int z, int width)
+    {
+        for (int i = 0; i < width; i++)
+        {
+            int cx = x + i;
+            if (!layout.IsLand(cx + 1, z) || !layout.IsLand(cx - 1, z) || !layout.IsLand(cx, z + 1) || !layout.IsLand(cx, z - 1))
+            {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    // 카메라는 남쪽에서 북쪽을 본다. 표식 폭(양옆 반 칸 더) 안에서 남쪽 clearSouth칸 안에 나무가 있으면 가린다
     private static bool TreeInFront(IslandLayout layout, int x, int z, int width, float clearSouth)
     {
         float rowZ = z + 0.5f;
@@ -177,7 +194,7 @@ public class DeepRift : MonoBehaviour
         return false;
     }
 
-    // 틈이 차지한 칸 가운데마다 자원과 gap 이상
+    // 표식이 차지한 칸 가운데마다 자원과 gap 이상
     private static bool FarFromResources(IslandLayout layout, int x, int z, int width, float gap)
     {
         foreach (IslandLayout.Placement placement in layout.Placements)

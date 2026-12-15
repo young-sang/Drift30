@@ -13,21 +13,20 @@ MonoBehaviour:
   m_Name: EndingConfig
   m_EditorClassIdentifier: Assembly-CSharp::EndingConfig
   openDay: 9
-  openLine: "\u2026\uC5B4\uB514\uC120\uAC00 \uC228\uC18C\uB9AC\uAC00 \uB4E4\uB824. \uB545 \uAE4A\uC740 \uACF3\uC5D0\uC11C."
+  openLine: "\uC218\uD3C9\uC120\uC5D0 \uBC30\uAC00 \uBCF4\uC5EC! \uD574\uBCC0\uC73C\uB85C \uAC00\uC57C \uD574."
   riftPrefab: {fileID: 818424295686126312, guid: af5f9563db82c5647922cf9d4f835e4a, type: 3}
-  riftWidth: 2
+  riftWidth: 1
   resourceGap: 1.5
   reach: 2
   promptHeight: 1
-  promptAction: "\uC7AC\uC6B0\uAE30"
-  confirmText: "\uC0DD\uBB3C\uC744 \uC7AC\uC6B4\uB2E4? \uB3CC\uC544\uC62C \uC218 \uC5C6\uB2E4."
-  confirmYes: "\uC7AC\uC6B4\uB2E4"
+  promptAction: "\uBC30 \uBD80\uB974\uAE30"
+  confirmText: "\uBC30\uB97C \uBD80\uB978\uB2E4? \uC12C\uC744 \uB5A0\uB098\uBA74 \uB3CC\uC544\uC62C \uC218 \uC5C6\uB2E4."
+  confirmYes: "\uBC30\uB97C \uBD80\uB978\uB2E4"
   confirmNo: "\uADF8\uB9CC\uB454\uB2E4"
   endingLines:
-  - "\uAE4A\uC740 \uC228\uC774 \uD55C \uBC88, \uAE38\uAC8C \uC774\uC5B4\uC84C\uB2E4."
-  - "\uBC1C\uBC11\uC758 \uB545\uC774 \uAC78\uC74C\uC744 \uBA48\uCDC4\uB2E4."
-  - "\uB098\uB294 \uC0DD\uBB3C\uC758 \uB4F1\uC5D0\uC11C \uB0B4\uB824\uC654\uB2E4."
-  leftFormat: "{0}\uC77C \uB9CC\uC5D0 \uC0DD\uBB3C\uC744 \uB5A0\uB0AC\uB2E4"
+  - "\uBC30\uAC00 \uCC9C\uCC9C\uD788 \uB2E4\uAC00\uC654\uB2E4."
+  - "\uB098\uB294 \uB9C8\uC9C0\uB9C9\uC73C\uB85C \uC12C\uC744 \uB3CC\uC544\uBCF4\uC558\uB2E4."
+  leftFormat: "{0}\uC77C \uB9CC\uC5D0 \uC12C\uC744 \uB5A0\uB0AC\uB2E4"
   toTitleText: "\uC81C\uBAA9\uC73C\uB85C"
   firstLineDelay: 1
   lineInterval: 1.8

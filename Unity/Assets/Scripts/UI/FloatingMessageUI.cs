@@ -37,16 +37,13 @@ public class FloatingMessageUI : MonoBehaviour
     [Tooltip("모닥불 연료 안내(LIT-01). 비우면 받지 않는다")]
     [SerializeField] private CampfireFueler fueler;
 
-    [Tooltip("여정 새벽 혼잣말(WIN-01·JRN-01). 비우면 받지 않는다")]
+    [Tooltip("날씨 주기 새벽 혼잣말(WIN-01·JRN-01·SYS-04). 비우면 받지 않는다")]
     [SerializeField] private WinterCycle winter;
-
-    [Tooltip("이동 날 흔들림 예고(JRN-01). 비우면 받지 않는다")]
-    [SerializeField] private GroundShake groundShake;
 
     [Tooltip("은신처 자기·거두기 혼잣말(NOM-01). 비우면 받지 않는다")]
     [SerializeField] private ShelterUser shelterUser;
 
-    [Tooltip("깊은 곳 틈이 열리는 새벽 혼잣말 (END-01)")]
+    [Tooltip("구조 표식이 생기는 새벽 혼잣말 (END-01 → SYS-04)")]
     [SerializeField] private DeepRift deepRift;
 
     [Tooltip("말을 띄울 기준(플레이어). 이 위치 위쪽에 띄운다")]
@@ -107,10 +104,6 @@ public class FloatingMessageUI : MonoBehaviour
         {
             winter.DawnLineSpoken += SayDawnLine;
         }
-        if (groundShake != null)
-        {
-            groundShake.Warned += Reply;
-        }
         if (shelterUser != null)
         {
             shelterUser.Said += Say;
@@ -163,10 +156,6 @@ public class FloatingMessageUI : MonoBehaviour
         {
             winter.DawnLineSpoken -= SayDawnLine;
         }
-        if (groundShake != null)
-        {
-            groundShake.Warned -= Reply;
-        }
         if (shelterUser != null)
         {
             shelterUser.Said -= Say;
@@ -177,7 +166,7 @@ public class FloatingMessageUI : MonoBehaviour
         }
     }
 
-    // 여정 새벽의 혼잣말(징조·이동·조용한 곳). 누른 것에 대한 대답이 아니라 차례를 기다린다
+    // 날씨 주기 새벽의 혼잣말(징조·조용한 곳)·구조선 알림. 누른 것에 대한 대답이 아니라 차례를 기다린다
     private void SayDawnLine(string line)
     {
         Say(line, false);

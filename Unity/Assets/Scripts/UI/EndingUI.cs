@@ -2,8 +2,8 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
-// 틈의 확인 창과 엔딩 화면 (세부 기획서 END-01). EndingController의 event만 받아 그린다.
-// 확인 창: "생물을 재운다? 돌아올 수 없다." [재운다] [그만둔다]. Esc는 [그만둔다]와 같다.
+// 구조선 엔딩의 확인 창과 엔딩 화면 (세부 기획서 END-01 → SYS-04). EndingController의 event만 받아 그린다.
+// 확인 창: "배를 부른다? 섬을 떠나면 돌아올 수 없다." [배를 부른다] [그만둔다]. Esc는 [그만둔다]와 같다.
 // 엔딩: 게임 오버 화면과 같은 틀(어두운 덮개 + 가운데 글)에 글이 한 줄씩 나타나고, 마지막에 날짜 줄과 [제목으로].
 // 시간이 멈춘 채 진행되므로 줄 나타내기는 실제 시간(unscaledDeltaTime)으로 센다.
 public class EndingUI : MonoBehaviour

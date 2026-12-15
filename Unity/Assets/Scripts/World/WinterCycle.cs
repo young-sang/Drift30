@@ -1,11 +1,11 @@
 using System;
 using UnityEngine;
 
-// 거대 생물의 여정 (세부 기획서 WIN-01 → JRN-01, DIR-01 4-1-1).
-// 생물은 화면에 보이지 않고, 날짜에 따라 잠듦 → 징조 → 이동 → 겨울 → 잠듦 → 징조 → 이동 → 조용한 곳을 되풀이한다.
+// 날씨 주기 (세부 기획서 WIN-01 → JRN-01 → SYS-04에서 생물 설정·이동 날을 덜어냄).
+// 날짜에 따라 잠잠 → 징조 → 겨울 → 잠잠 → 징조 → 조용한 곳을 되풀이한다.
 // 바퀴마다 겨울이 길고 추워지며, 단계 목록은 WinterConfig 데이터에 있다.
 // 상태는 날짜만으로 정해지므로 따로 저장하지 않는다(이어하면 같은 날짜에서 다시 계산).
-// 새벽마다 상태를 정하고 C# event로 알린다. 화면·혼잣말·추위·흔들림은 이 신호만 받는다.
+// 새벽마다 상태를 정하고 C# event로 알린다. 화면·혼잣말·추위는 이 신호만 받는다.
 // 이름은 장면 참조를 그대로 쓰려고 WinterCycle로 둔다.
 public class WinterCycle : MonoBehaviour
 {
@@ -19,7 +19,7 @@ public class WinterCycle : MonoBehaviour
     // 단계 종류가 바뀔 때마다
     public event Action<JourneyStage> StageChanged;
 
-    // 새벽 혼잣말 (징조·이동·조용한 곳)
+    // 새벽 혼잣말 (징조·조용한 곳)
     public event Action<string> DawnLineSpoken;
 
     // 겨울 첫날 새벽

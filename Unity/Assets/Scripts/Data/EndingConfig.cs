@@ -1,56 +1,56 @@
 using UnityEngine;
 
-// 깊은 곳(틈)과 엔딩의 수치·문구 (세부 기획서 END-01).
+// 구조선 엔딩의 수치·문구 (세부 기획서 END-01 → SYS-04에서 틈·생물을 구조 표식·배로 바꿈).
+// 필드 이름(rift…)은 END-01 때 것이다. 에셋에 저장된 값을 그대로 읽으려고 바꾸지 않았다.
 // 열리는 날·자리 조건·확인 창·엔딩 글을 한곳에 둔다. 엔딩을 늘리거나 조건을 바꿀 때 이 에셋만 고치면 되게 하려는 것이다.
 [CreateAssetMenu(fileName = "EndingConfig", menuName = "Drift30/Ending Config")]
 public class EndingConfig : ScriptableObject
 {
     [Header("열림")]
-    [Tooltip("틈이 열리는 날 (이 날 새벽). 9 = 첫 겨울이 지나간 날")]
+    [Tooltip("구조 표식이 생기는 날 (이 날 새벽). 9 = 첫 겨울이 지나간 날")]
     [SerializeField] private int openDay = 9;
 
     [Tooltip("열리는 새벽 혼잣말")]
-    [SerializeField] private string openLine = "…어디선가 숨소리가 들려. 땅 깊은 곳에서.";
+    [SerializeField] private string openLine = "수평선에 배가 보여! 해변으로 가야 해.";
 
     [Header("자리")]
-    [Tooltip("틈이 놓일 프리팹 (루트 원점 = 두 칸의 가운데, 바닥)")]
+    [Tooltip("구조 표식 프리팹 (루트 원점 = 차지한 칸들의 가운데, 바닥)")]
     [SerializeField] private GameObject riftPrefab;
 
-    [Tooltip("틈 폭 (칸). 가로로 붙은 땅 칸을 이만큼 차지한다")]
-    [SerializeField] private int riftWidth = 2;
+    [Tooltip("표식 폭 (칸). 가로로 붙은 땅 칸을 이만큼 차지한다. SYS-04: 1")]
+    [SerializeField] private int riftWidth = 1;
 
-    [Tooltip("틈이 차지한 칸 가운데에서 다른 자원까지 떨어져야 할 거리 (칸)")]
+    [Tooltip("표식이 차지한 칸 가운데에서 다른 자원까지 떨어져야 할 거리 (칸)")]
     [SerializeField] private float resourceGap = 1.5f;
 
-    [Tooltip("틈 남쪽(카메라 쪽) 이 칸 수 안에 나무가 없는 자리만 고른다. 키 큰 나무에 가려 안 보이지 않게 (CRF-03)")]
+    [Tooltip("표식 남쪽(카메라 쪽) 이 칸 수 안에 나무가 없는 자리만 고른다. 키 큰 나무에 가려 안 보이지 않게 (CRF-03)")]
     [SerializeField] private float clearSouth = 3f;
 
     [Header("E")]
-    [Tooltip("틈 칸 가운데선에서 이 거리 안이면 E로 재울 수 있다 (유닛). 제작대 손 거리와 같게")]
+    [Tooltip("표식 칸 가운데선에서 이 거리 안이면 E로 배를 부를 수 있다 (유닛). 제작대 손 거리와 같게")]
     [SerializeField] private float reach = 2f;
 
     [Tooltip("[E] 안내가 뜨는 높이 (유닛)")]
     [SerializeField] private float promptHeight = 1f;
 
     [Tooltip("[E] 오른쪽 동작 글자")]
-    [SerializeField] private string promptAction = "재우기";
+    [SerializeField] private string promptAction = "배 부르기";
 
     [Header("확인 창")]
-    [SerializeField] private string confirmText = "생물을 재운다? 돌아올 수 없다.";
-    [SerializeField] private string confirmYes = "재운다";
+    [SerializeField] private string confirmText = "배를 부른다? 섬을 떠나면 돌아올 수 없다.";
+    [SerializeField] private string confirmYes = "배를 부른다";
     [SerializeField] private string confirmNo = "그만둔다";
 
     [Header("엔딩")]
     [Tooltip("차례로 나타나는 글. 마지막 줄 다음에 날짜 줄이 온다")]
     [SerializeField] private string[] endingLines =
     {
-        "깊은 숨이 한 번, 길게 이어졌다.",
-        "발밑의 땅이 걸음을 멈췄다.",
-        "나는 생물의 등에서 내려왔다.",
+        "배가 천천히 다가왔다.",
+        "나는 마지막으로 섬을 돌아보았다.",
     };
 
     [Tooltip("마지막 줄. {0} = 날짜")]
-    [SerializeField] private string leftFormat = "{0}일 만에 생물을 떠났다";
+    [SerializeField] private string leftFormat = "{0}일 만에 섬을 떠났다";
 
     [SerializeField] private string toTitleText = "제목으로";
 
