@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   id: stake
   displayName: "\uB9D0\uB69D"
-  worldSprite: {fileID: 21300000, guid: 7937c02067564bc4b775387a3ece3adf, type: 3}
+  worldSprite: {fileID: 21300000, guid: f619fba1576caff4f95dcc6e4e9bdd38, type: 3}
   worldWidth: 0.55
   icon: {fileID: 0}
   maxStack: 20
