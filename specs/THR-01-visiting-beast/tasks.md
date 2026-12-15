@@ -12,5 +12,6 @@
   - 기준 5: 들개 2 → Capture → JSON → PendingSave로 씬 다시 → 2마리. `BeastCount` 지운 옛 JSON → 0마리, 에러 없음 (`Temp/McpShots/THR01_capture*.json`)
   - 측정 중 고침: 프레임 간격이 길면 한 걸음이 플레이어를 지나쳐 겹쳐 섬 → 걸음을 멈출 자리까지 남은 거리로 자름
   - save.json `Temp/McpShots/save_backup_THR01.json`으로 백업 후 되돌림
-- [x] T006 그림 v1 격자 시트 `Unity/Temp/McpShots/THR01_art_v1_sheet.png` → **사용자 승인 대기**. 승인되면 `Art/Sprites/`로(걷기 시트의 알파 ≤ 40 점 지우기), BeastConfig 프레임·아이템 그림·PlayerToolCarry.spear 교체
+- [x] T006 그림 v1 격자 시트 `Unity/Temp/McpShots/THR01_art_v1_sheet.png` → 2026-12-15 사용자가 5장 모두 승인.
+- [x] T008 교체: `Art/Sprites/Drift30_BeastWalk.png`(칸 444×245 ×4, 알파 ≤ 40 점과 프레임 밖 점 지움)·`Drift30_BeastBite.png`(물기 개가 걷기보다 약 1.45배 크게 그려져 0.69배로 줄임, 칸 500×245 ×3), 둘 다 PPU 400·기준점 (0.5, 0.049) 발 아래. `Drift30_ItemMeat/Hide.png`(1254 정사각, PPU 1536), `Drift30_StoneSpear.png`(PPU 2164/1.2, 기준점 (0.5, 0.25)). BeastConfig 프레임·Beast.prefab 기본 그림·Item_Meat/Hide/StoneSpear·PlayerToolCarry.spear 연결. 캡처 `Unity/Temp/McpShots/THR01_art_1920x1080.png`·`THR01_art_1279x719.png`, 콘솔 0건. 임시 그림 `Art/Sprites/Temp/Temp_Beast*`·`Temp_ItemMeat/Hide`·`Temp_StoneSpear`는 이제 안 쓰임(지우기는 물어본 뒤)
 - [x] T007 HANDOFF·PLAYTEST ⑬ 갱신, 커밋

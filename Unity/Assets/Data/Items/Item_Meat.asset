@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   id: meat
   displayName: "\uACE0\uAE30"
-  worldSprite: {fileID: 21300000, guid: 7c1fdae09bce3f945b844b5402460c17, type: 3}
+  worldSprite: {fileID: 21300000, guid: 1882bd79b96fd6c4589f68984e5c418c, type: 3}
   worldWidth: 0.4
   icon: {fileID: 0}
   maxStack: 10

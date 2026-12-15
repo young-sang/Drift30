@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   id: hide
   displayName: "\uAC00\uC8FD"
-  worldSprite: {fileID: 21300000, guid: dd1f48d039334ed4aa2397a95e449e90, type: 3}
+  worldSprite: {fileID: 21300000, guid: 7ccacaa07b1047647be644ff0e9db384, type: 3}
   worldWidth: 0.4
   icon: {fileID: 0}
   maxStack: 10

@@ -3147,7 +3147,7 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 3414156cccf25554ab94c157f1b89a8e, type: 3}
   pickaxe: {fileID: 21300000, guid: 270ca073ed6f4a3fb51591f9ce857db2, type: 3}
   torch: {fileID: 21300000, guid: b562543b4e8d4ae4b10c66cfa3ab109e, type: 3}
-  spear: {fileID: 21300000, guid: 573bc9bac7698b84ab1a6cf95a77ef8a, type: 3}
+  spear: {fileID: 21300000, guid: 38d07534bf817b54c827e1dcf96557ff, type: 3}
 --- !u!210 &817477676
 SortingGroup:
   m_ObjectHideFlags: 0
