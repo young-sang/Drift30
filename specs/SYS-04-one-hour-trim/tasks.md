@@ -13,4 +13,5 @@
   - 기준 5: 바꾸기 전 save.json(백업)을 Day 9·Day 6(옛 이동 날)으로 PendingSave → 에러 없음, 9일째 표식 1개 같은 시드 자리 Beach, 6일째 Omen
   - 캡처 `Unity/Temp/McpShots/SYS04_flag_1920x1080.png`·`SYS04_confirm_1920x1080.png`·`SYS04_ending_1920x1080.png`·`SYS04_ending_1279x719-1.png`(Game 창 크기 잠시 바꿨다 되돌림)
   - save.json은 `Temp/McpShots/save_backup_SYS04.json`으로 백업 후 되돌림. 콘솔 에러 0건(측정 중 MCP 캡처의 PlayerLoop 재귀 경고 5건은 지운 뒤 다시 컴파일해 0건)
+- [x] T008 [E] 배 부르기 높이 1 → 1.8(`EndingConfig.asset` promptHeight, 메인 세션 요청). 깃발 꼭대기 위에 떠 그림과 겹치지 않음: `Unity/Temp/McpShots/SYS04_prompt_1920x1080.png`·`SYS04_prompt_1279x719.png`. 측정용 Game 창 크기 항목 "SYS04 odd" 지움. 콘솔 에러 0건
 - [x] T007 문서 표시(DIR-01·DIR-02·JRN-01·END-01), PLAYTEST ⑨·⑫, HANDOFF, 커밋

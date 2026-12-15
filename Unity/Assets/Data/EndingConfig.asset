@@ -18,7 +18,7 @@ MonoBehaviour:
   riftWidth: 1
   resourceGap: 1.5
   reach: 2
-  promptHeight: 1
+  promptHeight: 1.8
   promptAction: "\uBC30 \uBD80\uB974\uAE30"
   confirmText: "\uBC30\uB97C \uBD80\uB978\uB2E4? \uC12C\uC744 \uB5A0\uB098\uBA74 \uB3CC\uC544\uC62C \uC218 \uC5C6\uB2E4."
   confirmYes: "\uBC30\uB97C \uBD80\uB978\uB2E4"
