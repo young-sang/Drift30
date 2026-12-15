@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: TimeConfig
   m_EditorClassIdentifier: Assembly-CSharp::TimeConfig
   dayLength: 480
-  lengthMultiplier: 1
+  lengthMultiplier: 0.5
   dawnEnd: 40
   dayEnd: 280
   duskEnd: 340

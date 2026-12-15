@@ -15,7 +15,7 @@ MonoBehaviour:
   maxValue: 100
   hungerDecay: 0.125
   starveDamage: 1
-  hungerMultiplier: 1
+  hungerMultiplier: 2
   damageMultiplier: 1
   warningThreshold: 20
   warningBlinkSeconds: 0.5
