@@ -95,7 +95,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: c3de30afbfbad164ca01f1e6b5a7a684, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 61a88bd175cd4194590ce982aa713937, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -188,5 +188,5 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Shelter
   data: {fileID: 11400000, guid: 46aae1a7ac3fbdf4fa115e0f3dadf290, type: 2}
-  promptHeight: 1.62
-  barHeight: 1.38
+  promptHeight: 1.84
+  barHeight: 1.62
