@@ -1057,6 +1057,7 @@ GameObject:
   - component: {fileID: 180521062}
   - component: {fileID: 180521065}
   - component: {fileID: 180521064}
+  - component: {fileID: 180521066}
   m_Layer: 0
   m_Name: Systems
   m_TagString: Untagged
@@ -1185,6 +1186,7 @@ MonoBehaviour:
   firstFind: {fileID: 702315562}
   player: {fileID: 702315545}
   playerBody: {fileID: 702315548}
+  beasts: {fileID: 180521066}
   placedParent: {fileID: 1449201117}
   groundItemParent: {fileID: 1697456058}
   cameraConfig: {fileID: 11400000, guid: fde2d0cc95f721647b9005ccfc3c5a72, type: 2}
@@ -1243,6 +1245,27 @@ MonoBehaviour:
   timeManager: {fileID: 180521058}
   builder: {fileID: 180521060}
   parent: {fileID: 1697456058}
+--- !u!114 &180521066
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 180521054}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e4562580acb83e949a0dd95a7f426ba1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BeastSpawner
+  config: {fileID: 11400000, guid: aa4f176c0e95bc64f9e6c1dc9f22c3d3, type: 2}
+  timeManager: {fileID: 180521058}
+  builder: {fileID: 180521060}
+  player: {fileID: 702315545}
+  stats: {fileID: 702315556}
+  beastParent: {fileID: 1999007923}
+  groundItemParent: {fileID: 1697456058}
+  cameraConfig: {fileID: 11400000, guid: fde2d0cc95f721647b9005ccfc3c5a72, type: 2}
+  itemMaterial: {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
 --- !u!114 &182632786
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2874,6 +2897,7 @@ MonoBehaviour:
   stats: {fileID: 702315556}
   mover: {fileID: 702315546}
   placer: {fileID: 702315554}
+  beasts: {fileID: 180521066}
   gameSpeed: {fileID: 180521056}
 --- !u!1 &713648333
 GameObject:
@@ -3123,6 +3147,7 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 3414156cccf25554ab94c157f1b89a8e, type: 3}
   pickaxe: {fileID: 21300000, guid: 270ca073ed6f4a3fb51591f9ce857db2, type: 3}
   torch: {fileID: 21300000, guid: b562543b4e8d4ae4b10c66cfa3ab109e, type: 3}
+  spear: {fileID: 21300000, guid: 573bc9bac7698b84ab1a6cf95a77ef8a, type: 3}
 --- !u!210 &817477676
 SortingGroup:
   m_ObjectHideFlags: 0
@@ -3367,6 +3392,7 @@ MonoBehaviour:
   winter: {fileID: 180521062}
   shelterUser: {fileID: 702315565}
   deepRift: {fileID: 180521065}
+  beasts: {fileID: 180521066}
   anchor: {fileID: 702315545}
   label: {fileID: 917334501}
 --- !u!114 &917334500
@@ -7391,6 +7417,37 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CameraFacingSprite
   cameraConfig: {fileID: 11400000, guid: fde2d0cc95f721647b9005ccfc3c5a72, type: 2}
+--- !u!1 &1999007922
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1999007923}
+  m_Layer: 0
+  m_Name: Beasts
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1999007923
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1999007922}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &2056930218
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7805,3 +7862,4 @@ SceneRoots:
   - {fileID: 990249945}
   - {fileID: 180521057}
   - {fileID: 88038485}
+  - {fileID: 1999007923}

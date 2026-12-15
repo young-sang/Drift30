@@ -21,6 +21,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 7152203d81e844f43841fedb95b5f279, type: 2}
   - {fileID: 11400000, guid: cf4589ae6f907774aa852694616963fa, type: 2}
   - {fileID: 11400000, guid: 8e2771d596bb8b9468c9cf0767a4c9e0, type: 2}
+  - {fileID: 11400000, guid: e064f57d7b360c44fbb3ac2e10a8c112, type: 2}
   workbenchRecipes:
   - {fileID: 11400000, guid: 674b749bf535a78409f37ca672b87353, type: 2}
   - {fileID: 11400000, guid: d943f683ee7f971459208319fa305788, type: 2}
@@ -35,6 +36,9 @@ MonoBehaviour:
   loomReach: 2
   loomTitle: "\uBCA0\uD2C0"
   workbenchPrompt: E
+  stationWindowRightMargin: 24
+  stationWindowTopReserve: 170
+  stationWindowBottomReserve: 130
   panelWidth: 320
   rowHeight: 72
   rowSpacing: 6

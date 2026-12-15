@@ -60,6 +60,7 @@ public class SurvivalConfig : ScriptableObject
     [Header("쓰러진 이유 (UX-04, 도움말 없이 이유만)")]
     [SerializeField] private string fellHungerText = "배고픔에 쓰러졌다.";
     [SerializeField] private string fellColdText = "추위에 쓰러졌다.";
+    [SerializeField] private string fellBeastText = "짐승에게 쓰러졌다.";
 
     public float MaxValue => maxValue;
     public float HungerDecay => hungerDecay * hungerMultiplier;
@@ -91,6 +92,8 @@ public class SurvivalConfig : ScriptableObject
                 return fellHungerText;
             case SurvivalStats.DamageCause.Cold:
                 return fellColdText;
+            case SurvivalStats.DamageCause.Beast:
+                return fellBeastText;
             default:
                 return string.Empty;
         }

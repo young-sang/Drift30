@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 319a610d6b50feb48a597779dbe0b29c, type: 3}
+  m_Name: BeastConfig
+  m_EditorClassIdentifier: Assembly-CSharp::BeastConfig
+  visitEveryDays: 3
+  maxAlive: 4
+  spawnMinDistance: 10
+  playerMovement: {fileID: 11400000, guid: fe676f824e50b824d822f6811586f53e, type: 2}
+  speedRatio: 0.8
+  biteRange: 1
+  biteDamage: 15
+  biteInterval: 2
+  damageMultiplier: 1
+  winterConfig: {fileID: 11400000, guid: 070611c231083704ab7cb5f13bd6fa1e, type: 2}
+  hitsToKill: 3
+  meatItem: {fileID: 11400000, guid: dc08bb87886c3be4aa57fa671cdac632, type: 2}
+  hideItem: {fileID: 11400000, guid: 568cfa0de897ab9469ac136841dcfd9d, type: 2}
+  prefab: {fileID: 4150346314756942165, guid: 3215a8172fa4ffd4688b9b3111f4fbf8, type: 3}
+  walkFrames:
+  - {fileID: -6321771180797423982, guid: 02f2e5ab5689155449b75168f46a1762, type: 3}
+  - {fileID: 4237182526430935401, guid: 02f2e5ab5689155449b75168f46a1762, type: 3}
+  - {fileID: -8074805873517655117, guid: 02f2e5ab5689155449b75168f46a1762, type: 3}
+  - {fileID: 412084788674503915, guid: 02f2e5ab5689155449b75168f46a1762, type: 3}
+  biteFrames:
+  - {fileID: -8183926324856047187, guid: a7a959b3510457f43a72e1d808af11d7, type: 3}
+  - {fileID: -3208171046043641316, guid: a7a959b3510457f43a72e1d808af11d7, type: 3}
+  - {fileID: -8269604871882734573, guid: a7a959b3510457f43a72e1d808af11d7, type: 3}
+  walkFramesPerSecond: 8
+  biteFramesPerSecond: 6
+  widthInCells: 1.3
+  growlLine: "\u2026\uC5B4\uB514\uC120\uAC00 \uC73C\uB974\uB801\uAC70\uB9AC\uB294 \uC18C\uB9AC\uAC00 \uB098."
+  bitLine: "\uC557!"
+  sleepBlockedLine: "\uBC16\uC5D0 \uBB54\uAC00 \uC788\uC5B4. \uC798 \uC218 \uC5C6\uC5B4."

@@ -9,7 +9,7 @@ public class SurvivalStats : MonoBehaviour
     [SerializeField] private SurvivalConfig config;
 
     // 체력을 깎는 원인 (UX-04 쓰러진 이유). 새 원인은 맨 끝에 더한다
-    public enum DamageCause { None, Hunger, Cold }
+    public enum DamageCause { None, Hunger, Cold, Beast }
 
     private bool dead;
 

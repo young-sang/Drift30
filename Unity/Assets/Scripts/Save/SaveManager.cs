@@ -23,6 +23,9 @@ public class SaveManager : MonoBehaviour
     [SerializeField] private Transform player;
     [SerializeField] private Rigidbody playerBody;
 
+    [Tooltip("살아 있는 들개 수 (THR-01). 비우면 저장하지 않는다")]
+    [SerializeField] private BeastSpawner beasts;
+
     [Tooltip("놓인 것·자란 나무를 다시 만들 부모")]
     [SerializeField] private Transform placedParent;
 
@@ -115,6 +118,10 @@ public class SaveManager : MonoBehaviour
         {
             data.FoundItems.AddRange(firstFind.Found);
         }
+        if (beasts != null)
+        {
+            data.BeastCount = beasts.AliveCount;
+        }
 
         foreach (WorldItem item in WorldItem.Active)
         {
@@ -192,6 +199,11 @@ public class SaveManager : MonoBehaviour
         if (firstFind != null)
         {
             firstFind.Restore(data.FoundItems);
+        }
+        // 플레이어를 옮긴 뒤에 불러야 플레이어에게서 먼 곳에 나타난다
+        if (beasts != null && data.BeastCount > 0)
+        {
+            beasts.Restore(data.BeastCount);
         }
     }
 

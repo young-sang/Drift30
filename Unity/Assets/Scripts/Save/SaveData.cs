@@ -34,6 +34,9 @@ public class SaveData
 
     // 이번 판에서 처음 얻은 아이템 id (UX-01). 예전 저장에는 없어서 빈 목록으로 읽힌다
     public List<string> FoundItems = new List<string>();
+
+    // 살아 있는 들개 수 (THR-01). 위치는 저장하지 않고 이어하면 새로 먼 곳에 나타난다. 예전 저장에는 없어 0으로 읽힌다
+    public int BeastCount;
 }
 
 [Serializable]

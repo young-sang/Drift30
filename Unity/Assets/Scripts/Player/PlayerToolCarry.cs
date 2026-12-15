@@ -12,7 +12,9 @@ public sealed class PlayerToolCarry : MonoBehaviour
         StoneAxe,
         Pickaxe,
         // 휘두르지 않고 손에 들기만 한다. 스페이스는 맨손과 같다 (LIT-01 Q5)
-        Torch
+        Torch,
+        // 들개를 찌른다 (THR-01). 에셋이 정수로 저장하므로 새 도구는 맨 끝에 더한다
+        Spear
     }
 
     [Tooltip("손 칸이 든 도구를 정한다 (INV-02)")]
@@ -30,6 +32,9 @@ public sealed class PlayerToolCarry : MonoBehaviour
 
     [Tooltip("손에 든 횃불 그림 (LIT-01)")]
     [SerializeField] private Sprite torch;
+
+    [Tooltip("손에 든 돌창 그림 (THR-01)")]
+    [SerializeField] private Sprite spear;
 
     // 칸마다 붙은 각도 값. 칸 배열과 같은 순서
     private ToolView[] slotViews = new ToolView[0];
@@ -93,6 +98,8 @@ public sealed class PlayerToolCarry : MonoBehaviour
                 return pickaxe;
             case Tool.Torch:
                 return torch;
+            case Tool.Spear:
+                return spear;
             default:
                 return null;
         }

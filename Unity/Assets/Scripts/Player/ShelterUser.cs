@@ -17,6 +17,9 @@ public class ShelterUser : MonoBehaviour
     [Tooltip("펼칠 때 인벤토리의 닳은 값을 은신처로 옮긴다")]
     [SerializeField] private PlayerPlacer placer;
 
+    [Tooltip("들개가 살아 있으면 잠들 수 없다 (THR-01 Q4). 비우면 보지 않는다")]
+    [SerializeField] private BeastSpawner beasts;
+
     [Tooltip("깨면 돌아갈 빨리 감기 배율 (에디터 전용). 비우면 1")]
     [SerializeField] private GameSpeed gameSpeed;
 
@@ -87,6 +90,12 @@ public class ShelterUser : MonoBehaviour
         }
         if (CanSleepNow)
         {
+            // 거두기(새벽·낮)는 그대로 두고, 잠만 막는다
+            if (beasts != null && beasts.AnyAlive)
+            {
+                Said?.Invoke(beasts.Config.SleepBlockedLine, true);
+                return;
+            }
             Sleep(shelter);
         }
         else
