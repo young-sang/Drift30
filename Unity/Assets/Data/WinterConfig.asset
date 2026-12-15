@@ -12,12 +12,43 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc97d1cd581f39e42b653987ab6da5b0, type: 3}
   m_Name: WinterConfig
   m_EditorClassIdentifier: Assembly-CSharp::WinterConfig
-  omenStartDay: 4
-  omenDays: 2
-  winterDays: 2
+  legs:
+  - kind: 0
+    daysByLap: 03000000i
+    tinted: 0
+    dawnLines: []
+  - kind: 1
+    daysByLap: 03000000i
+    tinted: 1
+    dawnLines:
+    - "\uBC14\uB78C \uB0C4\uC0C8\uAC00 \uB2EC\uB77C\uC84C\uC5B4."
+    - "\uBC14\uB78C\uC774 \uCC28\uAC00\uC6CC\uC84C\uC5B4. \uCD94\uC6CC\uC9C0\uACA0\uC5B4."
+  - kind: 3
+    daysByLap: 020000000300000004000000i
+    tinted: 0
+    dawnLines: []
+  - kind: 0
+    daysByLap: 03000000i
+    tinted: 0
+    dawnLines: []
+  - kind: 1
+    daysByLap: 03000000i
+    tinted: 0
+    dawnLines:
+    - "\uD558\uB298\uC774 \uB0AE\uC544\uC84C\uC5B4\u2026 \uB610 \uCD94\uC6CC\uC9C0\uB824\uB098."
+    - "\uBC14\uB78C\uC774 \uC794\uC794\uD574. \uCDA5\uC9C0\uB294 \uC54A\uC744 \uAC83 \uAC19\uC544."
+  - kind: 4
+    daysByLap: 02000000i
+    tinted: 0
+    dawnLines:
+    - "\u2026\uBC14\uB78C\uC774 \uC7A6\uC544\uB4E4\uC5C8\uC5B4."
   coldDamage: 0.1
   coldNightDamage: 0.5
-  coldMultiplier: 1
+  coldMultiplier: 2
+  coldMultiplierByLap:
+  - 1
+  - 1.25
+  - 1.5
   protectionRadius: 3
   campfireBurnRate: 2
   tintColor: {r: 0.55, g: 0.75, b: 1, a: 1}
@@ -26,8 +57,6 @@ MonoBehaviour:
   - 0.16
   winterTintAlpha: 0.24
   coldEdgeColor: {r: 0.6, g: 0.85, b: 1, a: 0.75}
-  omenLines:
-  - "\uB545\uC774 \uC6B8\uB824\u2026 \uBB54\uAC00 \uC6C0\uC9C1\uC774\uAE30 \uC2DC\uC791\uD588\uC5B4."
-  - "\uBC14\uB78C\uC774 \uCC28\uAC00\uC6CC\uC84C\uC5B4. \uCD94\uC6CC\uC9C0\uACA0\uC5B4."
   winterBanner: "\uACA8\uC6B8\uC774 \uC654\uB2E4"
+  winterEndBanner: "\uACA8\uC6B8\uC774 \uC9C0\uB098\uAC14\uB2E4"
   clockSuffix: " \xB7 \uACA8\uC6B8"

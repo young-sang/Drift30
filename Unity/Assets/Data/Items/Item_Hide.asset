@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0030a692b0189bb458a020934a65f9df, type: 3}
+  m_Name: Item_Hide
+  m_EditorClassIdentifier: Assembly-CSharp::ItemData
+  id: hide
+  displayName: "\uAC00\uC8FD"
+  worldSprite: {fileID: 21300000, guid: 7ccacaa07b1047647be644ff0e9db384, type: 3}
+  worldWidth: 0.4
+  icon: {fileID: 0}
+  maxStack: 10
+  toolKind: 0
+  equipSlot: -1
+  hungerRestore: 0
+  healthRestore: 0
+  plantPrefab: {fileID: 0}
+  burnSeconds: 0
+  useCount: 0
+  firstFindLine: "\uC9C8\uAE34 \uAC00\uC8FD\uC774\uC57C. \uC5B8\uC820\uAC00 \uC4F8\uBAA8\uAC00 \uC788\uACA0\uC9C0."
+  firstCraftLine: 
+  firstPlaceLine: 

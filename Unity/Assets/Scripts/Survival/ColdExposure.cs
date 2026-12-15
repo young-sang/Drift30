@@ -10,6 +10,9 @@ public class ColdExposure : MonoBehaviour
     [SerializeField] private TimeManager timeManager;
     [SerializeField] private SurvivalStats stats;
 
+    [Tooltip("은신처에서 자는 동안은 추위가 없다 (NOM-01). 비우면 보지 않는다")]
+    [SerializeField] private ShelterUser sleeper;
+
     // 추위 속에 들어가거나 벗어날 때
     public event Action<bool> ExposedChanged;
 
@@ -17,7 +20,8 @@ public class ColdExposure : MonoBehaviour
 
     private void Update()
     {
-        bool exposed = winter.IsWinter && !stats.IsDead && !IsProtected();
+        bool sleeping = sleeper != null && sleeper.IsSleeping;
+        bool exposed = winter.IsWinter && !stats.IsDead && !sleeping && !IsProtected();
         if (exposed != IsExposed)
         {
             IsExposed = exposed;
@@ -29,7 +33,9 @@ public class ColdExposure : MonoBehaviour
         }
         WinterConfig config = winter.Config;
         float rate = timeManager.CurrentPhase == TimeManager.Phase.Night ? config.ColdNightDamage : config.ColdDamage;
-        stats.TakeDamage(rate * Time.deltaTime);
+        // 뒤 바퀴의 겨울일수록 춥다 (JRN-01)
+        rate *= winter.ColdMultiplier;
+        stats.TakeDamage(rate * Time.deltaTime, SurvivalStats.DamageCause.Cold);
     }
 
     // 타는 모닥불 둘레 몇 칸 안인지 (땅 위 거리)

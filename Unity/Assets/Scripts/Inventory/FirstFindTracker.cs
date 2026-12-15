@@ -11,10 +11,22 @@ public class FirstFindTracker : MonoBehaviour
     [SerializeField] private PlayerPickup pickup;
     [SerializeField] private Crafter crafter;
 
+    [Tooltip("처음 놓음 혼잣말(NOM-03 베틀). 비우면 받지 않는다")]
+    [SerializeField] private PlayerPlacer placer;
+
+    // 놓기는 얻기와 따로 센다(베틀은 만들 때 이미 "얻음"으로 기억되므로). 같은 목록에 이 앞붙이로 넣어 함께 저장한다
+    private const string PlacedPrefix = "placed:";
+
     private readonly HashSet<string> found = new HashSet<string>();
 
     // 줍기·뜯기로 처음 얻었고, 그 아이템에 할 말이 있을 때
     public event Action<ItemData> FirstFound;
+
+    // 제작으로 처음 얻었고, 처음 만들 때 할 말(firstCraftLine)이 있을 때 (NOM-02)
+    public event Action<ItemData> FirstCrafted;
+
+    // 처음 땅에 놓았고, 그 아이템에 처음 놓을 때 할 말(firstPlaceLine)이 있을 때 (NOM-03)
+    public event Action<ItemData> FirstPlaced;
 
     public IEnumerable<string> Found => found;
 
@@ -25,6 +37,10 @@ public class FirstFindTracker : MonoBehaviour
         {
             crafter.Crafted += HandleCrafted;
         }
+        if (placer != null)
+        {
+            placer.Placed += HandlePlaced;
+        }
     }
 
     private void OnDisable()
@@ -33,6 +49,10 @@ public class FirstFindTracker : MonoBehaviour
         if (crafter != null)
         {
             crafter.Crafted -= HandleCrafted;
+        }
+        if (placer != null)
+        {
+            placer.Placed -= HandlePlaced;
         }
     }
 
@@ -63,7 +83,23 @@ public class FirstFindTracker : MonoBehaviour
 
     private void HandleCrafted(RecipeData recipe)
     {
-        Mark(recipe.Result);
+        if (Mark(recipe.Result) && !string.IsNullOrEmpty(recipe.Result.FirstCraftLine))
+        {
+            FirstCrafted?.Invoke(recipe.Result);
+        }
+    }
+
+    private void HandlePlaced(GameObject placed)
+    {
+        ItemData item = placer.LastPlacedItem;
+        if (item == null || string.IsNullOrEmpty(item.FirstPlaceLine) || string.IsNullOrEmpty(item.Id))
+        {
+            return;
+        }
+        if (found.Add(PlacedPrefix + item.Id))
+        {
+            FirstPlaced?.Invoke(item);
+        }
     }
 
     // 처음이면 기억하고 true

@@ -36,6 +36,9 @@ public class ToolUseConfig : ScriptableObject
     [Tooltip("손 닿는 곳에 돌무더기가 있는데 곡괭이가 없을 때")]
     [SerializeField] private string needPickaxeMessage = "곡괭이가 있어야 해.";
 
+    [Tooltip("손 닿는 곳에 들개만 있는데 돌창이 없을 때 (THR-01: 돌도끼·곡괭이로는 맞힐 수 없음)")]
+    [SerializeField] private string needSpearMessage = "창이 있어야 해.";
+
     public float Reach => reach;
 
     public string NeedToolMessage(PlayerToolCarry.Tool tool)
@@ -46,6 +49,8 @@ public class ToolUseConfig : ScriptableObject
                 return needAxeMessage;
             case PlayerToolCarry.Tool.Pickaxe:
                 return needPickaxeMessage;
+            case PlayerToolCarry.Tool.Spear:
+                return needSpearMessage;
             default:
                 return string.Empty;
         }

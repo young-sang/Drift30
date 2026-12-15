@@ -50,6 +50,8 @@ public class TitleMenuUI : MonoBehaviour
     {
         SaveSystem.Delete();
         GameSession.PendingSave = null;
+        // 새 판에서만 조작법 카드를 띄운다 (UX-04). 이어하기·다시 하기에서는 나오지 않는다
+        GameSession.ShowGuide = true;
         SceneManager.LoadScene(config.IslandScene);
     }
 }

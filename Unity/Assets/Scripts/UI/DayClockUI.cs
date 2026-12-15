@@ -115,7 +115,7 @@ public class DayClockUI : MonoBehaviour
         }
     }
 
-    private void HandleStageChanged(WinterCycle.Stage stage)
+    private void HandleStageChanged(JourneyStage stage)
     {
         HighlightPhase(timeManager.CurrentPhase);
     }

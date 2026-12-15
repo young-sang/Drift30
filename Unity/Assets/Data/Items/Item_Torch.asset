@@ -22,4 +22,4 @@ MonoBehaviour:
   equipSlot: 0
   hungerRestore: 0
   plantPrefab: {fileID: 0}
-  burnSeconds: 240
+  burnSeconds: 120

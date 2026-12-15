@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 517f31599cf54f32bc5c66f686c495b0, type: 3}
+  m_Name: ShelterData
+  m_EditorClassIdentifier: Assembly-CSharp::ShelterData
+  item: {fileID: 11400000, guid: 688b4f34815749d09cc7b303229b0601, type: 2}
+  sleepTimeScale: 20
+  sleepPrompt: "자기"
+  packPrompt: "거두기"
+  sleepingText: "잠들었다…"
+  wokeText: "잘 잤다."
+  packedText: "은신처를 챙겼어."
+  fullText: "짐이 꽉 찼어."
+  collapsedText: "은신처가 무너졌어."
+  sleepCoverColor: {r: 0.02, g: 0.03, b: 0.06, a: 0.88}

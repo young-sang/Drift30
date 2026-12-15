@@ -45,11 +45,22 @@ public class SurvivalConfig : ScriptableObject
     [Tooltip("먹었을 때 머리 위 안내. {0}: 찬 배고픔")]
     [SerializeField] private string ateFormat = "배가 좀 찼어.";
 
+    [Header("붕대 (SUR-04)")]
+    [Tooltip("붕대를 감았을 때 머리 위 안내")]
+    [SerializeField] private string healedText = "좀 낫네.";
+    [Tooltip("체력이 가득이라 감지 않을 때")]
+    [SerializeField] private string healthFullText = "다친 데가 없어.";
+
     [Header("게임 오버")]
     [SerializeField] private string gameOverTitle = "쓰러졌다";
     [Tooltip("{0}: 분, {1}: 초")]
     [SerializeField] private string survivedFormat = "{0}분 {1}초 버팀";
     [SerializeField] private string restartText = "다시 하기";
+
+    [Header("쓰러진 이유 (UX-04, 도움말 없이 이유만)")]
+    [SerializeField] private string fellHungerText = "배고픔에 쓰러졌다.";
+    [SerializeField] private string fellColdText = "추위에 쓰러졌다.";
+    [SerializeField] private string fellBeastText = "짐승에게 쓰러졌다.";
 
     public float MaxValue => maxValue;
     public float HungerDecay => hungerDecay * hungerMultiplier;
@@ -66,9 +77,27 @@ public class SurvivalConfig : ScriptableObject
     public string HealthLabel => healthLabel;
     public float[] Speeds => speeds;
     public string AteFormat => ateFormat;
+    public string HealedText => healedText;
+    public string HealthFullText => healthFullText;
     public string GameOverTitle => gameOverTitle;
     public string SurvivedFormat => survivedFormat;
     public string RestartText => restartText;
+
+    // 원인을 모르면(None) 빈 줄
+    public string CauseText(SurvivalStats.DamageCause cause)
+    {
+        switch (cause)
+        {
+            case SurvivalStats.DamageCause.Hunger:
+                return fellHungerText;
+            case SurvivalStats.DamageCause.Cold:
+                return fellColdText;
+            case SurvivalStats.DamageCause.Beast:
+                return fellBeastText;
+            default:
+                return string.Empty;
+        }
+    }
 
     private void OnValidate()
     {

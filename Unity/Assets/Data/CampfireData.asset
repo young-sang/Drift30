@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 59bd5570303507f438294015c8d5382c, type: 3}
   m_Name: CampfireData
   m_EditorClassIdentifier: Assembly-CSharp::CampfireData
-  burnSeconds: 480
+  burnSeconds: 240
   lightRadius: 3
   lightFeather: 1
   burningSprite: {fileID: 21300000, guid: 3642f4ac22a646a09fe4191546ec90c3, type: 3}
@@ -20,9 +20,9 @@ MonoBehaviour:
   flickerAmount: 0.05
   flickerSpeed: 6
   fuelItem: {fileID: 11400000, guid: f1be31fcd95e30843b96e7ab6b32a920, type: 2}
-  fuelSeconds: 120
-  maxSeconds: 480
-  shrinkBelowSeconds: 240
+  fuelSeconds: 60
+  maxSeconds: 240
+  shrinkBelowSeconds: 120
   minFlameScale: 0.5
   minLightRadius: 1.5
   ashItem: {fileID: 11400000, guid: 2ccb0a7e0e7415544bcf0c2c1a06dcf4, type: 2}

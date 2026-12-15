@@ -2,7 +2,8 @@ using UnityEngine;
 using UnityEngine.UI;
 
 // 칸 아래쪽에 남은 시간 막대를 그린다 (세부 기획서 LIT-01 쓰던 횃불). 인벤토리 칸과 손 칸이 함께 쓴다.
-// 닳는 아이템(ItemData.Burns)이 있을 때만 보이고, 남은 비율만큼 채운다.
+// 닳는 아이템(ItemData.HasWear: 횃불의 시간, NOM-01 은신처의 횟수)이 있을 때만 보이고, 남은 비율만큼 채운다.
+// 펼친 은신처 머리 위 막대(ShelterWearUI)도 같은 모양을 쓴다.
 public static class WearBar
 {
     private static readonly Color BackColor = new Color(0f, 0f, 0f, 0.65f);
@@ -33,7 +34,7 @@ public static class WearBar
 
     public static void Set(RectTransform fill, ItemData item, float used)
     {
-        bool show = item != null && item.Burns;
+        bool show = item != null && item.HasWear;
         GameObject back = fill.parent.gameObject;
         if (back.activeSelf != show)
         {
@@ -41,7 +42,7 @@ public static class WearBar
         }
         if (show)
         {
-            fill.anchorMax = new Vector2(Mathf.Clamp01(1f - used / item.BurnSeconds), 1f);
+            fill.anchorMax = new Vector2(Mathf.Clamp01(1f - used / item.WearMax), 1f);
         }
     }
 

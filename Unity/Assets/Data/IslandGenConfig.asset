@@ -43,6 +43,8 @@ MonoBehaviour:
       Weight: 0.25
     - Kind: 0
       Weight: 0.15
+    - Kind: 7
+      Weight: 0.2
   - Zone: 3
     Density: 0.18
     Entries:
@@ -51,6 +53,8 @@ MonoBehaviour:
     - Kind: 3
       Weight: 0.15
     - Kind: 2
+      Weight: 0.1
+    - Kind: 7
       Weight: 0.1
   - Zone: 4
     Density: 0.1
@@ -73,6 +77,8 @@ MonoBehaviour:
   - Kind: 5
     Count: 6
   - Kind: 6
+    Count: 6
+  - Kind: 7
     Count: 6
   sources:
   - Kind: 0
@@ -102,6 +108,10 @@ MonoBehaviour:
   - Kind: 6
     Prefab: {fileID: 0}
     Item: {fileID: 11400000, guid: cafc464afb77e194d8cc130bfd508a46, type: 2}
+    Multiplier: 1
+  - Kind: 7
+    Prefab: {fileID: 2991794953707772901, guid: 5a50ecffb83ac7843a79392c855eb55b, type: 3}
+    Item: {fileID: 0}
     Multiplier: 1
   spacing: 1.5
   jitter: 0.2

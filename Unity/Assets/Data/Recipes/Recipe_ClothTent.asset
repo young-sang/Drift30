@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: be3065053dbd3f34d891b251ad7ca547, type: 3}
+  m_Name: Recipe_ClothTent
+  m_EditorClassIdentifier: Assembly-CSharp::RecipeData
+  result: {fileID: 11400000, guid: ad0b488c65e6c4244a08bbaf92e17bd0, type: 2}
+  resultCount: 1
+  ingredients:
+  - Item: {fileID: 11400000, guid: d7147e65225bd614cac15a60411e7378, type: 2}
+    Count: 4
+  - Item: {fileID: 11400000, guid: 1dde7dbba3295b947ad49cfc9b20d13a, type: 2}
+    Count: 6
+  - Item: {fileID: 11400000, guid: 049bcfa47a1b58d499a0b3817dcb20cf, type: 2}
+    Count: 3
+  - Item: {fileID: 11400000, guid: b38dca66a1f183d46bbc3664b94ff29d, type: 2}
+    Count: 4
+  placePrefab: {fileID: 0}

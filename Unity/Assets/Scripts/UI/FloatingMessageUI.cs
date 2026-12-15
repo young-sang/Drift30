@@ -37,8 +37,17 @@ public class FloatingMessageUI : MonoBehaviour
     [Tooltip("모닥불 연료 안내(LIT-01). 비우면 받지 않는다")]
     [SerializeField] private CampfireFueler fueler;
 
-    [Tooltip("겨울 징조 혼잣말(WIN-01). 비우면 받지 않는다")]
+    [Tooltip("날씨 주기 새벽 혼잣말(WIN-01·JRN-01·SYS-04). 비우면 받지 않는다")]
     [SerializeField] private WinterCycle winter;
+
+    [Tooltip("은신처 자기·거두기 혼잣말(NOM-01). 비우면 받지 않는다")]
+    [SerializeField] private ShelterUser shelterUser;
+
+    [Tooltip("구조 표식이 생기는 새벽 혼잣말 (END-01 → SYS-04)")]
+    [SerializeField] private DeepRift deepRift;
+
+    [Tooltip("들개 징조·물림 혼잣말 (THR-01). 비우면 받지 않는다")]
+    [SerializeField] private BeastSpawner beasts;
 
     [Tooltip("말을 띄울 기준(플레이어). 이 위치 위쪽에 띄운다")]
     [SerializeField] private Transform anchor;
@@ -63,6 +72,8 @@ public class FloatingMessageUI : MonoBehaviour
         if (firstFind != null)
         {
             firstFind.FirstFound += ShowFirstFound;
+            firstFind.FirstCrafted += ShowFirstCrafted;
+            firstFind.FirstPlaced += ShowFirstPlaced;
         }
         if (crafter != null)
         {
@@ -84,6 +95,8 @@ public class FloatingMessageUI : MonoBehaviour
         if (held != null)
         {
             held.Ate += ShowAte;
+            held.Healed += ShowHealed;
+            held.HealRefused += ShowHealRefused;
         }
         if (fueler != null)
         {
@@ -92,7 +105,20 @@ public class FloatingMessageUI : MonoBehaviour
         }
         if (winter != null)
         {
-            winter.OmenDayStarted += SayOmen;
+            winter.DawnLineSpoken += SayDawnLine;
+        }
+        if (shelterUser != null)
+        {
+            shelterUser.Said += Say;
+        }
+        if (deepRift != null)
+        {
+            deepRift.Opened += SayDawnLine;
+        }
+        if (beasts != null)
+        {
+            beasts.Growled += SayDawnLine;
+            beasts.Bitten += ShowBitten;
         }
         label.enabled = false;
     }
@@ -103,6 +129,8 @@ public class FloatingMessageUI : MonoBehaviour
         if (firstFind != null)
         {
             firstFind.FirstFound -= ShowFirstFound;
+            firstFind.FirstCrafted -= ShowFirstCrafted;
+            firstFind.FirstPlaced -= ShowFirstPlaced;
         }
         if (crafter != null)
         {
@@ -124,6 +152,8 @@ public class FloatingMessageUI : MonoBehaviour
         if (held != null)
         {
             held.Ate -= ShowAte;
+            held.Healed -= ShowHealed;
+            held.HealRefused -= ShowHealRefused;
         }
         if (fueler != null)
         {
@@ -132,19 +162,50 @@ public class FloatingMessageUI : MonoBehaviour
         }
         if (winter != null)
         {
-            winter.OmenDayStarted -= SayOmen;
+            winter.DawnLineSpoken -= SayDawnLine;
+        }
+        if (shelterUser != null)
+        {
+            shelterUser.Said -= Say;
+        }
+        if (deepRift != null)
+        {
+            deepRift.Opened -= SayDawnLine;
+        }
+        if (beasts != null)
+        {
+            beasts.Growled -= SayDawnLine;
+            beasts.Bitten -= ShowBitten;
         }
     }
 
-    // 징조 날 새벽의 혼잣말. 누른 것에 대한 대답이 아니라 차례를 기다린다
-    private void SayOmen(int omenIndex)
+    // 날씨 주기 새벽의 혼잣말(징조·조용한 곳)·구조선 알림. 누른 것에 대한 대답이 아니라 차례를 기다린다
+    private void SayDawnLine(string line)
     {
-        Say(winter.Config.OmenLine(omenIndex), false);
+        Say(line, false);
+    }
+
+    // 물렸을 때 짧은 반응 (THR-01). 무엇에 맞았는지 바로 알게 끊고 들어간다
+    private void ShowBitten(float amount)
+    {
+        Reply(beasts.Config.BitLine);
     }
 
     private void ShowFirstFound(ItemData item)
     {
         Say(item.FirstFindLine, false);
+    }
+
+    // 처음 만든 것의 혼잣말(NOM-02 실). "완성!" 대답이 끊고 들어가므로 차례를 기다려 그 뒤에 뜬다
+    private void ShowFirstCrafted(ItemData item)
+    {
+        Say(item.FirstCraftLine, false);
+    }
+
+    // 처음 놓은 시설의 혼잣말(NOM-03 베틀). 놓기 실패 등 대답과 겹치지 않게 차례를 기다린다
+    private void ShowFirstPlaced(ItemData item)
+    {
+        Say(item.FirstPlaceLine, false);
     }
 
     private void ShowCrafted(RecipeData recipe)
@@ -156,6 +217,16 @@ public class FloatingMessageUI : MonoBehaviour
     private void ShowAte(ItemData food, float amount)
     {
         Reply(string.Format(survivalConfig.AteFormat, Mathf.RoundToInt(amount)));
+    }
+
+    private void ShowHealed(ItemData bandage, float amount)
+    {
+        Reply(survivalConfig.HealedText);
+    }
+
+    private void ShowHealRefused()
+    {
+        Reply(survivalConfig.HealthFullText);
     }
 
     private void ShowFull()

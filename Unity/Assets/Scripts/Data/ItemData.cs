@@ -31,23 +31,48 @@ public class ItemData : ScriptableObject
     [Tooltip("먹으면 차는 배고픔 (FOD-01). 0이면 먹을 수 없다. GAME_SPEC 5-4 열매: 12")]
     [SerializeField] private float hungerRestore;
 
+    [Tooltip("감으면 차는 체력 (SUR-04). 0이면 감을 수 없다. GAME_SPEC 5-3 붕대: 25")]
+    [SerializeField] private float healthRestore;
+
     [Tooltip("땅에 심을 수 있으면 심었을 때 놓일 프리팹 (RES-01 나무 씨앗 → 묘목). 비우면 심을 수 없음")]
     [SerializeField] private GameObject plantPrefab;
 
     [Tooltip("손에 들고 있으면 닳아 없어지는 시간 (초, LIT-01 횃불: 240). 0이면 닳지 않는다. 닳는 아이템은 한 칸에 1개")]
     [SerializeField] private float burnSeconds;
 
+    [Tooltip("쓸 수 있는 횟수 (NOM-01 임시 은신처: 3밤). 0이면 횟수로 닳지 않는다. 닳는 아이템은 한 칸에 1개")]
+    [SerializeField] private int useCount;
+
     [Tooltip("이번 판에서 줍기·뜯기로 처음 얻을 때 캐릭터가 하는 혼잣말 (UX-01). 비우면 말하지 않는다")]
     [SerializeField] private string firstFindLine;
 
+    // UX-01은 제작으로 얻은 것에 혼잣말을 하지 않는다(제작은 "완성!"으로 대답하므로). 실처럼 처음 만들 때
+    // 따로 할 말이 있는 것만 이 칸을 쓴다. 대답 뒤 차례로 뜬다 (NOM-02)
+    [Tooltip("이번 판에서 처음 만들 때 \"완성!\" 대답 뒤에 하는 혼잣말 (NOM-02 실). 비우면 말하지 않는다")]
+    [SerializeField] private string firstCraftLine;
+
+    [Tooltip("이번 판에서 처음 땅에 놓을 때 하는 혼잣말 (NOM-03 베틀). 비우면 말하지 않는다")]
+    [SerializeField] private string firstPlaceLine;
+
+    public string FirstPlaceLine => firstPlaceLine;
     public string FirstFindLine => firstFindLine;
+    public string FirstCraftLine => firstCraftLine;
     public float BurnSeconds => burnSeconds;
     public bool Burns => burnSeconds > 0f;
+    public int UseCount => useCount;
+
+    // 닳는 아이템인지 (횃불은 시간, 은신처는 횟수). 칸의 Used가 닳은 양이다
+    public bool HasWear => Burns || useCount > 0;
+
+    // 다 닳는 양. 시간으로 닳으면 초, 아니면 횟수
+    public float WearMax => Burns ? burnSeconds : useCount;
     public string Id => id;
     public GameObject PlantPrefab => plantPrefab;
     public bool IsPlantable => plantPrefab != null;
     public float HungerRestore => hungerRestore;
     public bool IsFood => hungerRestore > 0f;
+    public float HealthRestore => healthRestore;
+    public bool IsHealing => healthRestore > 0f;
     public EquipSlot EquipSlot => equipSlot;
     public PlayerToolCarry.Tool ToolKind => toolKind;
     public string DisplayName => displayName;
@@ -61,8 +86,10 @@ public class ItemData : ScriptableObject
         worldWidth = Mathf.Max(0.05f, worldWidth);
         maxStack = Mathf.Max(1, maxStack);
         burnSeconds = Mathf.Max(0f, burnSeconds);
-        // 칸마다 닳은 시간을 하나만 기억하므로 닳는 아이템은 쌓지 않는다
-        if (burnSeconds > 0f)
+        healthRestore = Mathf.Max(0f, healthRestore);
+        useCount = Mathf.Max(0, useCount);
+        // 칸마다 닳은 값을 하나만 기억하므로 닳는 아이템은 쌓지 않는다
+        if (burnSeconds > 0f || useCount > 0)
         {
             maxStack = 1;
         }

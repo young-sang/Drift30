@@ -1,128 +1,107 @@
-using System.Collections.Generic;
 using UnityEngine;
 
+// 손 칸의 도구를 컷아웃 리그의 손 뼈대에 얹어 보여 준다 (CHAR-02).
+// 도구 그림 칸은 방향(앞·옆·뒤)마다 손 뼈대의 자식으로 리그에 들어 있어 팔이 움직이면 함께 움직인다.
+// 예전의 자세별 도구 위치표(ToolCarryPoses)는 쓰지 않는다. 이 스크립트는 그림만 바꿔 끼운다
 [DisallowMultipleComponent]
 public sealed class PlayerToolCarry : MonoBehaviour
 {
-    private static readonly int SideSwingState = Animator.StringToHash("Base Layer.SideToolSwing");
-
     public enum Tool
     {
         EmptyHand,
         StoneAxe,
         Pickaxe,
         // 휘두르지 않고 손에 들기만 한다. 스페이스는 맨손과 같다 (LIT-01 Q5)
-        Torch
+        Torch,
+        // 들개를 찌른다 (THR-01). 에셋이 정수로 저장하므로 새 도구는 맨 끝에 더한다
+        Spear
     }
 
-    [Tooltip("손 칸이 든 도구를 정한다 (INV-02). 인스펙터로 바꾸던 테스트 칸은 없앴다")]
+    [Tooltip("손 칸이 든 도구를 정한다 (INV-02)")]
     [SerializeField] private PlayerEquipment equipment;
-    [SerializeField] private ToolCarryPoses poses;
-    [SerializeField] private ToolCarryPoses swingPoses;
-    [SerializeField] private Animator swingAnimator;
-    [SerializeField] private SpriteRenderer animatedBody;
-    [SerializeField] private SpriteRenderer carryBody;
-    [SerializeField] private SpriteRenderer toolRenderer;
+
+    [Tooltip("리그의 손 뼈대 아래 도구 그림 칸 (앞·옆·뒤). 켜진 방향의 것만 보인다")]
+    [SerializeField] private SpriteRenderer[] toolRenderers = new SpriteRenderer[0];
+
     [SerializeField] private Sprite stoneAxe;
+
+    [Tooltip("돌도끼 각도별 그림. 칸의 ToolView 값으로 고른다(0 옆, 1 날 쪽, 2 화면 쪽). 비어 있으면 위 한 장을 쓴다")]
+    [SerializeField] private Sprite[] stoneAxeViews = new Sprite[0];
+
     [SerializeField] private Sprite pickaxe;
 
-    [Tooltip("손에 든 횃불 그림 (LIT-01). 도끼와 같은 손잡이 기준점·자세 데이터로 얹는다")]
+    [Tooltip("손에 든 횃불 그림 (LIT-01)")]
     [SerializeField] private Sprite torch;
 
-    private readonly Dictionary<Sprite, ToolCarryPoses.Frame> frames = new();
-    private bool useSideSwing;
-    private float swingProgress;
-    private float swingAngle;
+    [Tooltip("손에 든 돌창 그림 (THR-01)")]
+    [SerializeField] private Sprite spear;
+
+    // 칸마다 붙은 각도 값. 칸 배열과 같은 순서
+    private ToolView[] slotViews = new ToolView[0];
 
     // 휘두르기(ACT-01)가 읽는 지금 든 도구. 손 칸(INV-02)을 따른다
     public Tool EquippedTool => equipment != null ? equipment.HandTool : Tool.EmptyHand;
 
-    public void BeginSwing(bool facingSide)
-    {
-        useSideSwing = facingSide && swingAnimator != null && swingPoses != null;
-    }
-
-    public void SetSwingPose(float progress, float angle)
-    {
-        swingProgress = progress;
-        swingAngle = angle;
-    }
-
-    public void EndSwing()
-    {
-        useSideSwing = false;
-        SetSwingPose(0f, 0f);
-    }
-
     private void Awake()
     {
-        if (swingAnimator != null)
+        slotViews = new ToolView[toolRenderers.Length];
+        for (int i = 0; i < toolRenderers.Length; i++)
         {
-            swingAnimator.speed = 0f;
-        }
-        foreach (ToolCarryPoses.Frame frame in poses.Frames)
-        {
-            frames.Add(frame.Source, frame);
-        }
-        if (swingPoses != null)
-        {
-            foreach (ToolCarryPoses.Frame frame in swingPoses.Frames)
+            if (toolRenderers[i] != null)
             {
-                frames.Add(frame.Source, frame);
+                slotViews[i] = toolRenderers[i].GetComponent<ToolView>();
             }
         }
     }
 
+    // 애니메이터가 이번 프레임의 각도 값을 쓴 뒤에 그림을 고르려고 LateUpdate에서 한다
     private void LateUpdate()
     {
-        Sprite tool = EquippedTool switch
+        Tool tool = EquippedTool;
+        for (int i = 0; i < toolRenderers.Length; i++)
         {
-            Tool.StoneAxe => stoneAxe,
-            Tool.Pickaxe => pickaxe,
-            Tool.Torch => torch,
-            _ => null
-        };
-
-        // 타격 시간은 도구 사용 로직이 정하고, 클립은 그 시간에 해당하는 자세를 표시한다.
-        Sprite source = animatedBody.sprite;
-        if (tool != null && useSideSwing)
-        {
-            swingAnimator.Play(SideSwingState, 0, swingProgress);
-            swingAnimator.Update(0f);
-            source = carryBody.sprite;
+            SpriteRenderer slot = toolRenderers[i];
+            if (slot == null)
+            {
+                continue;
+            }
+            int view = i < slotViews.Length && slotViews[i] != null ? slotViews[i].View : 0;
+            Sprite sprite = SpriteFor(tool, view);
+            slot.sprite = sprite;
+            slot.enabled = sprite != null;
         }
-        if (tool == null || source == null ||
-            !frames.TryGetValue(source, out ToolCarryPoses.Frame frame))
-        {
-            ShowEmptyHand();
-            return;
-        }
-
-        bool mirrored = animatedBody.flipX;
-        float side = mirrored ? -1f : 1f;
-        carryBody.sprite = frame.Pose;
-        carryBody.flipX = mirrored;
-        toolRenderer.sprite = tool;
-        toolRenderer.flipX = frame.FlipTool ^ mirrored;
-        toolRenderer.sortingOrder = carryBody.sortingOrder + (frame.ToolInFront ? 1 : -1);
-        toolRenderer.transform.SetLocalPositionAndRotation(
-            new Vector3(frame.Grip.x * side, frame.Grip.y, 0f),
-            Quaternion.Euler(0f, 0f, (frame.Angle + (useSideSwing ? 0f : swingAngle)) * side));
-
-        animatedBody.forceRenderingOff = true;
-        carryBody.enabled = true;
-        toolRenderer.enabled = true;
     }
 
     private void OnDisable()
     {
-        ShowEmptyHand();
+        foreach (SpriteRenderer slot in toolRenderers)
+        {
+            if (slot != null)
+            {
+                slot.sprite = null;
+                slot.enabled = false;
+            }
+        }
     }
 
-    private void ShowEmptyHand()
+    private Sprite SpriteFor(Tool tool, int view)
     {
-        animatedBody.forceRenderingOff = false;
-        carryBody.enabled = false;
-        toolRenderer.enabled = false;
+        switch (tool)
+        {
+            case Tool.StoneAxe:
+                if (view >= 0 && view < stoneAxeViews.Length && stoneAxeViews[view] != null)
+                {
+                    return stoneAxeViews[view];
+                }
+                return stoneAxe;
+            case Tool.Pickaxe:
+                return pickaxe;
+            case Tool.Torch:
+                return torch;
+            case Tool.Spear:
+                return spear;
+            default:
+                return null;
+        }
     }
 }

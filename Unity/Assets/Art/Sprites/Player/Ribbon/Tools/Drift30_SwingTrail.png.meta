@@ -1,0 +1,1484 @@
+fileFormatVersion: 2
+guid: c2bcca64f7763a1498c63812cfd0bf75
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -2056011431731578364
+    second: Drift30_SwingTrail_0
+  - first:
+      213: -8101900064257151058
+    second: Drift30_SwingTrail_1
+  - first:
+      213: -6984915114918295874
+    second: Drift30_SwingTrail_2
+  - first:
+      213: -7962871181137672525
+    second: Drift30_SwingTrail_3
+  - first:
+      213: 2926850515068343629
+    second: Drift30_SwingTrail_4
+  - first:
+      213: 6516481038520972833
+    second: Drift30_SwingTrail_5
+  - first:
+      213: 2678844735119818355
+    second: Drift30_SwingTrail_6
+  - first:
+      213: -7573848284840352041
+    second: Drift30_SwingTrail_7
+  - first:
+      213: 8533627979758556030
+    second: Drift30_SwingTrail_8
+  - first:
+      213: -5720068121317618312
+    second: Drift30_SwingTrail_9
+  - first:
+      213: -8910724813759501797
+    second: Drift30_SwingTrail_10
+  - first:
+      213: -4917977790292703391
+    second: Drift30_SwingTrail_11
+  - first:
+      213: 8986937537553321713
+    second: Drift30_SwingTrail_12
+  - first:
+      213: 4060530785383178298
+    second: Drift30_SwingTrail_13
+  - first:
+      213: -170442886389919765
+    second: Drift30_SwingTrail_14
+  - first:
+      213: -9058695367995216620
+    second: Drift30_SwingTrail_15
+  - first:
+      213: 7809864367266422880
+    second: Drift30_SwingTrail_16
+  - first:
+      213: -3326128291477362285
+    second: Drift30_SwingTrail_17
+  - first:
+      213: -2966106239320076910
+    second: Drift30_SwingTrail_18
+  - first:
+      213: -1627998070350895327
+    second: Drift30_SwingTrail_19
+  - first:
+      213: 1549576669722845250
+    second: Drift30_SwingTrail_20
+  - first:
+      213: 5370335639288287807
+    second: Drift30_SwingTrail_21
+  - first:
+      213: -823972475397631267
+    second: Drift30_SwingTrail_22
+  - first:
+      213: -704906346513759513
+    second: Drift30_SwingTrail_23
+  - first:
+      213: 2425995800545739496
+    second: Drift30_SwingTrail_24
+  - first:
+      213: 3269244552756990408
+    second: Drift30_SwingTrail_25
+  - first:
+      213: 7129125543842663636
+    second: Drift30_SwingTrail_26
+  - first:
+      213: -8744279989551541201
+    second: Drift30_SwingTrail_27
+  - first:
+      213: -8764908608798448444
+    second: Drift30_SwingTrail_28
+  - first:
+      213: -9044063097086278507
+    second: Drift30_SwingTrail_29
+  - first:
+      213: 1476466588818164237
+    second: Drift30_SwingTrail_30
+  - first:
+      213: 4403612956372481991
+    second: Drift30_SwingTrail_31
+  - first:
+      213: 595203858669032997
+    second: Drift30_SwingTrail_32
+  - first:
+      213: 6529425514485950536
+    second: Drift30_SwingTrail_33
+  - first:
+      213: 1585318151168951166
+    second: Drift30_SwingTrail_34
+  - first:
+      213: -2479392026917523957
+    second: Drift30_SwingTrail_35
+  - first:
+      213: 2338397395611981481
+    second: Drift30_SwingTrail_36
+  - first:
+      213: 5343389044532553116
+    second: Drift30_SwingTrail_37
+  - first:
+      213: 3387782002362271787
+    second: Drift30_SwingTrail_38
+  - first:
+      213: 4962751664374377989
+    second: Drift30_SwingTrail_39
+  - first:
+      213: -817538979909026047
+    second: Drift30_SwingTrail_40
+  - first:
+      213: 4469400235679441750
+    second: Drift30_SwingTrail_41
+  - first:
+      213: 7028820426806092958
+    second: Drift30_SwingTrail_42
+  - first:
+      213: -8802751385985721596
+    second: Drift30_SwingTrail_43
+  - first:
+      213: 8427805654535696829
+    second: Drift30_SwingTrail_44
+  - first:
+      213: 8792159368958972516
+    second: Drift30_SwingTrail_45
+  - first:
+      213: -440973425211465147
+    second: Drift30_SwingTrail_46
+  - first:
+      213: 1031973972390343006
+    second: Drift30_SwingTrail_47
+  - first:
+      213: 3770115878429875524
+    second: Drift30_SwingTrail_48
+  - first:
+      213: -1943780687411495092
+    second: Drift30_SwingTrail_49
+  - first:
+      213: -85890172728918853
+    second: Drift30_SwingTrail_50
+  - first:
+      213: -4121892208184647673
+    second: Drift30_SwingTrail_51
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 7
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 2400
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Drift30_SwingTrail_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1
+        width: 1970
+        height: 763
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40a3f7dfe749773e0800000000000000
+      internalID: -2056011431731578364
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Drift30_SwingTrail_1
+      rect:
+        serializedVersion: 2
+        x: 824
+        y: 709
+        width: 50
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eafec3831d4409f80800000000000000
+      internalID: -8101900064257151058
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Drift30_SwingTrail_2
+      rect:
+        serializedVersion: 2
+        x: 895
+        y: 745
+        width: 19
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb6c90de5b8901f90800000000000000
+      internalID: -6984915114918295874
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Drift30_SwingTrail_3
+      rect:
+        serializedVersion: 2
+        x: 1086
+        y: 760
+        width: 48
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b6081099d23e7190800000000000000
+      internalID: -7962871181137672525
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Drift30_SwingTrail_4
+      rect:
+        serializedVersion: 2
+        x: 1161
+        y: 760
+        width: 21
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d45515d49034e9820800000000000000
+      internalID: 2926850515068343629
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Drift30_SwingTrail_5
+      rect:
+        serializedVersion: 2
+        x: 1167
+        y: 760
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1267c9e8af03f6a50800000000000000
+      internalID: 6516481038520972833
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Drift30_SwingTrail_6
+      rect:
+        serializedVersion: 2
+        x: 1181
+        y: 762
+        width: 13
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37efd3de71b2d2520800000000000000
+      internalID: 2678844735119818355
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Drift30_SwingTrail_7
+      rect:
+        serializedVersion: 2
+        x: 1191
+        y: 737
+        width: 25
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d6a367ec1944e690800000000000000
+      internalID: -7573848284840352041
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Drift30_SwingTrail_8
+      rect:
+        serializedVersion: 2
+        x: 1233
+        y: 743
+        width: 36
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e73d7da3f698d6670800000000000000
+      internalID: 8533627979758556030
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Drift30_SwingTrail_9
+      rect:
+        serializedVersion: 2
+        x: 1312
+        y: 745
+        width: 23
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87dc3d1995c3e90b0800000000000000
+      internalID: -5720068121317618312
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Drift30_SwingTrail_10
+      rect:
+        serializedVersion: 2
+        x: 1130
+        y: 747
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b1a2b903efeb65480800000000000000
+      internalID: -8910724813759501797
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Drift30_SwingTrail_11
+      rect:
+        serializedVersion: 2
+        x: 1145
+        y: 741
+        width: 19
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 167c75c9145dfbbb0800000000000000
+      internalID: -4917977790292703391
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Drift30_SwingTrail_12
+      rect:
+        serializedVersion: 2
+        x: 1215
+        y: 739
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1fe4d78531408bc70800000000000000
+      internalID: 8986937537553321713
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Drift30_SwingTrail_13
+      rect:
+        serializedVersion: 2
+        x: 1346
+        y: 746
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a306d465c37e95830800000000000000
+      internalID: 4060530785383178298
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Drift30_SwingTrail_14
+      rect:
+        serializedVersion: 2
+        x: 868
+        y: 726
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bef8c3e091772adf0800000000000000
+      internalID: -170442886389919765
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Drift30_SwingTrail_15
+      rect:
+        serializedVersion: 2
+        x: 877
+        y: 715
+        width: 20
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 41d2b2ece8c094280800000000000000
+      internalID: -9058695367995216620
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Drift30_SwingTrail_16
+      rect:
+        serializedVersion: 2
+        x: 957
+        y: 719
+        width: 15
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 06065ea7346326c60800000000000000
+      internalID: 7809864367266422880
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Drift30_SwingTrail_17
+      rect:
+        serializedVersion: 2
+        x: 1263
+        y: 726
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3996d1501f737d1d0800000000000000
+      internalID: -3326128291477362285
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Drift30_SwingTrail_18
+      rect:
+        serializedVersion: 2
+        x: 1304
+        y: 713
+        width: 13
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29dc147271646d6d0800000000000000
+      internalID: -2966106239320076910
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Drift30_SwingTrail_19
+      rect:
+        serializedVersion: 2
+        x: 1449
+        y: 695
+        width: 66
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 127a6b961603869e0800000000000000
+      internalID: -1627998070350895327
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Drift30_SwingTrail_20
+      rect:
+        serializedVersion: 2
+        x: 919
+        y: 711
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 240201765c3318510800000000000000
+      internalID: 1549576669722845250
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Drift30_SwingTrail_21
+      rect:
+        serializedVersion: 2
+        x: 1078
+        y: 714
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3216688fc3478a40800000000000000
+      internalID: 5370335639288287807
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Drift30_SwingTrail_22
+      rect:
+        serializedVersion: 2
+        x: 1259
+        y: 715
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd299333669a094f0800000000000000
+      internalID: -823972475397631267
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Drift30_SwingTrail_23
+      rect:
+        serializedVersion: 2
+        x: 1417
+        y: 710
+        width: 9
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e20120a96ba736f0800000000000000
+      internalID: -704906346513759513
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Drift30_SwingTrail_24
+      rect:
+        serializedVersion: 2
+        x: 1425
+        y: 710
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e24e1eb35edaa120800000000000000
+      internalID: 2425995800545739496
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Drift30_SwingTrail_25
+      rect:
+        serializedVersion: 2
+        x: 1433
+        y: 713
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c116fa7990be5d20800000000000000
+      internalID: 3269244552756990408
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Drift30_SwingTrail_26
+      rect:
+        serializedVersion: 2
+        x: 808
+        y: 693
+        width: 11
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4dcc7ef09edbfe260800000000000000
+      internalID: 7129125543842663636
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Drift30_SwingTrail_27
+      rect:
+        serializedVersion: 2
+        x: 887
+        y: 695
+        width: 13
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f24593ebda316a680800000000000000
+      internalID: -8744279989551541201
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Drift30_SwingTrail_28
+      rect:
+        serializedVersion: 2
+        x: 911
+        y: 692
+        width: 23
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c42ecb0f0acc5680800000000000000
+      internalID: -8764908608798448444
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Drift30_SwingTrail_29
+      rect:
+        serializedVersion: 2
+        x: 935
+        y: 695
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59404fbd7880d7280800000000000000
+      internalID: -9044063097086278507
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Drift30_SwingTrail_30
+      rect:
+        serializedVersion: 2
+        x: 942
+        y: 688
+        width: 22
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d0a4d353a867d7410800000000000000
+      internalID: 1476466588818164237
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Drift30_SwingTrail_31
+      rect:
+        serializedVersion: 2
+        x: 1370
+        y: 695
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c7b3e807a6cc1d30800000000000000
+      internalID: 4403612956372481991
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Drift30_SwingTrail_32
+      rect:
+        serializedVersion: 2
+        x: 1386
+        y: 697
+        width: 10
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 526d8e481c6924800800000000000000
+      internalID: 595203858669032997
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Drift30_SwingTrail_33
+      rect:
+        serializedVersion: 2
+        x: 1394
+        y: 697
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 848ae4a39ed2d9a50800000000000000
+      internalID: 6529425514485950536
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Drift30_SwingTrail_34
+      rect:
+        serializedVersion: 2
+        x: 1409
+        y: 694
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e738768857e200610800000000000000
+      internalID: 1585318151168951166
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Drift30_SwingTrail_35
+      rect:
+        serializedVersion: 2
+        x: 1417
+        y: 695
+        width: 19
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b0e25a0861e679dd0800000000000000
+      internalID: -2479392026917523957
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Drift30_SwingTrail_36
+      rect:
+        serializedVersion: 2
+        x: 1497
+        y: 694
+        width: 17
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a6962dba08a37020800000000000000
+      internalID: 2338397395611981481
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Drift30_SwingTrail_37
+      rect:
+        serializedVersion: 2
+        x: 828
+        y: 679
+        width: 14
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c95a3188608872a40800000000000000
+      internalID: 5343389044532553116
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Drift30_SwingTrail_38
+      rect:
+        serializedVersion: 2
+        x: 1620
+        y: 682
+        width: 9
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b28c34b28c1d30f20800000000000000
+      internalID: 3387782002362271787
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Drift30_SwingTrail_39
+      rect:
+        serializedVersion: 2
+        x: 629
+        y: 652
+        width: 9
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 50e638f485c3fd440800000000000000
+      internalID: 4962751664374377989
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Drift30_SwingTrail_40
+      rect:
+        serializedVersion: 2
+        x: 685
+        y: 664
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 10fbc7811a487a4f0800000000000000
+      internalID: -817538979909026047
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Drift30_SwingTrail_41
+      rect:
+        serializedVersion: 2
+        x: 1392
+        y: 662
+        width: 12
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 65368be95df760e30800000000000000
+      internalID: 4469400235679441750
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Drift30_SwingTrail_42
+      rect:
+        serializedVersion: 2
+        x: 1515
+        y: 662
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e9469c910f26b8160800000000000000
+      internalID: 7028820426806092958
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Drift30_SwingTrail_43
+      rect:
+        serializedVersion: 2
+        x: 1521
+        y: 664
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40b5e30e04856d580800000000000000
+      internalID: -8802751385985721596
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Drift30_SwingTrail_44
+      rect:
+        serializedVersion: 2
+        x: 1658
+        y: 662
+        width: 18
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db1f0a2279495f470800000000000000
+      internalID: 8427805654535696829
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Drift30_SwingTrail_45
+      rect:
+        serializedVersion: 2
+        x: 1699
+        y: 648
+        width: 33
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4621c6bfc56040a70800000000000000
+      internalID: 8792159368958972516
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Drift30_SwingTrail_46
+      rect:
+        serializedVersion: 2
+        x: 1650
+        y: 652
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 54222e2910951e9f0800000000000000
+      internalID: -440973425211465147
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Drift30_SwingTrail_47
+      rect:
+        serializedVersion: 2
+        x: 1550
+        y: 641
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e5176c93cde425e00800000000000000
+      internalID: 1031973972390343006
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Drift30_SwingTrail_48
+      rect:
+        serializedVersion: 2
+        x: 1554
+        y: 635
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 44d5fdf9a64225430800000000000000
+      internalID: 3770115878429875524
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Drift30_SwingTrail_49
+      rect:
+        serializedVersion: 2
+        x: 1902
+        y: 198
+        width: 44
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c4fb29d63cd4605e0800000000000000
+      internalID: -1943780687411495092
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Drift30_SwingTrail_50
+      rect:
+        serializedVersion: 2
+        x: 1933
+        y: 178
+        width: 29
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bbcbbccc75bdecef0800000000000000
+      internalID: -85890172728918853
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Drift30_SwingTrail_51
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 56
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70024b810e81cc6c0800000000000000
+      internalID: -4121892208184647673
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Drift30_SwingTrail_0: -2056011431731578364
+      Drift30_SwingTrail_1: -8101900064257151058
+      Drift30_SwingTrail_10: -8910724813759501797
+      Drift30_SwingTrail_11: -4917977790292703391
+      Drift30_SwingTrail_12: 8986937537553321713
+      Drift30_SwingTrail_13: 4060530785383178298
+      Drift30_SwingTrail_14: -170442886389919765
+      Drift30_SwingTrail_15: -9058695367995216620
+      Drift30_SwingTrail_16: 7809864367266422880
+      Drift30_SwingTrail_17: -3326128291477362285
+      Drift30_SwingTrail_18: -2966106239320076910
+      Drift30_SwingTrail_19: -1627998070350895327
+      Drift30_SwingTrail_2: -6984915114918295874
+      Drift30_SwingTrail_20: 1549576669722845250
+      Drift30_SwingTrail_21: 5370335639288287807
+      Drift30_SwingTrail_22: -823972475397631267
+      Drift30_SwingTrail_23: -704906346513759513
+      Drift30_SwingTrail_24: 2425995800545739496
+      Drift30_SwingTrail_25: 3269244552756990408
+      Drift30_SwingTrail_26: 7129125543842663636
+      Drift30_SwingTrail_27: -8744279989551541201
+      Drift30_SwingTrail_28: -8764908608798448444
+      Drift30_SwingTrail_29: -9044063097086278507
+      Drift30_SwingTrail_3: -7962871181137672525
+      Drift30_SwingTrail_30: 1476466588818164237
+      Drift30_SwingTrail_31: 4403612956372481991
+      Drift30_SwingTrail_32: 595203858669032997
+      Drift30_SwingTrail_33: 6529425514485950536
+      Drift30_SwingTrail_34: 1585318151168951166
+      Drift30_SwingTrail_35: -2479392026917523957
+      Drift30_SwingTrail_36: 2338397395611981481
+      Drift30_SwingTrail_37: 5343389044532553116
+      Drift30_SwingTrail_38: 3387782002362271787
+      Drift30_SwingTrail_39: 4962751664374377989
+      Drift30_SwingTrail_4: 2926850515068343629
+      Drift30_SwingTrail_40: -817538979909026047
+      Drift30_SwingTrail_41: 4469400235679441750
+      Drift30_SwingTrail_42: 7028820426806092958
+      Drift30_SwingTrail_43: -8802751385985721596
+      Drift30_SwingTrail_44: 8427805654535696829
+      Drift30_SwingTrail_45: 8792159368958972516
+      Drift30_SwingTrail_46: -440973425211465147
+      Drift30_SwingTrail_47: 1031973972390343006
+      Drift30_SwingTrail_48: 3770115878429875524
+      Drift30_SwingTrail_49: -1943780687411495092
+      Drift30_SwingTrail_5: 6516481038520972833
+      Drift30_SwingTrail_50: -85890172728918853
+      Drift30_SwingTrail_51: -4121892208184647673
+      Drift30_SwingTrail_6: 2678844735119818355
+      Drift30_SwingTrail_7: -7573848284840352041
+      Drift30_SwingTrail_8: 8533627979758556030
+      Drift30_SwingTrail_9: -5720068121317618312
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

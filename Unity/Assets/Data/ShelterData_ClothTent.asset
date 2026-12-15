@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 517f31599cf54f32bc5c66f686c495b0, type: 3}
+  m_Name: ShelterData_ClothTent
+  m_EditorClassIdentifier: Assembly-CSharp::ShelterData
+  item: {fileID: 11400000, guid: ad0b488c65e6c4244a08bbaf92e17bd0, type: 2}
+  sleepTimeScale: 20
+  sleepPrompt: "\uC790\uAE30"
+  packPrompt: "\uAC70\uB450\uAE30"
+  sleepingText: "\uC7A0\uB4E4\uC5C8\uB2E4\u2026"
+  wokeText: "\uC798 \uC7A4\uB2E4."
+  packedText: "\uD150\uD2B8\uB97C \uCC59\uACBC\uC5B4."
+  fullText: "\uC9D0\uC774 \uAF49 \uCC3C\uC5B4."
+  collapsedText: "\uD150\uD2B8\uAC00 \uD574\uC84C\uC5B4."
+  sleepCoverColor: {r: 0.02, g: 0.03, b: 0.06, a: 0.88}

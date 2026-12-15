@@ -1,0 +1,220 @@
+// CHAR-02 T007 — 줍기·채집·휘두르기 클립 + 손 뼈대 도구 칸 (MCP execute_code 본문으로 실행한다)
+// ribbon_clips_build.cs.txt(서기·걷기) 다음에 실행한다. 컷아웃 키프레임만 쓴다(그림 교체·코드 트윈 없음).
+// 시간: 줍기·채집 0.6초(InventoryConfig: 손이 닿는 때 0.3초·0.25초), 한 번 재생.
+//       휘두르기는 로직이 진행도로 자세를 고른다(HoldOverride) → 길이 1초, 키는 ToolUseConfig의 clipRaiseEnd 0.48·clipImpact 0.78
+// 도구: 손에 드는 쪽 팔(앞 ForearmL·뒤 ForearmR·옆 ForearmL = 캐릭터 오른손)의 자식 "Tool" 그림. PlayerToolCarry가 그림만 바꿔 끼운다
+const float PPU = 632f;
+const string DIR = "Assets/Art/Sprites/Player/Ribbon/Clips";
+var prefabPath = "Assets/Art/Sprites/Player/Ribbon/RibbonRig.prefab";
+var ctrlPath = "Assets/Art/Sprites/Player/Ribbon/RibbonRig.controller";
+var root = PrefabUtility.LoadPrefabContents(prefabPath);
+string[] views = {"Front","Side","Back"};
+var sb = new System.Text.StringBuilder();
+System.Func<string,string,Transform> find = (view, part) => {
+  foreach (var t in root.transform.Find(view).GetComponentsInChildren<Transform>(true)) if (t.name == part) return t;
+  return null; };
+
+// ── 손 뼈대 도구 칸: 위치 = 장갑 주먹(팔꿈치 관절에서 px), 기본 각도 = 내려뜨린 손에 도구 머리가 아래·바깥으로 ──
+var mat = AssetDatabase.GetBuiltinExtraResource<Material>("Sprites-Default.mat");
+var axe = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Art/Sprites/Player/Ribbon/Tools/Drift30_StoneAxeSide.png"); // 각도별 그림(옆·날 쪽·화면 쪽) 중 옆. PPU 1108 = 아이콘과 같은 화면 크기
+System.Action<string,string,float,float,float,int> slot = (view, hand, dx, dy, ang, order) => {
+  var h = find(view, hand); var t = h.Find("Tool");
+  if (t == null) { t = new GameObject("Tool").transform; t.SetParent(h, false); }
+  t.localPosition = new Vector3(dx/PPU, -dy/PPU, 0); t.localEulerAngles = new Vector3(0,0,ang);
+  t.localScale = Vector3.one * 0.616f; // 예전 Held Tool 2.2 × Ribbon Visual 0.28과 같은 화면 크기
+  var sr = t.GetComponent<SpriteRenderer>(); if (sr == null) sr = t.gameObject.AddComponent<SpriteRenderer>();
+  sr.sharedMaterial = mat; sr.sortingOrder = order; sr.sprite = axe; sr.enabled = false;
+  if (t.GetComponent<ToolView>() == null) t.gameObject.AddComponent<ToolView>(); };
+slot("Front","ForearmL",-24,54,30,15); // 앞: 들어 올린 도끼가 큰 머리·팔에 가리지 않게 맨 위
+slot("Back","ForearmR",18,51,-30,9);
+slot("Side","ForearmL",2,58,-55,14); find("Side","ForearmL").Find("Tool").localScale = new Vector3(-0.616f,0.616f,0.616f); // 옆: 날이 앞을 향하게 좌우 뒤집음
+
+System.Func<Transform,string> pathOf = t => AnimationUtility.CalculateTransformPath(t, root.transform);
+System.Func<float[],float,float[]> mul = (a,k) => { var r = new float[a.Length]; for (int i=0;i<a.Length;i++) r[i]=a[i]*k; return r; };
+System.Action<AnimationClip,string,string,string,float[],float[]> key = (clip, view, part, ch, times, vals) => {
+  var t = find(view, part); if (t == null) { sb.AppendLine("no part " + view + "/" + part); return; }
+  string p = pathOf(t); float end = times[times.Length-1];
+  var curve = new AnimationCurve();
+  for (int i=0;i<times.Length;i++) curve.AddKey(new Keyframe(times[i], ch=="rz" ? vals[i] : (ch=="px" ? t.localPosition.x : t.localPosition.y) + vals[i]/PPU));
+  for (int i=0;i<curve.length;i++) { AnimationUtility.SetKeyLeftTangentMode(curve,i,AnimationUtility.TangentMode.ClampedAuto); AnimationUtility.SetKeyRightTangentMode(curve,i,AnimationUtility.TangentMode.ClampedAuto); }
+  if (ch == "so") { // 그리는 순서: 계단식(보간 없음)
+    var sc = new AnimationCurve(); for (int i=0;i<times.Length;i++) sc.AddKey(new Keyframe(times[i], vals[i]));
+    for (int i=0;i<sc.length;i++) { AnimationUtility.SetKeyLeftTangentMode(sc,i,AnimationUtility.TangentMode.Constant); AnimationUtility.SetKeyRightTangentMode(sc,i,AnimationUtility.TangentMode.Constant); }
+    AnimationUtility.SetEditorCurve(clip, EditorCurveBinding.FloatCurve(p, typeof(SpriteRenderer), "m_SortingOrder"), sc);
+    return;
+  }
+  if (ch == "sy") { // 세로 크기: 앞·뒤에서 팔이 카메라 쪽 → 위로 넘어가는 것을 1 → -1로 보인다
+    var yc = new AnimationCurve(); for (int i=0;i<times.Length;i++) yc.AddKey(new Keyframe(times[i], vals[i]));
+    for (int i=0;i<yc.length;i++) { AnimationUtility.SetKeyLeftTangentMode(yc,i,AnimationUtility.TangentMode.ClampedAuto); AnimationUtility.SetKeyRightTangentMode(yc,i,AnimationUtility.TangentMode.ClampedAuto); }
+    AnimationUtility.SetEditorCurve(clip, EditorCurveBinding.FloatCurve(p, typeof(Transform), "m_LocalScale.y"), yc);
+    AnimationUtility.SetEditorCurve(clip, EditorCurveBinding.FloatCurve(p, typeof(Transform), "m_LocalScale.x"), AnimationCurve.Constant(0, end, 1));
+    AnimationUtility.SetEditorCurve(clip, EditorCurveBinding.FloatCurve(p, typeof(Transform), "m_LocalScale.z"), AnimationCurve.Constant(0, end, 1));
+    return;
+  }
+  if (ch == "rz") {
+    AnimationUtility.SetEditorCurve(clip, EditorCurveBinding.FloatCurve(p, typeof(Transform), "localEulerAnglesRaw.z"), curve);
+    AnimationUtility.SetEditorCurve(clip, EditorCurveBinding.FloatCurve(p, typeof(Transform), "localEulerAnglesRaw.x"), AnimationCurve.Constant(0, end, 0));
+    AnimationUtility.SetEditorCurve(clip, EditorCurveBinding.FloatCurve(p, typeof(Transform), "localEulerAnglesRaw.y"), AnimationCurve.Constant(0, end, 0));
+  } else {
+    string other = ch=="px" ? "y" : "x";
+    var prev = AnimationUtility.GetEditorCurve(clip, EditorCurveBinding.FloatCurve(p, typeof(Transform), "m_LocalPosition." + other));
+    AnimationUtility.SetEditorCurve(clip, EditorCurveBinding.FloatCurve(p, typeof(Transform), "m_LocalPosition." + ch.Substring(1)), curve);
+    if (prev == null) AnimationUtility.SetEditorCurve(clip, EditorCurveBinding.FloatCurve(p, typeof(Transform), "m_LocalPosition." + other), AnimationCurve.Constant(0, end, ch=="px" ? t.localPosition.y : t.localPosition.x));
+    AnimationUtility.SetEditorCurve(clip, EditorCurveBinding.FloatCurve(p, typeof(Transform), "m_LocalPosition.z"), AnimationCurve.Constant(0, end, 0));
+  }
+};
+System.Func<string,string,float,AnimationClip> newClip = (name, view, len) => {
+  var path = DIR + "/" + name + ".anim";
+  var clip = AssetDatabase.LoadAssetAtPath<AnimationClip>(path);
+  if (clip == null) { clip = new AnimationClip(); AssetDatabase.CreateAsset(clip, path); }
+  clip.ClearCurves(); clip.frameRate = 30;
+  var st = AnimationUtility.GetAnimationClipSettings(clip); st.loopTime = false; AnimationUtility.SetAnimationClipSettings(clip, st);
+  foreach (var v in views) AnimationUtility.SetEditorCurve(clip, EditorCurveBinding.FloatCurve(v, typeof(GameObject), "m_IsActive"), AnimationCurve.Constant(0, len, v==view ? 1 : 0));
+  return clip; };
+
+// ── 줍기 0.6초: 0.25~0.35 웅크려 손이 땅에 닿음(0.3 = 줍는 때) ──
+float[] TP = {0,0.25f,0.35f,0.6f};
+float[] down = {0,1,1,0};
+foreach (var v in new[]{"Front","Back"}) {
+  var c = newClip(v + "Pickup", v, 0.6f);
+  // 앞·뒤: 엉덩이를 내리고 허벅지를 같은 만큼 올려 발은 제자리, 다리가 짧아 보이게(무릎 굽힘)
+  key(c,v,"Hips","py",TP,mul(down,-34)); key(c,v,"ThighL","py",TP,mul(down,30)); key(c,v,"ThighR","py",TP,mul(down,30));
+  key(c,v,"Torso","rz",TP,mul(down,v=="Front"?-4:4));
+  key(c,v,"UpperArmL","rz",TP,mul(down,28)); key(c,v,"ForearmL","rz",TP,mul(down,22));
+  key(c,v,"UpperArmR","rz",TP,mul(down,-28)); key(c,v,"ForearmR","rz",TP,mul(down,-22));
+  key(c,v,"Ponytail","rz",new float[]{0,0.25f,0.45f,0.6f},new float[]{0,-3,2,0});
+}
+{ string v = "Side"; var c = newClip("SidePickup", v, 0.6f);
+  key(c,v,"Hips","py",TP,mul(down,-30));
+  key(c,v,"ThighL","rz",TP,mul(down,40)); key(c,v,"ShinL","rz",TP,mul(down,-62)); key(c,v,"BootL","rz",TP,mul(down,22));
+  key(c,v,"ThighR","rz",TP,mul(down,25)); key(c,v,"ShinR","rz",TP,mul(down,-55)); key(c,v,"BootR","rz",TP,mul(down,30));
+  key(c,v,"Torso","rz",TP,mul(down,-28)); key(c,v,"Head","rz",TP,mul(down,-6));
+  key(c,v,"UpperArmL","rz",TP,mul(down,48)); key(c,v,"ForearmL","rz",TP,mul(down,12));
+  key(c,v,"UpperArmR","rz",TP,mul(down,35)); key(c,v,"ForearmR","rz",TP,mul(down,10));
+  key(c,v,"Ponytail","rz",new float[]{0,0.25f,0.45f,0.6f},new float[]{0,6,-3,0});
+}
+
+// ── 채집 0.6초: 0.2 손을 뻗어 잡고(0.25 = 뜯는 때) 0.4까지 당겨 올림 ──
+float[] TG = {0,0.2f,0.3f,0.42f,0.6f};
+float[] crouch = {0,1,0.9f,0.5f,0};
+float[] reach  = {0,1,0.6f,-0.4f,0};   // 팔: 뻗기 → 당기기(반대로 넘어감)
+foreach (var v in new[]{"Front","Back"}) {
+  var c = newClip(v + "Gather", v, 0.6f);
+  key(c,v,"Hips","py",TG,mul(crouch,-24)); key(c,v,"ThighL","py",TG,mul(crouch,21)); key(c,v,"ThighR","py",TG,mul(crouch,21));
+  key(c,v,"UpperArmL","rz",TG,mul(reach,26)); key(c,v,"ForearmL","rz",TG,mul(reach,20));
+  key(c,v,"UpperArmR","rz",TG,mul(reach,-26)); key(c,v,"ForearmR","rz",TG,mul(reach,-20));
+  key(c,v,"Torso","rz",TG,mul(reach,v=="Front"?-3:3));
+}
+{ string v = "Side"; var c = newClip("SideGather", v, 0.6f);
+  key(c,v,"Hips","py",TG,mul(crouch,-22));
+  key(c,v,"ThighL","rz",TG,mul(crouch,32)); key(c,v,"ShinL","rz",TG,mul(crouch,-50)); key(c,v,"BootL","rz",TG,mul(crouch,18));
+  key(c,v,"ThighR","rz",TG,mul(crouch,18)); key(c,v,"ShinR","rz",TG,mul(crouch,-42)); key(c,v,"BootR","rz",TG,mul(crouch,24));
+  key(c,v,"Torso","rz",TG,new float[]{0,-24,-20,-6,0});
+  key(c,v,"UpperArmL","rz",TG,new float[]{0,55,40,-25,0}); key(c,v,"ForearmL","rz",TG,new float[]{0,10,25,40,0});
+  key(c,v,"UpperArmR","rz",TG,new float[]{0,35,25,-15,0});
+  key(c,v,"Ponytail","rz",TG,new float[]{0,5,4,-4,0});
+}
+
+// ── 휘두르기 (진행도 0~1, 2026-12-13 — 사용자 "두 손으로 옆에서 찍는 방식" = 가로로 후려치기) ──
+// 0.2 두 손으로 잡고 당기기 시작 → 0.48 어깨 옆에 도끼를 세움 → 0.78 허리 높이로 가로질러 찍음(타격) → 0.88 반대쪽으로 넘어감 → 1 제자리.
+// 평소 도끼는 머리가 위(바깥)를 향한다(사용자 "도끼가 아래를 향하는 게 별로"). 휘두르는 동안은 손목처럼 도끼(Tool) 각도도 키로 돌린다.
+// 앞: 화면 왼쪽 어깨 옆에 세웠다가 배 앞(카메라 쪽, 세로 크기 sy로 줄어 보임)을 지나 화면 오른쪽으로. 반대 손이 가슴 앞을 가로질러 함께 잡는다.
+// 뒤: 앞과 거울. 반대 팔과 찍는 순간의 팔·도끼는 몸 앞(카메라 반대편)이라 몸 뒤 순서(so)로 그려 가린다(사용자 "반대쪽 팔이 등 뒤로 가는 게 이상").
+// 옆: 뒤로 크게 넘기지 않고(사용자 "과하게 뒤로 넘어감") 뒤쪽 어깨 옆에 세웠다가 가슴 높이로 앞을 후려친다. 먼 팔도 같이 잡는다.
+float[] TS = {0,0.2f,0.48f,0.78f,0.88f,1};
+{ string v = "Front"; var c = newClip("FrontToolSwing", v, 1f);   // 오른손(화면 왼쪽)이 도끼
+  key(c,v,"UpperArmL","rz",TS,new float[]{0,-50,-80,22,50,0}); key(c,v,"ForearmL","rz",TS,new float[]{0,40,70,15,30,0});
+  key(c,v,"UpperArmL","sy",TS,new float[]{1,1,1,0.55f,0.8f,1});
+  key(c,v,"Tool","rz",TS,new float[]{30,25,20,180,180,30});
+  key(c,v,"UpperArmR","rz",TS,new float[]{0,-30,-55,-25,25,0}); key(c,v,"ForearmR","rz",TS,new float[]{0,-30,-50,-10,20,0});
+  key(c,v,"UpperArmR","sy",TS,new float[]{1,1,1,0.55f,0.8f,1});
+  key(c,v,"Torso","rz",TS,new float[]{0,-3,-7,3,7,0}); key(c,v,"Head","rz",TS,new float[]{0,-1,-3,1,3,0});
+  key(c,v,"Hips","py",TS,new float[]{0,1,2,-6,-7,0});
+  key(c,v,"ThighL","py",TS,new float[]{0,0,0,4,5,0}); key(c,v,"ThighR","py",TS,new float[]{0,0,0,4,5,0});
+  key(c,v,"Ponytail","rz",TS,new float[]{0,2,5,-4,-6,0});
+}
+{ string v = "Back"; var c = newClip("BackToolSwing", v, 1f);     // 오른손(화면 오른쪽)이 도끼
+  key(c,v,"UpperArmR","rz",TS,new float[]{0,50,80,-22,-50,0}); key(c,v,"ForearmR","rz",TS,new float[]{0,-40,-70,-15,-30,0});
+  key(c,v,"UpperArmR","sy",TS,new float[]{1,1,1,0.55f,0.8f,1});
+  key(c,v,"Tool","rz",TS,new float[]{-30,-25,-20,-180,-180,-30});
+  key(c,v,"UpperArmL","rz",TS,new float[]{0,15,30,15,-10,0}); key(c,v,"ForearmL","rz",TS,new float[]{0,15,30,10,-10,0});
+  key(c,v,"Torso","rz",TS,new float[]{0,3,7,-3,-7,0});
+  key(c,v,"Hips","py",TS,new float[]{0,1,2,-6,-7,0});
+  key(c,v,"ThighL","py",TS,new float[]{0,0,0,4,5,0}); key(c,v,"ThighR","py",TS,new float[]{0,0,0,4,5,0});
+  key(c,v,"Ponytail","rz",TS,new float[]{0,-2,-5,4,6,0});
+  float[] TOB = {0,0.66f,0.94f,1};
+  key(c,v,"UpperArmR","so",TOB,new float[]{7,4,7,7}); key(c,v,"ForearmR","so",TOB,new float[]{8,4,8,8}); key(c,v,"Tool","so",TOB,new float[]{9,3,9,9});
+  float[] TOL = {0,0.1f,0.95f,1};
+  key(c,v,"UpperArmL","so",TOL,new float[]{7,3,7,7}); key(c,v,"ForearmL","so",TOL,new float[]{8,4,8,8});
+}
+{ string v = "Side"; var c = newClip("SideToolSwing", v, 1f);     // 가까운 팔 = 오른손(도끼), 먼 팔이 함께 잡는다
+  key(c,v,"UpperArmL","rz",TS,new float[]{0,-25,-45,85,70,0}); key(c,v,"ForearmL","rz",TS,new float[]{0,70,120,0,25,0}); // 0.48 손은 뒤쪽 어깨, 도끼는 어깨에 걸쳐 뒤로 45도
+  key(c,v,"Tool","rz",TS,new float[]{-55,-50,-38,-165,-175,-55});
+  key(c,v,"UpperArmR","rz",TS,new float[]{0,-25,-40,80,65,0}); key(c,v,"ForearmR","rz",TS,new float[]{0,65,110,0,25,0});
+  key(c,v,"Torso","rz",TS,new float[]{0,2,5,-7,-9,0}); key(c,v,"Head","rz",TS,new float[]{0,1,2,-3,-4,0});
+  key(c,v,"Hips","py",TS,new float[]{0,1,2,-5,-6,0});
+  key(c,v,"ThighL","rz",TS,new float[]{0,0,-3,12,12,0}); key(c,v,"ShinL","rz",TS,new float[]{0,0,0,-12,-12,0});
+  key(c,v,"ThighR","rz",TS,new float[]{0,0,4,-8,-8,0}); key(c,v,"ShinR","rz",TS,new float[]{0,0,0,-5,-5,0});
+  key(c,v,"Ponytail","rz",TS,new float[]{0,-2,-4,8,6,0});
+}
+// 도구 각도 그림(ToolView: 0 옆, 1 날 쪽, 2 화면 쪽). 계단식
+System.Action<string,string,float[],float[]> viewKey = (clipName, view, t, v) => {
+  var clip = AssetDatabase.LoadAssetAtPath<AnimationClip>(DIR + "/" + clipName + ".anim");
+  var tool = find(view, "Tool"); var c = new AnimationCurve(); for (int i=0;i<t.Length;i++) c.AddKey(new Keyframe(t[i], v[i]));
+  for (int i=0;i<c.length;i++) { AnimationUtility.SetKeyLeftTangentMode(c,i,AnimationUtility.TangentMode.Constant); AnimationUtility.SetKeyRightTangentMode(c,i,AnimationUtility.TangentMode.Constant); }
+  AnimationUtility.SetEditorCurve(clip, EditorCurveBinding.FloatCurve(pathOf(tool), typeof(ToolView), "view"), c); };
+viewKey("FrontToolSwing","Front",new float[]{0,0.3f,0.64f,0.84f,1},new float[]{0,1,2,0,0});
+viewKey("BackToolSwing","Back",new float[]{0,0.3f,0.84f,1},new float[]{0,1,0,0});
+viewKey("SideToolSwing","Side",new float[]{0,0.3f,0.64f,0.92f,1},new float[]{0,0,1,0,0});
+
+// 휘두르기 궤적 그림(Drift30_SwingTrail, PPU 2400, 기준점 아래 가운데). 방향 칸 바로 아래에 두고 찍는 순간(0.62~0.92)만 켠다.
+// 앞: 몸 앞(카메라 쪽) 반원이라 아래로 볼록, 팔·도끼 밑(6). 뒤: 몸 너머 반원이라 위로 볼록·좌우 뒤집어 몸 뒤(1). 옆: 가슴 높이 앞쪽, 가까운 팔 밑(11)
+var trailSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Art/Sprites/Player/Ribbon/Tools/Drift30_SwingTrail.png");
+System.Action<string,float,float,float,float,int> trail = (view, x, y, sx, sy, order) => {
+  var v = root.transform.Find(view); var t = v.Find("SwingTrail");
+  if (t == null) { t = new GameObject("SwingTrail").transform; t.SetParent(v, false); }
+  t.localPosition = new Vector3(x, y, 0); t.localRotation = Quaternion.identity; t.localScale = new Vector3(sx, sy, 1);
+  var sr = t.GetComponent<SpriteRenderer>(); if (sr == null) sr = t.gameObject.AddComponent<SpriteRenderer>();
+  sr.sharedMaterial = mat; sr.sprite = trailSprite; sr.sortingOrder = order; sr.enabled = false;
+  var clip = AssetDatabase.LoadAssetAtPath<AnimationClip>(DIR + "/" + view + "ToolSwing.anim");
+  var c = new AnimationCurve(new Keyframe(0,0), new Keyframe(0.62f,1), new Keyframe(0.92f,0), new Keyframe(1,0));
+  for (int i=0;i<c.length;i++) { AnimationUtility.SetKeyLeftTangentMode(c,i,AnimationUtility.TangentMode.Constant); AnimationUtility.SetKeyRightTangentMode(c,i,AnimationUtility.TangentMode.Constant); }
+  AnimationUtility.SetEditorCurve(clip, EditorCurveBinding.FloatCurve(view + "/SwingTrail", typeof(SpriteRenderer), "m_Enabled"), c); };
+const float RIG_H = 1.1868f; // 앞 모습 리그 높이(유닛)
+trail("Front", 0.02f, RIG_H*0.36f,  1.1f, -1.5f, 6);
+trail("Back",  0f,    RIG_H*0.27f, -1.1f,  1.35f, 1);
+trail("Side",  0.12f, RIG_H*0.42f,  0.95f, -1.25f, 11); // 사용자 "궤적 더 크게·진하게": 크기 키우고 그림 대비 1.35배, 0.92까지
+
+// 끊어 치기(사용자 선택, 2026-12-13): 위 매끈한 클립을 자세 시각 S에서 읽어 시각 K에 계단식 키로 다시 쓴다.
+// 굵지마식처럼 강한 자세를 거의 바로 바꿔 끼워 인형처럼 흐느적거리는 느낌을 없앤다. 0.78(타격)은 '찍은 자세' 유지 구간 안
+float[] K = {0f,0.15f,0.30f,0.62f,0.70f,0.86f,0.95f};
+float[] S = {0f,0.20f,0.48f,0.63f,0.78f,0.88f,1f};
+foreach (var name in new[]{"FrontToolSwing","SideToolSwing","BackToolSwing"}) {
+  var clip = AssetDatabase.LoadAssetAtPath<AnimationClip>(DIR + "/" + name + ".anim");
+  foreach (var b in AnimationUtility.GetCurveBindings(clip)) {
+    if (b.propertyName == "m_IsActive") continue;
+    var src = AnimationUtility.GetEditorCurve(clip, b); var c = new AnimationCurve();
+    for (int i=0;i<K.Length;i++) c.AddKey(new Keyframe(K[i], src.Evaluate(S[i])));
+    c.AddKey(new Keyframe(1f, src.Evaluate(1f)));
+    for (int i=0;i<c.length;i++) { AnimationUtility.SetKeyLeftTangentMode(c,i,AnimationUtility.TangentMode.Constant); AnimationUtility.SetKeyRightTangentMode(c,i,AnimationUtility.TangentMode.Constant); }
+    AnimationUtility.SetEditorCurve(clip, b, c); }
+}
+AssetDatabase.SaveAssets();
+
+// ── 컨트롤러 상태: 기존 코드의 이름 그대로. 왼쪽·오른쪽 뜯기는 같은 옆 클립(왼쪽은 리그를 뒤집는다) ──
+var ctrl = AssetDatabase.LoadAssetAtPath<UnityEditor.Animations.AnimatorController>(ctrlPath);
+var sm = ctrl.layers[0].stateMachine;
+var map = new string[][]{
+  new[]{"FrontPickup","FrontPickup"}, new[]{"BackPickup","BackPickup"}, new[]{"SidePickup","SidePickup"},
+  new[]{"FrontGather","FrontGather"}, new[]{"BackGather","BackGather"}, new[]{"LeftGather","SideGather"}, new[]{"RightGather","SideGather"},
+  new[]{"FrontToolSwing","FrontToolSwing"}, new[]{"BackToolSwing","BackToolSwing"}, new[]{"SideToolSwing","SideToolSwing"} };
+foreach (var m in map) {
+  UnityEditor.Animations.AnimatorState st = null;
+  foreach (var cs in sm.states) if (cs.state.name == m[0]) st = cs.state;
+  if (st == null) st = sm.AddState(m[0]);
+  st.motion = AssetDatabase.LoadAssetAtPath<AnimationClip>(DIR + "/" + m[1] + ".anim");
+}
+EditorUtility.SetDirty(ctrl); AssetDatabase.SaveAssets();
+PrefabUtility.SaveAsPrefabAsset(root, prefabPath);
+PrefabUtility.UnloadPrefabContents(root);
+return sb.ToString() + "actions done";

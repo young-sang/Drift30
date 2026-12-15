@@ -12,6 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 84e59829def035749b9ef60fe01fd7b0, type: 3}
   m_Name: RegrowthConfig
   m_EditorClassIdentifier: Assembly-CSharp::RegrowthConfig
-  regrowMultiplier: 1
+  regrowMultiplier: 0.5
   saplingGrowDays: 2
   saplingGrowMultiplier: 1

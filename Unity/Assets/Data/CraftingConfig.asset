@@ -19,12 +19,26 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 40193a04f3c1e8f4fa984fcac1a9300b, type: 2}
   - {fileID: 11400000, guid: 1d3c7782548dc4740b490183d3e74b71, type: 2}
   - {fileID: 11400000, guid: 7152203d81e844f43841fedb95b5f279, type: 2}
+  - {fileID: 11400000, guid: cf4589ae6f907774aa852694616963fa, type: 2}
+  - {fileID: 11400000, guid: 8e2771d596bb8b9468c9cf0767a4c9e0, type: 2}
+  - {fileID: 11400000, guid: e064f57d7b360c44fbb3ac2e10a8c112, type: 2}
   workbenchRecipes:
   - {fileID: 11400000, guid: 674b749bf535a78409f37ca672b87353, type: 2}
   - {fileID: 11400000, guid: d943f683ee7f971459208319fa305788, type: 2}
+  - {fileID: 11400000, guid: dc5ee3583e3a4c3eb12ae9ca989e1a72, type: 2}
+  - {fileID: 11400000, guid: ed5526bd34b2359438ed9dac0f70e00f, type: 2}
+  - {fileID: 11400000, guid: f571fcead75232a4d8588934d106b046, type: 2}
+  - {fileID: 11400000, guid: de246bf2c015fad4d815a52a37a38c13, type: 2}
   workbenchReach: 2
   workbenchTitle: "\uC81C\uC791\uB300"
+  loomRecipes:
+  - {fileID: 11400000, guid: 6adf4f1a42726494886ee01812e18880, type: 2}
+  loomReach: 2
+  loomTitle: "\uBCA0\uD2C0"
   workbenchPrompt: E
+  stationWindowRightMargin: 24
+  stationWindowTopReserve: 170
+  stationWindowBottomReserve: 130
   panelWidth: 320
   rowHeight: 72
   rowSpacing: 6

@@ -47,3 +47,6 @@ desktop.ini
 # Python (MCP·Spec Kit 도구)
 __pycache__/
 .venv/
+
+# 제출용 빌드 (UX-04, 저장소 루트의 Builds/)
+/Builds/

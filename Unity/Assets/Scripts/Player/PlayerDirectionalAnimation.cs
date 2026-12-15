@@ -13,12 +13,15 @@ public sealed class PlayerDirectionalAnimation : MonoBehaviour
     [SerializeField] private PlayerMover mover;
     [SerializeField] private PlayerMovementConfig config;
     [SerializeField] private Animator animator;
-    [SerializeField] private SpriteRenderer spriteRenderer;
+
+    [Tooltip("컷아웃 리그 루트 (CHAR-02). 왼쪽을 볼 때 좌우로 뒤집는다(옆 모습은 오른쪽을 보고 그려져 있다)")]
+    [SerializeField] private Transform flipRoot;
 
     private Facing facing;
     private int activeState;
     private bool wasMoving;
     private bool overriding;
+    private bool faceLeft;
 
     public bool IsFacingSide => facing == Facing.Side;
 
@@ -39,11 +42,20 @@ public sealed class PlayerDirectionalAnimation : MonoBehaviour
         facing = Mathf.Abs(direction.x) >= Mathf.Abs(direction.z)
             ? Facing.Side
             : direction.z > 0f ? Facing.Back : Facing.Front;
-        spriteRenderer.flipX = facing == Facing.Side && direction.x < 0f;
+        SetFaceLeft(facing == Facing.Side && direction.x < 0f);
+    }
+
+    // 그림 뒤집기(flipX) 대신 리그 전체를 좌우 반전한다. 부위·손에 든 도구가 함께 뒤집힌다 (CHAR-02)
+    private void SetFaceLeft(bool left)
+    {
+        faceLeft = left;
+        Vector3 scale = flipRoot.localScale;
+        scale.x = Mathf.Abs(scale.x) * (left ? -1f : 1f);
+        flipRoot.localScale = scale;
     }
 
     // 줍기처럼 한 번만 재생하는 동작을 이동 애니메이션 대신 보여 준다 (INV-01 줍기).
-    // 지금 보는 방향(정면·후면·옆)의 상태를 고른다. 옆은 지금 뒤집힘(왼쪽)을 그대로 쓴다.
+    // 지금 보는 방향(정면·후면·옆)의 상태를 고른다. 옆은 지금 리그 반전(왼쪽)을 그대로 쓴다.
     // 끝나면 EndOverride로 이동 애니메이션으로 돌아온다
     public void PlayOverride(int front, int back, int side)
     {
@@ -52,12 +64,10 @@ public sealed class PlayerDirectionalAnimation : MonoBehaviour
         animator.Play(ByFacing(front, back, side), 0, 0f);
     }
 
-    // 왼쪽·오른쪽 그림이 따로 있는 동작(뜯기, GAT-02). 옆이면 뒤집지 않고 방향에 맞는 상태를 고른다
+    // 왼쪽·오른쪽 상태가 따로 있는 동작(뜯기, GAT-02). 컷아웃 리그는 두 상태가 같은 옆 클립이고 왼쪽은 리그 반전을 그대로 쓴다
     public void PlayOverride(int front, int back, int left, int right)
     {
-        bool faceLeft = facing == Facing.Side && spriteRenderer.flipX;
-        int side = faceLeft ? left : right;
-        spriteRenderer.flipX = false;
+        int side = facing == Facing.Side && faceLeft ? left : right;
         overriding = true;
         animator.speed = 1f;
         animator.Play(ByFacing(front, back, side), 0, 0f);
@@ -104,7 +114,7 @@ public sealed class PlayerDirectionalAnimation : MonoBehaviour
             facing = Mathf.Abs(velocity.x) >= Mathf.Abs(velocity.z)
                 ? Facing.Side
                 : velocity.z > 0f ? Facing.Back : Facing.Front;
-            spriteRenderer.flipX = facing == Facing.Side && velocity.x < 0f;
+            SetFaceLeft(facing == Facing.Side && velocity.x < 0f);
         }
 
         int state = facing switch
